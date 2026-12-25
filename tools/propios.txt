@@ -1,0 +1,1700 @@
+# Productos escritos a mano. Una marca por bloque y un producto por línea: tipo|nombre|activos|ml
+# d desmaquillante, l limpiador, m mascarilla, t tónico, s sérum, x tratamiento, c contorno, h hidratante, a aceite, p protector solar
+@Anua
+d|Heartleaf Pore Control Cleansing Oil||200
+l|Heartleaf Quercetinol Pore Deep Cleansing Foam|bha|150
+t|Heartleaf 77 Soothing Toner|pantenol hialuronico|250
+t|BHA 2% Gentle Exfoliating Toner|bha|150
+t|Peach 77 Niacin Essence Toner|niacinamida|250
+t|Rice 70 Glow Milky Toner|niacinamida|250
+s|Niacinamide 10 TXA 4 Serum|niacinamida despig|30
+s|Peach 70 Niacinamide Serum|niacinamida|30
+s|Azelaic Acid 10 Hyaluron Redness Soothing Serum|azelaico hialuronico|30
+s|PDRN Hyaluronic Acid Capsule 100 Serum|hialuronico|30
+s|Heartleaf 80 Moisture Soothing Ampoule|pantenol|30
+h|Heartleaf 70 Daily Lotion||200
+h|Heartleaf 70 Intense Calming Cream||50
+p|Heartleaf Silky Moisture Sun Cream SPF 50|spf|50
+@Beauty of Joseon
+l|Green Plum Refreshing Cleanser||100
+d|Ginseng Cleansing Oil||210
+d|Radiance Cleansing Balm||100
+t|Green Plum Refreshing Toner AHA BHA|aha bha|150
+t|Ginseng Essence Water|niacinamida|150
+t|Glow Replenishing Rice Milk||150
+s|Glow Serum Propolis Niacinamide|niacinamida bha|30
+s|Calming Serum Green Tea Panthenol|pantenol|30
+s|Glow Deep Serum Rice Alpha Arbutin|despig|30
+s|Revive Serum Ginseng Snail Mucin||30
+c|Revive Eye Serum Ginseng Retinal|retinoide|30
+h|Dynasty Cream|niacinamida ceramidas|50
+h|Red Bean Water Gel||100
+m|Red Bean Refreshing Pore Mask||140
+m|Ground Rice and Honey Glow Mask||150
+p|Relief Sun Aqua-Fresh Rice B5 SPF 50|spf pantenol|50
+p|Matte Sun Stick Mugwort Camelia SPF 50|spf|18
+@COSRX
+l|Low pH Good Morning Gel Cleanser|bha|150
+l|Salicylic Acid Daily Gentle Cleanser|bha|150
+l|Advanced Snail Mucin Gel Cleanser||150
+t|AHA 7 Whitehead Power Liquid|aha|100
+t|BHA Blackhead Power Liquid|bha|100
+t|AHA BHA Clarifying Treatment Toner|aha bha|150
+t|Full Fit Propolis Synergy Toner|pantenol hialuronico|150
+t|Advanced Snail 96 Mucin Power Essence|hialuronico pantenol|100
+t|One Step Original Clear Pad|bha|
+t|Advanced Snail Radiance Dual Essence|niacinamida|80
+s|The 6 Peptide Skin Booster Serum|peptidos|150
+s|The Niacinamide 15 Serum|niacinamida zinc|20
+s|The Vitamin C 23 Serum|vitc|20
+s|The Vitamin C 13 Serum|vitc|20
+s|The Alpha Arbutin 2 Discoloration Care Serum|despig|50
+s|The Hyaluronic Acid 3 Serum|hialuronico|20
+s|The Retinol 0.5 Oil|retinoide|20
+s|Full Fit Propolis Light Ampoule|pantenol hialuronico|30
+s|Advanced Snail Peptide Eye Cream Serum|peptidos niacinamida|
+x|The Retinol 0.1 Cream|retinoide|20
+x|AC Collection Blemish Spot Clearing Serum|niacinamida|40
+x|Acne Pimple Master Patch||
+c|Advanced Snail Peptide Eye Cream|peptidos niacinamida|25
+h|Advanced Snail 92 All In One Cream|hialuronico pantenol|100
+h|Oil Free Ultra Moisturizing Lotion|pantenol|100
+h|Hyaluronic Acid Intensive Cream|hialuronico|100
+h|Balancium Comfort Ceramide Cream|ceramidas|80
+m|Ultimate Nourishing Rice Overnight Spa Mask|niacinamida|60
+p|Aloe Soothing Sun Cream SPF 50|spf|50
+p|Vitamin E Vitalizing Sunscreen SPF 50|spf|50
+@SKIN1004
+d|Madagascar Centella Light Cleansing Oil|centella|200
+l|Madagascar Centella Ampoule Foam|centella|125
+l|Madagascar Centella Poremizing Deep Cleansing Foam|centella|125
+l|Madagascar Centella Tone Brightening Cleansing Gel Foam|centella|125
+t|Madagascar Centella Toning Toner|centella|210
+t|Madagascar Centella Probio-Cica Essence Toner|centella|210
+t|Madagascar Centella Tone Brightening Boosting Toner|centella niacinamida|210
+s|Madagascar Centella Ampoule|centella|100
+s|Madagascar Centella Tone Brightening Capsule Ampoule|centella niacinamida|100
+s|Madagascar Centella Probio-Cica Intensive Ampoule|centella|50
+s|Madagascar Centella Poremizing Fresh Ampoule|centella|100
+s|Madagascar Centella Hyalu-Cica Blue Serum|centella hialuronico|50
+s|Niacinamide 10 Boosting Shot Ampoule|niacinamida|30
+h|Madagascar Centella Cream|centella|75
+h|Madagascar Centella Soothing Cream|centella|75
+h|Madagascar Centella Probio-Cica Enrich Cream|centella ceramidas|50
+p|Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF 50|spf centella hialuronico|50
+p|Madagascar Centella Air-Fit Suncream Plus SPF 50|spf centella|50
+@Some By Mi
+l|AHA BHA PHA 30 Days Miracle Acne Clear Foam|aha bha pha|100
+l|AHA BHA PHA 30 Days Miracle Cleansing Bar|aha bha pha|106
+t|AHA BHA PHA 30 Days Miracle Toner|aha bha pha niacinamida|150
+t|Super Matcha Pore Tightening Toner||150
+t|Snail Truecica Miracle Repair Toner|centella niacinamida|135
+s|AHA BHA PHA 30 Days Miracle Serum|aha bha pha niacinamida centella|50
+s|Yuja Niacin Blemish Care Serum|niacinamida|50
+s|Snail Truecica Miracle Repair Serum|centella niacinamida|50
+s|Propolis B5 Glow Barrier Calming Serum|pantenol|50
+s|Super Matcha Pore Tightening Serum|bha|50
+s|Retinol Intense Reactivating Serum|retinoide bakuchiol|30
+s|Beta Panthenol Repair Serum|pantenol|30
+c|Retinol Intense Advanced Triple Action Eye Cream|retinoide bakuchiol|30
+h|AHA BHA PHA 30 Days Miracle Cream|aha bha pha niacinamida|60
+h|Snail Truecica Miracle Repair Cream|centella niacinamida|60
+h|Yuja Niacin Brightening Moisture Gel Cream|niacinamida|100
+m|Yuja Niacin Miracle Brightening Sleeping Mask|niacinamida|60
+p|Truecica Mineral 100 Calming Suncream SPF 50|spf centella|50
+@Round Lab
+l|1025 Dokdo Cleanser||150
+l|1025 Dokdo Bubble Foam||150
+d|1025 Dokdo Cleansing Oil||200
+t|1025 Dokdo Toner|pantenol|200
+t|Birch Juice Moisturizing Toner|hialuronico|300
+t|Mugwort Calming Toner||300
+s|Birch Juice Moisturizing Serum|hialuronico|50
+s|1025 Dokdo Ampoule||45
+c|1025 Dokdo Eye Cream||30
+h|Birch Juice Moisturizing Cream|hialuronico|80
+h|1025 Dokdo Lotion||200
+h|1025 Dokdo Cream||80
+h|Soybean Nourishing Cream||80
+m|Birch Juice Moisturizing Mask|hialuronico|25
+p|Birch Juice Moisturizing Sunscreen SPF 50|spf hialuronico|50
+@Isntree
+l|Hyaluronic Acid Low pH Cleansing Foam|hialuronico|150
+t|Hyaluronic Acid Toner|hialuronico|200
+t|Hyaluronic Acid Toner Plus|hialuronico|200
+t|Green Tea Fresh Toner||200
+t|Chestnut AHA 8% Clear Essence|aha|100
+t|Clear Skin 8% AHA Essence|aha|100
+t|Chestnut BHA 2% Clear Liquid|bha|100
+s|Hyaluronic Acid Water Essence|hialuronico|50
+s|C-Niacin Toning Ampoule|niacinamida vitcd|50
+s|Hyper Niacinamide 20 Serum|niacinamida|20
+s|Hyper Vitamin C 23 Serum|vitc|20
+s|TW-Real Bifida Ampoule||50
+s|Hyper Retinol EX 1.0 Ampoule|retinoide|20
+c|Hyaluronic Acid Natural Eye Cream|hialuronico|30
+h|Hyaluronic Acid Aqua Gel Cream|hialuronico|100
+h|Hyaluronic Acid Moist Cream|hialuronico|100
+h|Aloe Soothing Gel||150
+p|Hyaluronic Acid Watery Sun Gel SPF 50|spf hialuronico|50
+p|Hyaluronic Acid Airy Sun Stick SPF 50|spf hialuronico|22
+@Purito Seoul
+d|From Green Cleansing Oil||200
+l|From Green Deep Foaming Cleanser||150
+l|Defence Barrier pH Cleanser||150
+t|Wonder Releaf Centella Toner Unscented|centella|200
+s|Wonder Releaf Centella Serum Unscented|centella niacinamida|60
+s|Mighty Bamboo Panthenol Cream Serum|pantenol|
+s|Oat-in Intense Serum||60
+c|Wonder Releaf Centella Eye Cream Unscented|centella peptidos|30
+h|Wonder Releaf Centella Cream Unscented|centella|50
+h|Oat-in Calming Gel Cream||100
+h|Dermide Cica Barrier Sleeping Pack|centella ceramidas|80
+h|Mighty Bamboo Panthenol Cream|pantenol|100
+p|Daily Go-To Sunscreen SPF 50|spf|60
+p|Daily Soft Touch Sunscreen SPF 50|spf|60
+p|Wonder Releaf Centella Daily Sun Lotion SPF 50|spf centella|60
+@Klairs
+l|Rich Moist Foaming Cleanser||100
+d|Gentle Black Deep Cleansing Oil||150
+d|Gentle Black Fresh Cleansing Oil||150
+t|Supple Preparation Facial Toner|centella hialuronico esenciales|180
+t|Supple Preparation Unscented Toner|centella hialuronico|180
+s|Freshly Juiced Vitamin Drop|vitc centella|35
+s|Rich Moist Soothing Serum|hialuronico centella|80
+s|Midnight Blue Youth Activating Drop|peptidos|20
+c|Fundamental Eye Awakening Gel|cafeina|35
+c|Fundamental Nourishing Eye Butter||20
+h|Rich Moist Soothing Cream|ceramidas|60
+h|Midnight Blue Calming Cream|centella|60
+h|Freshly Juiced Vitamin E Mask|niacinamida|90
+p|All-day Airy Sunscreen SPF 50|spf|50
+@Torriden
+l|Dive-In Low Molecular Hyaluronic Acid Cleansing Foam|hialuronico|150
+t|Dive-In Low Molecular Hyaluronic Acid Toner|hialuronico|300
+t|Balanceful Cica Toner Pad|centella|
+s|Dive-In Low Molecular Hyaluronic Acid Serum|hialuronico pantenol|50
+s|Balanceful Cica Serum|centella|50
+s|Solid-In Ceramide Serum|ceramidas|50
+s|Cellmazing Firming Serum||50
+h|Dive-In Low Molecular Hyaluronic Acid Soothing Cream|hialuronico|100
+h|Dive-In Low Molecular Hyaluronic Acid Cream|hialuronico|80
+h|Balanceful Cica Cream|centella|80
+h|Solid-In Ceramide Cream|ceramidas|70
+m|Dive-In Low Molecular Hyaluronic Acid Mask|hialuronico|27
+p|Dive-In Watery Moisture Sun Cream SPF 50|spf hialuronico|60
+@Medicube
+l|Zero Foam Cleanser||120
+d|Zero Pore Blackhead Deep Cleansing Oil||205
+t|Zero Pore Pad 2.0|aha bha alcohol|
+t|Super Cica Toner Pad|centella|
+t|Triple Collagen Toner|hialuronico|140
+m|Collagen Night Wrapping Mask||75
+s|PDRN Pink Peptide Serum|peptidos niacinamida|30
+s|Exosome Shot 2000||30
+s|Triple Collagen Serum|peptidos|50
+s|Deep Vita C Ampoule|vitcd|30
+s|Glutathione Glow Serum|niacinamida|30
+h|Deep Vita C Capsule Cream|vitcd niacinamida|55
+h|Triple Collagen Cream|peptidos|50
+h|Collagen Niacinamide Jelly Cream|niacinamida|110
+h|PDRN Pink Collagen Capsule Cream||55
+h|Zero Pore Cream 2.0|aha|50
+h|Super Cica Cream|centella|50
+m|Zero Pore Blackhead Mud Mask|aha bha pha|100
+m|PDRN Pink Collagen Gel Mask||28
+@Celimax
+l|Dual Barrier Gel Cleanser||200
+l|Real Noni Acne Bubble Cleanser||155
+t|Cica BHA Blemish Toner Pad|bha centella|
+t|Dual Barrier Creamy Toner|ceramidas|150
+s|Vita-A Retinal Shot Tightening Booster|retinoide peptidos|15
+s|Retinol Shot Tightening Serum|retinoide|30
+s|Real Noni Energy Ampoule||30
+s|Cica Niacinamide Calming Serum|centella niacinamida|40
+t|Jiwoogae Heartleaf BHA Peeling Pad|bha|
+c|Real Noni Ultimate Eye Cream||20
+h|Dual Barrier Skin Wearable Cream|ceramidas|50
+h|Pore Dark Spot Brightening Cream|niacinamida|50
+p|Dual Barrier Watery Sun Cream SPF 50|spf ceramidas|40
+@Dr.Althea
+d|Pure Grinding Cleansing Balm||50
+d|Pore Refresh Grinding Cleansing Balm||50
+l|Amino Acid Gentle Bubble Cleanser||140
+l|Green Relief Amino Gel Cleanser||100
+t|345 Relief Cream Mist||100
+s|Gentle Vitamin C Serum|vitcd|30
+s|Vitamin C Boosting Serum|vitcd|30
+s|0.1% Gentle Retinol Serum|retinoide|30
+s|345 Relief Calming Serum||30
+c|To Be Youthful Eye Serum||30
+h|345 Relief Cream|niacinamida pantenol|50
+h|147 Barrier Cream|ceramidas|50
+h|Azulene 147HA Intensive Soothing Cream|hialuronico|50
+p|Green Tea Fresh Sun Cream SPF 50|spf|50
+p|Aqua Glowing Sunscreen SPF 50|spf|50
+@Numbuzin
+t|No.3 Super Glowing Essence Toner|niacinamida hialuronico|200
+t|No.1 Pure-Full Calming Herb Toner||300
+t|No.5 Vitamin Boosting Essential Toner|niacinamida vitcd|200
+t|No.5 Vitamin-Niacinamide Concentrated Pad|niacinamida vitcd|
+s|No.3 Skin Softening Serum|niacinamida hialuronico|50
+s|No.5 Vitamin Concentrated Serum|niacinamida vitcd|30
+s|No.5+ Glutathione Vitamin Concentrated Serum|niacinamida vitcd despig|30
+s|No.5 Goodbye Blemish Serum|niacinamida|50
+s|No.1 Pantothenic B5 Active Soothing Serum|pantenol niacinamida|50
+s|No.9 NAD Bio Lifting-sil Essence|peptidos|50
+c|No.9 NAD Retinol Eye Cream|retinoide|20
+h|No.1 Pantothenic B5 Active Soothing Cream|pantenol niacinamida|80
+h|No.3 Tan Tan Pore Cream||60
+@AXIS-Y
+l|Sunday Morning Refreshing Cleansing Foam||120
+l|Quinoa One Step Balanced Gel Cleanser||180
+t|Daily Purifying Treatment Toner||200
+s|Dark Spot Correcting Glow Serum|niacinamida|50
+s|Artichoke Intensive Skin Barrier Ampoule|ceramidas|30
+s|Spot The Difference Blemish Treatment|bha|15
+c|Vegan Collagen Eye Serum|peptidos|10
+h|Cera-Heart My Type Duo Cream|ceramidas|60
+h|Heartleaf My Type Calming Cream||60
+m|Mugwort Pore Clarifying Wash Off Pack||100
+p|Complete No-Stress Physical Sunscreen SPF 50|spf|50
+@VT Cosmetics
+l|Cica Mild Foam Cleanser|centella|300
+t|TX-Toning Toner|despig|200
+m|Cica Daily Soothing Mask|centella|350
+s|Cica Reedle Shot 100|centella|50
+s|Cica Reedle Shot 300|centella|50
+s|Cica Reedle Shot 700|centella|2
+s|Reti-A Reedle Shot 100|retinoide|50
+s|PDRN Essence 100||30
+h|PDRN Capsule Cream 100||50
+h|Cica Cream|centella|50
+@Mixsoon
+d|Bean Cleansing Oil||195
+d|Collagen Cleansing Balm||100
+l|Centella Cleansing Foam|centella|150
+t|Centella Asiatica Toner|centella|150
+t|Bean Toner||150
+s|Bean Essence||50
+s|Glacier Water Hyaluronic Acid Serum|hialuronico|100
+s|Centella Asiatica Essence|centella|100
+s|Bifida Ferment Essence||100
+s|Galactomyces Ferment Essence||100
+c|Bean Eye Cream||20
+h|Bean Cream||50
+h|Centella Asiatica Cream|centella|60
+p|Centella Asiatica Sun Cream SPF 50|spf centella|50
+@Haruharu Wonder
+d|Black Rice Moisture Cleansing Oil||150
+l|Black Rice Moisture 5.5 Soft Cleansing Gel||100
+l|Black Rice Triple AHA Gentle Cleansing Gel|aha|100
+t|Black Rice Hyaluronic Toner|hialuronico|150
+t|Black Rice Hyaluronic Toner Fragrance Free|hialuronico|150
+s|Black Rice Hyaluronic Anti-Wrinkle Serum|hialuronico|30
+s|Black Rice Probiotics Barrier Essence||120
+c|Black Rice Bakuchiol Eye Cream|bakuchiol|20
+h|Black Rice Hyaluronic Cream|hialuronico|50
+h|Black Rice 10 Hyaluronic Cream|hialuronico|50
+p|Black Rice Moisture Airyfit Daily Sunscreen SPF 50|spf|50
+p|Black Rice Pure Mineral Relief Daily Sunscreen SPF 50|spf|50
+@Pyunkang Yul
+l|Low pH Pore Deep Cleansing Foam||100
+l|Calming Low pH Foaming Cleanser||150
+t|Essence Toner||200
+t|Mist Toner||200
+t|Calming Clear Toner||200
+s|Moisture Serum||100
+s|Calming Clear Ampoule||30
+h|Calming Moisture Barrier Cream|ceramidas|50
+h|Nutrition Cream||100
+h|Intensive Repair Cream||50
+c|Black Tea Time Reverse Eye Cream||25
+c|Concentrated Eye Cream||
+@Ma:nyo
+d|Pure Cleansing Oil||200
+d|Herbgreen Cleansing Oil||200
+l|Deep Pore Cleansing Soda Foam||150
+s|Bifida Biome Complex Ampoule||50
+s|Galac Niacin 2.0 Essence|niacinamida|50
+s|Active Refresh Pure Vitamin C Serum|vitc|
+h|Bifida Biome Aqua Barrier Cream||80
+h|Bifida Biome Concentrate Cream||50
+@Etude
+l|SoonJung pH 6.5 Whip Cleanser||150
+d|SoonJung Cleansing Water||320
+d|SoonJung Lip and Eye Remover||100
+t|SoonJung pH 5.5 Relief Toner|pantenol centella|180
+h|SoonJung Panthensoside Cica Balm|pantenol centella|40
+h|SoonJung 2x Barrier Intensive Cream|pantenol centella|60
+h|SoonJung Hydro Barrier Cream|pantenol centella|75
+h|SoonJung 10-Free Moist Emulsion|pantenol centella|130
+h|Moistfull Collagen Cream|peptidos|75
+p|SoonJung Director's Mild Sun Cream SPF 50|spf|50
+@Heimish
+d|All Clean Balm||120
+d|All Clean Balm Mandarin||120
+l|All Clean Green Foam||150
+l|All Clean White Clay Foam||150
+s|Matcha Biome Redness Relief Serum||
+h|Moringa Ceramide Hyaluronic Hydrating Watery Cream|ceramidas hialuronico|80
+c|Marine Care Eye Cream||30
+@Banila Co
+d|Clean It Zero Original Cleansing Balm||100
+d|Clean It Zero Pore Clarifying Cleansing Balm|aha bha|100
+d|Clean It Zero Purifying Cleansing Balm||100
+d|Clean It Zero Calming Cleansing Balm|centella|100
+d|Clean It Zero Nourishing Cleansing Balm||100
+d|Clean It Zero Brightening Cleansing Balm||100
+l|Clean It Zero Foam Cleanser||150
+h|Dear Hydration Water Barrier Cream|hialuronico|50
+@Laneige
+l|Water Bank Blue Hyaluronic Cleansing Foam|hialuronico|150
+t|Cream Skin Cerapeptide Toner Moisturizer|ceramidas peptidos|170
+t|Cream Skin Refiner||150
+s|Water Bank Blue Hyaluronic Serum|hialuronico|50
+c|Water Bank Blue Hyaluronic Eye Cream|hialuronico|25
+h|Water Bank Blue Hyaluronic Cream|hialuronico|50
+h|Water Bank Blue Hyaluronic Gel Cream|hialuronico|50
+h|Bouncy and Firm Sleeping Mask||60
+m|Water Sleeping Mask EX||70
+@Innisfree
+l|Green Tea Amino Hydrating Cleansing Foam||150
+l|Volcanic Pore BHA Cleansing Foam|bha|150
+d|Green Tea Hydrating Amino Acid Cleansing Oil||150
+t|Green Tea Seed Hyaluronic Toner|hialuronico|170
+s|Green Tea Seed Hyaluronic Serum|hialuronico|80
+s|Green Tea Enzyme Vitamin C Brightening Serum|vitcd|30
+s|Retinol Cica Repair Ampoule|retinoide centella|30
+s|Black Tea Youth Enhancing Ampoule||50
+h|Green Tea Seed Hyaluronic Cream|hialuronico|50
+h|Jeju Cherry Blossom Tone Up Cream|niacinamida|50
+h|Dewy Glow Tone Up Cream|niacinamida|50
+c|Green Tea Seed Eye Cream||30
+m|Super Volcanic Pore Clay Mask|aha|100
+p|Daily UV Defense Sunscreen SPF 36|spf|50
+p|Tone Up No Sebum Sunscreen SPF 50|spf|50
+@Mediheal
+t|Madecassoside Blemish Pad|centella|
+t|Teatree Trouble Pad||
+t|Phyto-Enzyme Peeling Pad||
+m|N.M.F Aquaring Ampoule Mask|hialuronico|27
+m|Tea Tree Care Solution Essential Mask||24
+m|Collagen Impact Essential Mask||24
+m|Madecassoside Essential Mask|centella|24
+m|I.P.I Lightmax Ampoule Mask|niacinamida|27
+m|W.H.P White Hydrating Charcoal Mask||25
+s|PDRN Serum||
+@Biodance
+m|Bio-Collagen Real Deep Mask|niacinamida|34
+m|Refreshing Sea Kelp Real Deep Mask||34
+m|Hydro Cera-nol Real Deep Mask|ceramidas|34
+m|Rejuvenating Caviar PDRN Real Deep Mask||34
+s|Pore Perfecting Collagen Peptide Serum|peptidos|50
+h|Skin Glow Essence Cream||50
+@Dr.Jart+
+l|Dermaclear Micro Foam||120
+d|Dermaclear Micro Water||250
+t|Ceramidin Skin Barrier Serum Toner|ceramidas|150
+s|Ceramidin Skin Barrier Serum|ceramidas|30
+s|Cicapair Tiger Grass Serum|centella|30
+h|Ceramidin Skin Barrier Moisturizing Cream|ceramidas|50
+h|Cicapair Tiger Grass Cream|centella|50
+h|Cicapair Tiger Grass Color Correcting Treatment SPF 30|centella spf|50
+h|Vital Hydra Solution Biome Water Cream|hialuronico|50
+c|Ceramidin Eye Cream|ceramidas|
+m|Cicapair Tiger Grass Calming Mask|centella|
+m|Cryo Rubber with Moisturizing Hyaluronic Acid|hialuronico|
+@AESTURA
+l|Atobarrier 365 Foaming Cleanser||150
+t|Atobarrier 365 Hydro Essence|ceramidas|
+h|Atobarrier 365 Cream|ceramidas|80
+h|Atobarrier 365 Lotion|ceramidas|150
+h|Atobarrier 365 Hydro Soothing Cream|ceramidas|60
+@ILLIYOON
+h|Ceramide Ato Concentrate Cream|ceramidas|200
+h|Ceramide Ato Lotion|ceramidas|350
+h|Ceramide Ato Soothing Gel|ceramidas|175
+@I'm From
+t|Rice Toner|niacinamida|150
+t|Mugwort Essence||160
+t|Fig Boosting Essence||150
+s|Ginseng Serum||30
+h|Vitamin Tree Water Gel||75
+s|Rice Serum||30
+h|Rice Cream||50
+h|Mugwort Cream||50
+m|Honey Mask||120
+m|Mugwort Mask||110
+m|Fig Scrub Mask||120
+@Abib
+l|Acne Foam Cleanser Heartleaf Foam|bha|150
+t|Heartleaf Spot Pad Calming Touch||
+t|Calming Toner Skin Booster Heartleaf||200
+s|Glutathiosome Dark Spot Serum Vita Drop|niacinamida|50
+s|Collagen Dark Spot Serum||
+c|Collagen Eye Patch Jericho Rose Jelly||90
+c|Collagen Eye Cream Jericho Rose Tube||30
+h|Heartleaf Creme Calming Tube||75
+h|Sedum Hyaluron Creme Hydrating Pot|hialuronico|80
+m|Mild Acidic pH Sheet Mask Heartleaf Fit||30
+m|Rice Probiotics Overnight Mask Barrier Jelly||80
+p|Heartleaf Sun Essence Calming Drop SPF 50|spf|50
+p|Quick Sunstick Protection Bar SPF 50|spf|22
+@TIRTIR
+t|Milk Skin Toner|ceramidas niacinamida|150
+s|SOS Serum||50
+s|Ceramic Milk Ampoule|ceramidas|40
+h|Ceramic Cream|ceramidas|50
+c|Collagen Lifting Eye Cream||20
+p|Hydro UV Shield Sunscreen SPF 50|spf|50
+@Centellian24
+h|Madeca Cream Time Reverse|centella|50
+h|Madeca Cream Active Skin Formula|centella|50
+s|Madeca MelaCapture Ampoule|centella despig|
+c|Madeca Lifting Peptide Eye Cream|centella peptidos|
+@Mary&May
+s|Niacinamide Chaenomeles Sinensis Serum|niacinamida|30
+s|Marine Collagen Serum||30
+s|Vitamin B C E Lemon Niacinamide Serum|niacinamida|30
+s|Idebenone Blackberry Complex Serum||30
+s|Tranexamic Acid Glutathione Serum|despig|30
+c|Tranexamic Acid Glutathione Eye Cream|despig|30
+c|Retinol Bakuchiol Eye Cream|retinoide bakuchiol|
+h|Idebenone Blackberry Complex Intensive Cream||70
+p|Vegan Peptide Bakuchiol Sun Stick SPF 50|spf bakuchiol peptidos|18
+@Tocobo
+d|Calamine Pore Control Cleansing Oil||200
+l|Coconut Clay Cleansing Foam||150
+s|Vitamin C Brightening Serum|vitcd|
+c|Collagen Brightening Eye Gel Cream|niacinamida|30
+h|Multi Ceramide Cream|ceramidas|50
+p|Bio Watery Sun Cream SPF 50|spf|50
+p|Cotton Soft Sun Stick SPF 50|spf|19
+p|Cica Cooling Sun Stick SPF 50|spf centella|18
+p|Vita Tone Up Sun Cream SPF 50|spf|50
+@Jumiso
+l|Pore-Rest BHA Blackhead Clearing Facial Cleanser|bha|100
+s|All Day Vitamin Brightening Balancing Facial Serum|niacinamida|30
+s|Niacinamide 20 Serum|niacinamida|30
+s|Super Soothing Cica Aloe Serum|centella|30
+s|Yes I Am Toner Pad 5.5||
+h|Waterfull Hyaluronic Cream|hialuronico|50
+@iUNIK
+l|Centella Bubble Cleansing Foam|centella|150
+t|Tea Tree Relief Toner|centella|200
+s|Beta-Glucan Power Moisture Serum||50
+s|Tea Tree Relief Serum|centella niacinamida|50
+s|Propolis Vitamin Synergy Serum|niacinamida|50
+h|Centella Calming Gel Cream|centella|60
+s|Black Snail Restore Serum||50
+h|Beta-Glucan Daily Moisture Cream||60
+p|Centella Calming Daily Sunscreen SPF 50|spf centella|60
+@Benton
+l|Honest Cleansing Foam||150
+t|Aloe BHA Skin Toner|bha|200
+t|Deep Green Tea Toner||150
+s|Snail Bee High Content Essence|niacinamida bha|100
+s|Deep Green Tea Serum||30
+s|Fermentation Essence||100
+c|Fermentation Eye Cream|peptidos|30
+h|Snail Bee High Content Steam Cream|niacinamida bha|50
+h|Goodbye Redness Centella Gel|centella|100
+@Missha
+t|Time Revolution The First Essence 5X|niacinamida|150
+t|Time Revolution The First Treatment Essence|niacinamida|150
+s|Time Revolution Night Repair Ampoule 5X|niacinamida|50
+s|Vita C Plus Spot Correcting Concentrate Ampoule|vitc|15
+h|Super Aqua Cell Renew Snail Cream|niacinamida|52
+h|Time Revolution Night Repair Probio Ampoule Cream|niacinamida|50
+p|All Around Safe Block Essence Sun Milk SPF 50|spf|70
+p|All Around Safe Block Soft Finish Sun Milk SPF 50|spf|70
+@Neogen
+l|Real Fresh Foam Green Tea||160
+t|Bio-Peel Gauze Peeling Wine Pads|aha|
+t|Bio-Peel Gauze Peeling Lemon Pads|aha|
+s|Real Ferment Micro Essence||150
+s|Real Vita C Powder Lemon|vitc|20
+l|Real Cica Micellar Cleansing Foam|centella|
+p|Day-Light Protection Airy Sunscreen SPF 50|spf|50
+p|Day-Light Protection Sunscreen SPF 50|spf|50
+@Sulwhasoo
+d|Gentle Cleansing Oil||200
+l|Gentle Cleansing Foam||200
+t|Essential Comfort Balancing Water||150
+s|First Care Activating Serum||60
+s|Concentrated Ginseng Rejuvenating Serum||50
+c|Concentrated Ginseng Rejuvenating Eye Cream||20
+h|Concentrated Ginseng Rejuvenating Cream||60
+h|Essential Comfort Firming Cream||75
+m|Overnight Vitalizing Mask||120
+@The History of Whoo
+s|Bichup Self-Generating Anti-Aging Essence||50
+h|Gongjinhyang Qi and Jin Cream||50
+c|Gongjinhyang Qi and Jin Eye Cream||20
+@Goodal
+d|Green Tangerine Vita C Cleansing Oil||
+t|Green Tangerine Vita C Toner Pad|vitcd niacinamida|
+s|Green Tangerine Vita C Dark Spot Care Serum|vitcd niacinamida|40
+h|Green Tangerine Vita C Dark Spot Care Cream|vitcd niacinamida|50
+c|Green Tangerine Vita C Eye Cream|vitcd niacinamida|30
+@d'Alba
+s|White Truffle First Spray Serum|niacinamida|100
+s|White Truffle Vital Spray Serum|niacinamida|100
+h|White Truffle Double Cream||
+p|Waterfull Essence Sun Cream SPF 50|spf|50
+p|Waterfull Tone-up Sun Cream SPF 50|spf niacinamida|50
+@Belif
+d|Heavenly Homemade Cleansing Balm||
+l|Aqua Bomb Jelly Cleanser||160
+h|The True Cream Aqua Bomb||50
+h|The True Cream Moisturizing Bomb||50
+c|Moisturizing Eye Bomb||25
+m|Aqua Bomb Sleeping Mask||75
+@It's Skin
+s|Power 10 Formula VC Effector|vitcd|30
+s|Power 10 Formula VE Effector||30
+s|Power 10 Formula CO Effector||30
+s|Power 10 Formula GF Effector||30
+h|Prestige Crème D'Escargot||60
+@Mizon
+s|Snail Repair Intensive Ampoule|niacinamida|30
+s|Original Skin Energy Hyaluronic Acid 100 Ampoule|hialuronico|30
+h|All In One Snail Repair Cream|niacinamida|75
+c|Snail Repair Eye Cream|niacinamida|25
+c|Collagen Power Firming Eye Cream||
+h|Collagen Power Lifting Cream|niacinamida|75
+@Skinfood
+m|Rice Mask Wash Off||100
+m|Black Sugar Mask Wash Off||100
+t|Carrot Carotene Calming Water Pad||
+t|Royal Honey Propolis Enrich Toner|niacinamida|160
+h|Carrot Carotene Moist Cream||
+@Tony Moly
+t|Wonder Ceramide Mochi Toner|ceramidas|500
+h|The Chok Chok Green Tea Watery Cream||
+m|Egg Pore Tightening Cooling Pack||30
+s|Vital Vita 12 Synergy Ampoule|niacinamida|
+@Holika Holika
+h|Aloe 99% Soothing Gel||250
+s|Good Cera Super Ceramide Ampoule|ceramidas|
+h|Good Cera Super Ceramide Cream|ceramidas|60
+@Beplain
+l|Mung Bean pH-Balanced Cleansing Foam||160
+d|Mung Bean Cleansing Oil||200
+s|Cicaful Ampoule II|centella|30
+h|Cicaful Calming Gel|centella|
+@Dr.G
+h|Red Blemish Clear Soothing Cream|centella|70
+s|Red Blemish Clear Soothing Active Essence|centella|80
+l|Brightening Peeling Gel||120
+p|Green Mild Up Sun Plus SPF 50|spf|50
+@Dr.Ceuracle
+t|Pro Balance Biotics Clear Toner||
+s|Vegan Kombucha Tea Essence||150
+s|Royal Vita Propolis 33 Ampoule|niacinamida|30
+c|Royal Vita Propolis 33 Capsule Eye Cream|niacinamida|
+h|Vegan Kombucha Tea Gel Cream||75
+p|Cica Regen Vegan Sun SPF 50|spf centella|50
+@Dr. Melaxin
+s|Peel Shot Glow White Rice Ampoule||
+s|Cemenrete Calcium Volume Serum||
+@Eqqualberry
+t|Swimming Pool Toner|aha pha|155
+s|Vitamin Illuminating Serum|niacinamida vitcd|30
+s|Bakuchiol Plumping Serum|bakuchiol|30
+@BIOHEAL BOH
+h|Probioderm 3D Lifting Cream||50
+h|Panthenol Cica Blemish Cream|pantenol centella|
+@Aromatica
+t|Reviving Rose Infusion Treatment Toner||
+h|95% Organic Aloe Vera Gel||300
+h|Vitalizing Rosemary Decongesting Cream||
+@Blithe
+t|Vital Treatment 8 Nourishing Beans||150
+h|Pressed Serum Tundra Chaga||50
+h|Pressed Serum Crystal Iceplant||50
+m|Patting Splash Mask Soothing Healing Green Tea||150
+@By Wishtrend
+l|Green Tea Enzyme Powder Wash||110
+t|Mandelic Acid 5% Skin Prep Water|aha|120
+s|Pure Vitamin C 21.5% Advanced Serum|vitc|30
+h|Vitamin A-mazing Bakuchiol Night Cream|bakuchiol|30
+h|Vitamin 75 Maximizing Cream||50
+@Acwell
+l|Licorice pH Balancing Bubble Free Cleansing Gel||
+t|Licorice pH Balancing Cleansing Toner|niacinamida|150
+@Thank You Farmer
+t|True Water Deep Toner||
+p|Sun Project Water Sun Cream SPF 50|spf|50
+h|Miracle Age Cream||
+@Wellage
+s|Real Hyaluronic Blue 100 Ampoule|hialuronico|75
+@SEOUL1988
+s|Retinal Liposome 2% Black Ginseng Serum|retinoide|30
+c|Retinal Liposome 4% Fermented Bean Eye Cream|retinoide|30
+@SHAISHAISHAI
+c|Caffeine Shot Collagen Eye Cream|cafeina|
+@Arencia
+l|Fresh Rice Mochi Cleanser||120
+@Ongredients
+h|Skin Barrier Calming Lotion||220
+d|Butterfly Pea Cleansing Balm||
+@S.NATURE
+h|Aqua Squalane Moisturizing Cream||60
+s|Aqua Squalane Serum||50
+@Farmstay
+s|Collagen Water Full Moist Serum||250
+s|All In One Collagen Honey Ampoule||250
+h|Escargot Noblesse Intensive Cream||50
+@Secret Key
+t|Starting Treatment Essence|niacinamida|155
+h|Snail Repairing Gel Cream||50
+@Then I Met You
+d|Living Cleansing Balm||90
+l|Soothing Tea Cleansing Gel||
+@Iope
+s|Retinol Super Bounce Serum|retinoide|
+h|Super Vital Cream||50
+@Mamonde
+t|Rose Water Toner||250
+s|Flora Glow Rose Liquid Mask||80
+@Erborian
+h|CC Crème Centella SPF 25|centella spf niacinamida|45
+h|BB Crème Ginseng SPF 20|spf niacinamida|45
+h|Bamboo Crème Frappée||50
+d|Milk and Peel Balm||
+@Hada Labo
+t|Gokujyun Hyaluronic Lotion|hialuronico|170
+t|Gokujyun Premium Hyaluronic Lotion|hialuronico|170
+l|Gokujyun Hyaluronic Cleansing Foam|hialuronico|
+@The Ordinary
+l|Squalane Cleanser||50
+l|Glucoside Foaming Cleanser||150
+d|Glycolipid Cream Cleanser||150
+t|Glycolic Acid 7% Exfoliating Toner|aha|240
+t|Milky Toner||
+t|Saccharomyces Ferment 30% Milky Toner||100
+s|Niacinamide 10% Zinc 1%|niacinamida zinc|30
+s|Hyaluronic Acid 2% B5|hialuronico pantenol|30
+s|Multi-Peptide Copper Peptides 1% Serum|cobre peptidos hialuronico|30
+s|Multi-Peptide HA Serum|peptidos hialuronico|30
+s|Matrixyl 10% HA|peptidos hialuronico|30
+s|Argireline Solution 10%|peptidos|30
+s|Alpha Arbutin 2% HA|despig hialuronico|30
+s|Ascorbyl Glucoside Solution 12%|vitcd|30
+s|Ascorbyl Tetraisopalmitate Solution 20% in Vitamin F|vitcd|30
+s|Ethylated Ascorbic Acid 15% Solution|vitcd|30
+s|Ascorbic Acid 8% Alpha Arbutin 2%|vitc despig|30
+s|Vitamin C Suspension 23% HA Spheres 2%|vitc hialuronico|30
+s|Vitamin C Suspension 30% in Silicone|vitc|30
+s|100% L-Ascorbic Acid Powder|vitc|20
+s|Magnesium Ascorbyl Phosphate 10%|vitcd|30
+s|Retinol 0.2% in Squalane|retinoide|30
+s|Retinol 0.5% in Squalane|retinoide|30
+s|Retinol 1% in Squalane|retinoide|30
+s|Granactive Retinoid 2% Emulsion|retinoide|30
+s|Granactive Retinoid 2% in Squalane|retinoide|30
+s|Granactive Retinoid 5% in Squalane|retinoide|30
+s|Retinal 0.2% Emulsion|retinoide|15
+s|Retinal 0.5% Emulsion|retinoide|15
+s|Lactic Acid 5% HA|aha hialuronico|30
+s|Lactic Acid 10% HA|aha hialuronico|30
+s|Mandelic Acid 10% HA|aha hialuronico|30
+s|Salicylic Acid 2% Solution|bha|30
+s|Salicylic Acid 2% Anhydrous Solution|bha|30
+x|Azelaic Acid Suspension 10%|azelaico|30
+s|Marine Hyaluronics|hialuronico|30
+s|Amino Acids B5|pantenol|30
+s|Resveratrol 3% Ferulic Acid 3%||30
+s|EUK 134 0.1%||30
+s|Pycnogenol 5%||15
+s|Soothing Barrier Support Serum|centella niacinamida ceramidas|30
+s|Aloe 2% NAG 2% Solution||30
+s|Glycolic Acid 5% NAG Serum|aha|
+s|GF 15% Solution||30
+s|Volufiline 92% Pal-Isoleucine 1%||15
+c|Caffeine Solution 5% EGCG|cafeina|30
+c|Multi-Peptide Eye Serum|peptidos cafeina niacinamida|15
+h|Natural Moisturizing Factors HA|hialuronico|100
+h|Natural Moisturizing Factors Beta Glucan||100
+h|Natural Moisturizing Factors PhytoCeramides|ceramidas|100
+m|AHA 30% BHA 2% Peeling Solution|aha bha|30
+m|Salicylic Acid 2% Masque|bha|50
+a|100% Plant-Derived Squalane||30
+a|100% Organic Cold-Pressed Rose Hip Seed Oil||30
+a|B Oil||30
+p|UV Filters SPF 45 Serum|spf|60
+@CeraVe
+l|Limpiadora Hidratante|ceramidas hialuronico|236
+l|Gel Limpiador Espumoso|ceramidas hialuronico niacinamida|236
+l|Limpiador Espumoso Aceite|ceramidas hialuronico|236
+l|SA Limpiador Alisador|bha ceramidas hialuronico niacinamida|236
+l|Gel Limpiador Control Imperfecciones|bha niacinamida ceramidas|236
+d|Agua Micelar Limpiadora|niacinamida ceramidas|295
+d|Hydrating Cream to Foam Cleanser|ceramidas hialuronico|236
+s|Sérum Retinol Anti-Marcas|retinoide niacinamida ceramidas|30
+s|Resurfacing Retinol Serum|retinoide niacinamida ceramidas|30
+s|Skin Renewing Retinol Serum|retinoide hialuronico ceramidas|30
+s|Hydrating Hyaluronic Acid Serum|hialuronico ceramidas pantenol|30
+s|Skin Renewing Vitamin C Serum|vitc ceramidas hialuronico|30
+c|Crema Reparadora Contorno de Ojos|ceramidas hialuronico niacinamida|14
+h|Crema Hidratante|ceramidas hialuronico|340
+h|Loción Hidratante|ceramidas hialuronico|236
+h|Loción Hidratante Facial PM|ceramidas hialuronico niacinamida|52
+h|Loción Hidratante Facial AM SPF 30|spf ceramidas hialuronico niacinamida|52
+h|Loción Hidratante Facial SPF 50|spf ceramidas hialuronico niacinamida|52
+h|Gel Crema Hidratante Oil Control|ceramidas niacinamida|52
+h|Gel Control Imperfecciones|aha bha niacinamida ceramidas|40
+@La Roche-Posay
+l|Effaclar Gel Moussant Purificante|zinc|200
+l|Effaclar Gel Limpiador Micro-Exfoliante|bha|200
+l|Toleriane Limpiador Dermo-Protector||200
+l|Toleriane Limpiador Espumoso|niacinamida ceramidas|200
+l|Lipikar Syndet AP+|niacinamida|200
+d|Agua Micelar Ultra Piel Sensible||400
+d|Agua Micelar Ultra Piel Grasa Effaclar|zinc|400
+t|Effaclar Loción Astringente Microexfoliante|bha alcohol|200
+t|Agua Termal||150
+t|Serozinc|zinc|150
+s|Effaclar Suero Ultra Concentrado|aha bha pha niacinamida|30
+s|Hyalu B5 Sérum|hialuronico pantenol centella|30
+s|Pure Vitamin C10 Serum|vitc bha|30
+s|Pure Vitamin C12 Serum|vitc|30
+s|Retinol B3 Serum|retinoide niacinamida|30
+s|Niacinamide 10 Serum|niacinamida|30
+s|Mela B3 Serum|niacinamida despig|30
+s|Cicaplast B5 Sérum|pantenol|30
+s|Toleriane Rosaliac AR Concentrado||40
+x|Effaclar Duo+M|bha niacinamida zinc|40
+x|Effaclar K+||40
+x|Effaclar A.I. Corrector|niacinamida|15
+c|Pigmentclar Ojos|cafeina niacinamida|15
+c|Hyalu B5 Ojos|hialuronico pantenol|15
+c|Pure Vitamin C Eyes|vitc cafeina|15
+c|Toleriane Dermallergo Ojos||20
+c|Redermic R Ojos|retinoide|15
+h|Toleriane Dermallergo Crema||40
+h|Toleriane Dermallergo Fluido||40
+h|Toleriane Sensitive|niacinamida ceramidas|40
+h|Toleriane Sensitive Riche|niacinamida ceramidas|40
+h|Toleriane Double Repair|niacinamida ceramidas|75
+h|Toleriane Rosaliac AR SPF 30|spf|50
+h|Hyalu B5 Aquagel SPF 30|hialuronico pantenol spf|50
+h|Hyalu B5 Crema|hialuronico pantenol|40
+h|Hydraphase HA Ligera|hialuronico|50
+h|Hydraphase HA Rica|hialuronico|50
+h|Effaclar Mat|bha|40
+h|Effaclar H Iso-Biome Crema|niacinamida ceramidas|40
+h|Cicaplast Baume B5+|pantenol centella zinc|40
+h|Cicaplast Gel B5||40
+h|Redermic R|retinoide|30
+h|Mela B3 Crema SPF 30|niacinamida despig spf|40
+h|Nutritic Intense Rica||50
+p|Anthelios UVMune 400 Fluido Invisible SPF 50|spf|50
+p|Anthelios UVMune 400 Oil Control Fluido SPF 50|spf|50
+p|Anthelios UVMune 400 Oil Control Gel-Crema SPF 50|spf|50
+p|Anthelios UVMune 400 Crema Hidratante SPF 50|spf|50
+p|Anthelios Age Correct SPF 50|spf niacinamida hialuronico|50
+p|Anthelios Pigmentation Correct SPF 50|spf niacinamida|50
+p|Anthelios Mineral One SPF 50|spf|30
+@Vichy
+l|Normaderm Phytosolution Gel Purificante|bha zinc|200
+l|Pureté Thermale Gel Fresco||200
+d|Pureté Thermale Agua Micelar 3 en 1||400
+s|Minéral 89 Booster|hialuronico|50
+s|Minéral 89 Probiotic Fractions|niacinamida|30
+s|Liftactiv Supreme H.A. Epidermic Filler|hialuronico|30
+s|Liftactiv B3 Sérum Antimanchas|niacinamida despig aha|30
+s|Liftactiv Specialist Peptide-C Ampollas|vitc peptidos hialuronico|
+s|Liftactiv Supreme Vitamin C 15 Serum|vitc|20
+s|Liftactiv Retinol Specialist Serum|retinoide|30
+s|Liftactiv Collagen Specialist 16 Serum|peptidos niacinamida|30
+s|Normaderm Probio-BHA Sérum|bha niacinamida|30
+c|Minéral 89 Ojos|hialuronico cafeina|15
+c|Liftactiv Collagen Specialist Ojos|peptidos vitcd cafeina|15
+h|Minéral 89 Crema Boost de Hidratación 72H|hialuronico niacinamida|50
+h|Normaderm Phytosolution Cuidado Doble Corrección|bha hialuronico|50
+h|Aqualia Thermal Crema Ligera|hialuronico|50
+h|Aqualia Thermal Crema Rica|hialuronico|50
+h|Liftactiv Collagen Specialist|peptidos vitcd|50
+h|Liftactiv Collagen Specialist Noche|peptidos|50
+h|Liftactiv Supreme Día|vitcd|50
+h|Neovadiol Peri-Menopausia Día|niacinamida pha|50
+h|Neovadiol Post-Menopausia Día|niacinamida|50
+h|Slow Âge Crema SPF 30|spf|50
+p|Capital Soleil UV-Age Daily SPF 50|spf niacinamida|40
+p|Capital Soleil UV-Clear SPF 50|spf bha niacinamida|40
+p|Capital Soleil Fluido Matificante 3 en 1 SPF 50|spf|50
+@Avène
+l|Cleanance Gel Limpiador||200
+m|Cleanance Women Mascarilla Exfoliante|aha bha|50
+d|Agua Micelar||400
+d|Tolerance Loción Limpiadora Gelificada||200
+t|Agua Termal Spray||150
+s|Hyaluron Activ B3 Sérum Concentrado Rellenador|hialuronico niacinamida|30
+s|Vitamin Activ Cg Sérum Iluminador|vitcd niacinamida|30
+s|Cleanance Comedomed Intense|bha|
+h|RetrinAL 0.1 Intensive Cream|retinoide|30
+h|RetrinAL 0.05 Cream|retinoide|30
+x|Cleanance Comedomed Concentrado Anti-Imperfecciones||30
+x|Cicalfate+ Crema Reparadora|zinc|40
+c|Hyaluron Activ B3 Triple Corrección Ojos|hialuronico niacinamida|15
+c|Tolerance Contorno de Ojos||10
+c|Vitamin Activ Cg Ojos|vitcd|15
+h|Hyaluron Activ B3 Crema Renovación Celular|hialuronico niacinamida|50
+h|Hyaluron Activ B3 Aqua Gel|hialuronico niacinamida|50
+h|Hydrance Aqua Gel|hialuronico|50
+h|Hydrance Crema Rica||40
+h|Hydrance Ligera||40
+h|Tolerance Control Crema Calmante||40
+h|Antirougeurs Crema||40
+h|Antirougeurs Día SPF 30|spf|40
+p|Cleanance Solar SPF 50|spf|50
+p|Fluido Ultra SPF 50|spf|50
+p|Intense Protect SPF 50|spf|150
+p|Crema Solar SPF 50|spf|50
+@Bioderma
+l|Sébium Gel Moussant|zinc|200
+l|Sensibio Gel Moussant||200
+l|Hydrabio Gel Moussant||200
+l|Sébium Gel Moussant Actif|bha aha|200
+d|Sensibio H2O||500
+d|Sébium H2O|zinc|500
+d|Hydrabio H2O||500
+d|Pigmentbio H2O||250
+s|Hydrabio Sérum|hialuronico|40
+s|Pigmentbio C-Concentrate|vitc aha|15
+s|Sébium Sérum|bha aha|30
+x|Sébium Global|bha aha|30
+x|Sébium Pore Refiner|bha|30
+x|Sébium Night Peel|aha|40
+x|Sensibio DS+||40
+c|Sensibio Eye||15
+h|Sébium Kerato+|bha|30
+h|Sébium Hydra|ceramidas|40
+h|Sensibio Defensive||40
+h|Sensibio AR+||40
+h|Hydrabio Gel-Crème||40
+h|Hydrabio Crème||50
+h|Atoderm Intensive Baume|ceramidas niacinamida|200
+h|Atoderm Crème Ultra|niacinamida|200
+h|Cicabio Crème|centella hialuronico|40
+p|Photoderm Aquafluide SPF 50|spf|40
+p|Photoderm M SPF 50|spf|40
+p|Photoderm Spot-Age SPF 50|spf|40
+p|Photoderm Crème SPF 50|spf|40
+@Eucerin
+l|DermoPure Gel Limpiador||200
+l|DermatoClean Gel Limpiador||200
+d|DermatoClean Agua Micelar||200
+t|DermatoClean Tónico Facial||200
+s|DermoPure Triple Effect Sérum|bha despig|40
+s|Hyaluron-Filler Epigenetic Sérum|hialuronico|30
+s|Hyaluron-Filler Vitamina C Booster|vitc hialuronico|8
+s|Anti-Pigment Dual Sérum|despig hialuronico|30
+s|Anti-Pigment Skin Perfecting Sérum|despig|30
+s|Hyaluron-Filler 3x Effect Hydrating Booster|hialuronico|30
+c|Hyaluron-Filler Contorno de Ojos SPF 15|hialuronico spf|15
+c|Anti-Pigment Contorno de Ojos|despig|15
+h|Hyaluron-Filler Día SPF 15 Piel Seca|hialuronico spf|50
+h|Hyaluron-Filler Día SPF 30|hialuronico spf|50
+h|Hyaluron-Filler Noche|hialuronico pantenol|50
+h|Hyaluron-Filler Elasticity Día SPF 15|hialuronico spf|50
+h|Anti-Pigment Crema de Día SPF 30|despig spf|50
+h|Anti-Pigment Crema de Noche|despig pantenol|50
+h|DermoPure Fluido Matificante|bha|50
+h|AquaPorin Active Piel Seca||50
+h|Aquaphor Pomada Reparadora|pantenol|45
+h|Urea Repair Crema Facial 5%|urea|50
+x|DermoPure Protective Fluid SPF 30|bha spf|50
+p|Sun Oil Control Gel-Crema Dry Touch SPF 50|spf|50
+p|Sun Pigment Control Fluid SPF 50|spf despig|50
+p|Sun Photoaging Control Fluid SPF 50|spf hialuronico|50
+p|Sun Hydro Protect Fluido Ultraligero SPF 50|spf|50
+@ISDIN
+d|Micellar Solution||400
+d|Essential Cleansing Oil||200
+l|Acniben Gel Limpiador Purificante|bha|180
+s|Isdinceutics Flavo-C|vitc|30
+s|Isdinceutics Flavo-C Ultraglican Ampollas|vitc hialuronico|20
+s|Isdinceutics Flavo-C Melatonin||20
+s|Isdinceutics Retinal Smoothing|retinoide|50
+s|Isdinceutics Retinal Intense|retinoide|50
+s|Isdinceutics Melaclear Advanced|despig vitcd niacinamida|30
+s|Isdinceutics Hyaluronic Concentrate|hialuronico|30
+s|Isdinceutics Hyaluronic Booster|hialuronico|
+s|Isdinceutics Salicylic Renewal|bha|30
+s|Isdinceutics Instant Flash||
+c|Isdinceutics K-Ox Eyes|vitk hialuronico|15
+c|Isdinceutics Vital Eyes|cafeina|15
+h|Isdinceutics Hyaluronic Moisture Piel Normal a Seca|hialuronico|50
+h|Isdinceutics Age Contour|peptidos|50
+h|Acniben Gel-Crema Matificante|bha|40
+h|Acniben Repair||40
+h|Ureadin Hydration Crema Facial SPF 20|urea spf|50
+p|Fusion Water Magic SPF 50|spf|50
+p|Fusion Water Urban SPF 30|spf|50
+p|FotoUltra 100 Spot Prevent|spf|50
+p|FotoUltra Age Repair SPF 50|spf|50
+p|FotoUltra Solar Allergy SPF 100|spf|50
+p|Mineral Brush SPF 50|spf|
+p|Eryfotona Actinica SPF 100|spf|50
+p|Eryfotona Ageless SPF 50|spf|50
+p|Gel Cream Dry Touch SPF 50|spf|50
+@Sesderma
+s|C-Vit Liposomal Serum|vitcd|30
+s|C-Vit Sérum 5|vitcd|7
+s|C-Vit Radiance Serum Fluido Luminoso|vitcd|30
+s|Azelac RU Liposomal Serum|azelaico despig retinoide|30
+s|Hidraderm Hyal Liposomal Serum|hialuronico|30
+s|Reti Age Sérum Antienvejecimiento 3-Retinol System|retinoide|30
+s|Retises 0.5 Sérum|retinoide|
+s|Daeses Sérum Reafirmante||30
+s|Resveraderm Liposomal Serum||30
+s|Factor G Renew Liposomal Serum||30
+s|Acglicolic Classic Forte Sérum|aha|
+c|C-Vit Contorno de Ojos|vitcd|15
+c|Hidraderm Hyal Contorno de Ojos|hialuronico|15
+c|Reti Age Contorno de Ojos|retinoide|15
+c|K-Vit Contorno|vitk|15
+h|C-Vit Crema Facial Hidratante|vitcd|50
+h|Azelac RU Gel Crema Luminosa|azelaico despig|50
+h|Azelac Gel Hidratante Facial|azelaico|50
+h|Acglicolic Classic Crema Hidratante|aha|50
+h|Acglicolic 20 Crema Hidratante|aha|50
+h|Hidraderm Hyal Crema Facial|hialuronico|50
+h|Reti Age Crema Antienvejecimiento|retinoide|50
+h|Retises 0.25 Gel|retinoide|30
+h|Factor G Renew Crema||50
+x|Salises Gel Hidratante|bha|50
+l|Salises Gel Espuma Limpiadora|bha|300
+l|Sensyses Cleanser Classic||200
+p|Repaskin Fotoprotector Facial Seda SPF 50|spf|50
+@Martiderm
+s|Photo Age HA Ampollas|vitc hialuronico|60
+s|Proteos Liposome Ampollas|vitc|60
+m|Hidro Mask|hialuronico|
+s|Night Renew Ampollas|aha|60
+s|Smart Aging Ampollas||60
+s|Skin Complex Advanced Ampollas||60
+s|DSP Serum Antimanchas|despig vitcd|30
+c|Black Diamond Eye Corrector||
+c|DSP Contorno de Ojos||
+h|Black Diamond Proteoglycans Cream||50
+h|DSP Crema Iluminadora SPF 50|despig spf|40
+@Endocare
+s|C Ferulic Edafence Serum|vitc|30
+s|Radiance C Oil-Free Ampollas|vitc|
+s|Radiance C20 Proteoglicanos Ampollas|vitc|
+s|Tensage Sérum||30
+s|Tensage Ampollas||
+s|Hyaluboost Serum|hialuronico|30
+s|Renewal Retinol Serum 0.2|retinoide|30
+h|Cellage Firming Day Cream SPF 30|spf|50
+h|Cellage Firming Crema||50
+h|Tensage Crema||50
+h|Hydractive||
+c|Tensage Contorno de Ojos||15
+c|Renewal Eye Contour|retinoide|
+@Heliocare
+p|360 Water Gel SPF 50|spf|50
+p|360 Gel Oil-Free SPF 50|spf|50
+p|360 Pigment Solution Fluid SPF 50|spf|50
+p|360 MD A-R Emulsion SPF 50|spf niacinamida|50
+p|360 MD AK Fluid SPF 100|spf|50
+p|360 Mineral Tolerance Fluid SPF 50|spf|50
+p|360 Color Gel Oil-Free SPF 50|spf|50
+p|360 Fluid Cream SPF 50|spf|50
+p|360 Age Active Fluid SPF 50|spf|50
+p|Ultra Gel SPF 90|spf|50
+@Neoretin
+s|Discrom Control Serum Booster Fluid|retinoide despig|30
+h|Discrom Control Gel Cream SPF 50|spf retinoide despig|40
+h|Discrom Control Ultra Emulsion|retinoide despig|30
+@Biretix
+l|Cleanser Gel Limpiador|bha|200
+x|Duo Gel Anti-Imperfecciones|retinoide bha|30
+x|Tri-Active Gel|retinoide bha|50
+x|Tri-Active Spray|bha|100
+h|Hydramat Day SPF 30|spf|50
+h|Isorepair Crema Hidratante||50
+@Neostrata
+s|Skin Active Tri-Therapy Lifting Serum|pha hialuronico peptidos|30
+s|Retinol Repair Complex 0.5%|retinoide|30
+s|Retinol NAG 0.3 Night Serum|retinoide|30
+s|Antioxidant Defense Serum|pha|30
+h|Skin Active Matrix Support SPF 30|pha retinoide spf|50
+h|Skin Active Cellular Restoration|aha pha|50
+h|Skin Active Dermal Replenishment|pha|50
+h|Resurface Crema Forte 20 AHA|aha|50
+h|Resurface Gel Forte 15 AHA|aha|100
+h|Resurface High Potency Cream|aha pha|30
+h|Restore Bionic Face Cream|pha|50
+h|Restore Ultra Moisturizing Face Cream|pha|40
+c|Skin Active Intensive Eye Therapy|pha peptidos|15
+l|Foaming Glycolic Wash|aha pha|125
+l|Restore Facial Cleanser|pha|200
+@Sensilis
+s|Skin D-Pigment Chrono Lumi Serum|despig|30
+s|Eternalist A.G.E. Retinol Serum|retinoide|30
+s|Supreme Booster Serum||30
+s|Pure Age Perfection Serum|bha|30
+h|Eternalist A.G.E. Crema||50
+h|Upgrade Crema Lifting||50
+c|Origin Pro EGF-5 Eyes||15
+@SkinCeuticals
+l|LHA Cleansing Gel|bha aha|240
+l|Simply Clean||240
+l|Gentle Cleanser||200
+t|Blemish Age Toner|bha aha|200
+s|C E Ferulic|vitc|30
+s|Phloretin CF|vitc|30
+s|Silymarin CF|vitc bha|30
+s|Serum 10 AOX|vitc|30
+s|Hydrating B5|hialuronico pantenol|30
+s|H.A. Intensifier|hialuronico|30
+s|Discoloration Defense|despig niacinamida|30
+s|Blemish Age Defense|bha aha|30
+s|Retexturing Activator|urea|30
+s|Metacell Renewal B3|niacinamida peptidos|50
+s|P-Tiox|peptidos niacinamida pha|30
+s|Cell Cycle Catalyst|aha bha pha|30
+x|Retinol 0.3|retinoide|30
+x|Retinol 0.5|retinoide|30
+x|Retinol 1.0|retinoide|30
+x|Glycolic 10 Renew Overnight|aha|50
+c|A.G.E. Advanced Eye|cafeina|15
+c|AOX Eye Gel|vitc cafeina|15
+h|Triple Lipid Restore 2:4:2|ceramidas|48
+h|A.G.E. Interrupter Advanced||48
+h|Phyto Corrective Gel|hialuronico|30
+h|Daily Moisture||60
+p|Ultra Facial Defense SPF 50|spf|30
+p|Advanced Brightening UV Defense SPF 50|spf niacinamida despig|40
+@Medik8
+l|Surface Radiance Cleanse|aha|150
+l|Gentle Cleanse||150
+l|Clarifying Foam|aha bha|150
+d|Lipid-Balance Cleansing Oil||140
+d|Micellar Mousse||150
+t|Press and Glow|pha|200
+t|Press and Clear|bha|150
+t|Sleep Glycolic|aha|30
+s|Crystal Retinal 1|retinoide|30
+s|Crystal Retinal 3|retinoide|30
+s|Crystal Retinal 6|retinoide|30
+s|Crystal Retinal 10|retinoide|30
+s|Crystal Retinal 20|retinoide|30
+s|Intelligent Retinol 3TR|retinoide|15
+s|Intelligent Retinol 6TR|retinoide|15
+s|Super C Ferulic|vitcd|30
+s|C-Tetra|vitcd|30
+s|C-Tetra Luxe|vitcd|30
+s|Pure C15|vitc|30
+s|Hydr8 B5|hialuronico pantenol|30
+s|Hydr8 B5 Intense|hialuronico pantenol|30
+s|Liquid Peptides|peptidos|30
+s|Copper PCA Peptides|cobre peptidos|30
+s|Clarity Peptides|niacinamida peptidos zinc|30
+s|Niacinamide Peptides|niacinamida peptidos|30
+s|Bakuchiol Peptides|bakuchiol peptidos|30
+s|Oxy-R Peptides|despig|10
+c|Crystal Retinal Ceramide Eye|retinoide ceramidas|15
+c|Liquid Peptides Advanced MP Eye|peptidos|
+c|Eyelift Peptides|peptidos cafeina|15
+h|Total Moisture Daily Facial Cream|ceramidas hialuronico|50
+h|Ultimate Recovery Intense|ceramidas|30
+h|Advanced Night Restore|ceramidas|50
+h|Hydr8 Day 360 SPF 30|spf|50
+p|Advanced Day Total Protect SPF 30|spf|50
+p|Physical Sunscreen SPF 50|spf|60
+@Paula's Choice
+l|Skin Balancing Oil-Reducing Cleanser||237
+l|Resist Optimal Results Hydrating Cleanser||190
+l|Clear Pore Normalizing Cleanser|bha|177
+t|Skin Perfecting 2% BHA Liquid Exfoliant|bha|118
+t|Resist Daily Pore-Refining Solution 2% BHA|bha|88
+t|Calm 1% BHA Lotion Exfoliant|bha|100
+t|Skin Perfecting 8% AHA Gel Exfoliant|aha|100
+t|Skin Perfecting 6% Mandelic Acid 2% Lactic Acid Liquid Exfoliant|aha|100
+t|Skin Balancing Pore-Reducing Toner|niacinamida|190
+t|Skin Recovery Enriched Calming Toner||190
+s|10% Azelaic Acid Booster|azelaico bha|30
+s|10% Niacinamide Booster|niacinamida|20
+s|20% Niacinamide Treatment|niacinamida|20
+s|C15 Super Booster|vitc|20
+s|C5 Super Boost Moisturizer|vitc|
+s|C25 Super Booster|vitc|15
+s|1% Retinol Treatment|retinoide|30
+s|0.3% Retinol 2% Bakuchiol Treatment|retinoide bakuchiol|30
+s|1% Retinol Booster|retinoide|15
+s|Hyaluronic Acid Booster|hialuronico ceramidas|15
+s|Pro-Collagen Multi-Peptide Booster|peptidos|20
+s|Discoloration Repair Serum|despig niacinamida|30
+s|Resist Super Antioxidant Concentrate Serum|vitcd|30
+x|Clear Daily Skin Clearing Treatment 2.5% Benzoyl Peroxide|bpo|67
+x|Clear Extra Strength Daily Skin Clearing Treatment 5% Benzoyl Peroxide|bpo|67
+c|Omega Complex Eye Cream|peptidos ceramidas|15
+c|Ceramide-Enriched Firming Eye Cream|ceramidas retinoide|15
+h|Water-Infusing Electrolyte Moisturizer|ceramidas|50
+h|Omega Complex Moisturizer||50
+h|Clinical Ceramide-Enriched Firming Moisturizer|ceramidas retinoide vitcd|50
+h|Skin Balancing Invisible Finish Moisture Gel|niacinamida ceramidas|60
+m|25% AHA 2% BHA Exfoliant Peel|aha bha|30
+p|Resist Super-Light Wrinkle Defense SPF 30|spf|60
+@The Inkey List
+d|Oat Cleansing Balm||150
+l|Salicylic Acid Cleanser|bha|150
+l|Hyaluronic Acid Cleanser|hialuronico|150
+l|Fulvic Acid Cleanser||150
+t|PHA Toner|pha niacinamida|100
+t|Glycolic Acid Toner|aha|100
+t|Beetroot Hydrating Toner||
+s|Hyaluronic Acid Serum|hialuronico peptidos|30
+s|Niacinamide Serum|niacinamida hialuronico|30
+s|Retinol Serum|retinoide|30
+s|Starter Retinol Serum|retinoide|30
+s|Advanced Retinal Serum|retinoide|30
+s|15% Vitamin C EGF Serum|vitcd peptidos|30
+s|30% Vitamin C Serum|vitc|30
+s|Tranexamic Acid Night Treatment|despig|30
+s|Alpha Arbutin Serum|despig|30
+s|Beta Hydroxy Acid Serum|bha|30
+s|Q10 Serum||30
+s|Collagen Peptide Serum|peptidos|30
+s|Bakuchiol|bakuchiol|30
+s|Polyglutamic Acid Serum||30
+s|Succinic Acid Treatment|bha|15
+x|10% Azelaic Acid Redness Relief Cream|azelaico|
+c|Caffeine Eye Cream|cafeina peptidos|15
+c|Retinol Eye Cream|retinoide|15
+c|Brighten-i Eye Cream||15
+h|Omega Water Cream|niacinamida ceramidas|50
+h|Bio-Active Ceramide Moisturizer|ceramidas|50
+h|Vitamin B C E Moisturizer|niacinamida|50
+h|Peptide Moisturizer|peptidos|50
+p|Dewy Sunscreen SPF 30|spf|
+p|Polyglutamic Acid Dewy Sunscreen SPF 30|spf|50
+@Drunk Elephant
+l|Beste No. 9 Jelly Cleanser||150
+d|Slaai Makeup-Melting Butter Cleanser||110
+s|C-Firma Fresh Day Serum|vitc|28
+s|T.L.C. Framboos Glycolic Night Serum|aha bha|30
+s|B-Hydra Intensive Hydration Serum|pantenol hialuronico|50
+h|A-Passioni Retinol Cream|retinoide peptidos|30
+s|D-Bronzi Anti-Pollution Sunshine Drops|peptidos|30
+m|T.L.C. Sukari Babyfacial|aha bha|50
+c|C-Tango Multivitamin Eye Cream|vitcd peptidos|15
+c|Shaba Complex Eye Serum|cobre|15
+h|Protini Polypeptide Cream|peptidos|50
+h|Lala Retro Whipped Cream|ceramidas|50
+h|Bora Barrier Repair Cream|ceramidas|50
+a|Virgin Marula Luxury Facial Oil||30
+p|Umbra Sheer Physical Daily Defense SPF 30|spf|60
+@Estée Lauder
+s|Advanced Night Repair Synchronized Multi-Recovery Complex|hialuronico peptidos|50
+s|Perfectionist Pro Rapid Brightening Treatment|vitcd|50
+s|Advanced Night Repair Intense Reset Concentrate|hialuronico|20
+t|Micro Essence Treatment Lotion||150
+l|Advanced Night Cleansing Gelée||100
+c|Advanced Night Repair Eye Supercharged Gel-Creme|hialuronico|15
+h|Revitalizing Supreme+ Youth Power Creme||50
+h|DayWear Creme SPF 15|spf|50
+@Lancôme
+s|Advanced Génifique||50
+s|Génifique Ultimate|hialuronico|30
+s|Rénergie H.C.F. Triple Serum|hialuronico vitcd niacinamida|50
+s|Clarifique Dual Essence|aha|150
+t|Tonique Confort|hialuronico|400
+d|Bi-Facil Desmaquillante de Ojos||125
+c|Advanced Génifique Yeux||15
+c|Rénergie Yeux||15
+h|Hydra Zen Crema||50
+h|Rénergie Multi-Lift Crema SPF 15|spf|50
+h|Absolue Crema Fundente||60
+h|Rénergie C.R.x Retinol|retinoide vitcd|
+p|UV Expert Supra Screen SPF 50|spf|50
+@Clinique
+l|Liquid Facial Soap Mild||200
+d|Take The Day Off Cleansing Balm||125
+d|Take The Day Off Makeup Remover||125
+t|Clarifying Lotion 2|bha alcohol|400
+t|Clarifying Lotion 3|bha alcohol|400
+s|Even Better Clinical Radical Dark Spot Corrector|vitcd bha|50
+s|Smart Clinical Repair Wrinkle Correcting Serum|peptidos retinoide|50
+s|Moisture Surge Hydrating Supercharged Concentrate|hialuronico|48
+s|Fresh Pressed Daily Booster Vitamin C 10%|vitc|
+c|All About Eyes|peptidos cafeina|15
+c|All About Eyes Rich|peptidos cafeina|15
+c|Smart Clinical Repair Wrinkle Correcting Eye Cream|peptidos|15
+h|Dramatically Different Moisturizing Lotion+|hialuronico urea|125
+h|Dramatically Different Moisturizing Gel||125
+h|Moisture Surge 100H Auto-Replenishing Hydrator|hialuronico cafeina|50
+h|Smart Clinical Repair Wrinkle Correcting Cream|peptidos|50
+@Clarins
+s|Double Serum||50
+s|Double Serum Eye||20
+s|Bright Plus Serum|vitcd|50
+h|Extra-Firming Día||50
+h|Multi-Active Día|niacinamida|50
+h|Super Restorative Día||50
+h|Hydra-Essentiel Crema|hialuronico|50
+a|Lotus Face Treatment Oil||30
+a|Blue Orchid Face Treatment Oil||30
+c|Total Eye Lift||15
+@Kiehl’s
+l|Ultra Facial Cleanser||150
+l|Calendula Deep Cleansing Foaming Face Wash||230
+d|Midnight Recovery Botanical Cleansing Oil||175
+t|Calendula Herbal-Extract Toner||250
+s|Clearly Corrective Dark Spot Solution|vitcd bha|50
+s|Powerful-Strength Line-Reducing Concentrate|vitc hialuronico|50
+s|Retinol Skin-Renewing Daily Micro-Dose Serum|retinoide ceramidas peptidos|50
+s|Vital Skin-Strengthening Hyaluronic Acid Super Serum|hialuronico|50
+s|Ultra Pure High-Potency 9.8% Glycolic Acid Serum|aha|30
+a|Midnight Recovery Concentrate|esenciales|30
+c|Creamy Eye Treatment with Avocado||14
+c|Powerful-Strength Dark Circle Reducing Vitamin C Eye Serum|vitc hialuronico|15
+h|Ultra Facial Cream|ceramidas|50
+h|Ultra Facial Oil-Free Gel Cream||50
+h|Super Multi-Corrective Cream|hialuronico|50
+m|Rare Earth Deep Pore Cleansing Mask||125
+p|Super Fluid UV Defense SPF 50|spf|50
+@Shiseido
+s|Ultimune Power Infusing Concentrate||50
+h|Vital Perfection Uplifting and Firming Cream||50
+s|Bio-Performance Skin Filler Serum|hialuronico|
+h|Essential Energy Hydrating Cream|hialuronico|50
+h|Benefiance Wrinkle Smoothing Cream||50
+c|Benefiance Wrinkle Smoothing Eye Cream||15
+l|Clarifying Cleansing Foam||125
+p|Expert Sun Protector Face Cream SPF 50|spf|50
+p|Urban Environment Age Defense Oil-Free SPF 30|spf|50
+@Caudalie
+l|Espuma Limpiadora Vinoclean||150
+d|Agua Micelar Limpiadora Vinoclean||200
+t|Agua de Belleza|esenciales alcohol|100
+s|Vinoperfect Sérum Resplandor Antimanchas||30
+s|Resveratrol-Lift Sérum Reafirmante|hialuronico|30
+s|Vinohydra Sérum SOS Hidratante|hialuronico|30
+s|Premier Cru El Sérum|hialuronico|30
+c|Resveratrol-Lift Bálsamo de Ojos|hialuronico|15
+c|Premier Cru Crema de Ojos||15
+h|Vinoperfect Crema de Noche Glicólica Antimanchas|aha niacinamida|50
+h|Vinoperfect Crema Iluminadora Antimanchas|niacinamida|50
+h|Resveratrol-Lift Crema Cachemir Redensificante|hialuronico|50
+h|Resveratrol-Lift Crema de Noche Infusión|hialuronico|50
+h|Vinohydra Crema Sorbete Hidratante||50
+m|Vinopure Mascarilla Purificante||
+x|Vinopure Sérum Anti-Imperfecciones|bha|30
+@Nuxe
+d|Very Rose Agua Micelar Calmante 3 en 1||200
+l|Rêve de Miel Gel Limpiador||200
+s|Super Serum 10||30
+s|Nuxuriance Ultra Sérum||30
+s|Merveillance Lift Sérum||30
+h|Crème Fraîche de Beauté Hidratante||30
+h|Nuxuriance Ultra Crema de Día SPF 20|spf|50
+h|Merveillance Lift Crema Terciopelo||50
+c|Nuxuriance Ultra Contorno de Ojos||15
+a|Huile Prodigieuse||100
+@Filorga
+s|Hydra-Hyal|hialuronico|30
+s|NCEF-Shot|hialuronico|15
+s|C-Recover Concentrado|vitc|
+s|Global-Repair Intensive||30
+h|Time-Filler 5XP|peptidos hialuronico|50
+h|Time-Filler Night|peptidos|50
+h|Oxygen-Glow Cream||50
+h|NCEF-Reverse|hialuronico|50
+c|Optim-Eyes|peptidos|15
+c|Time-Filler Eyes|peptidos|15
+m|Meso-Mask||50
+@Uriage
+l|Hyséac Gel Limpiador||150
+d|Agua Micelar Termal Piel Normal a Seca||250
+t|Agua Termal Uriage||150
+s|Hyséac Sérum Bi-Phase|bha|
+s|Dépiderm Sérum Iluminador Booster|vitcd|30
+h|Hyséac 3-Regul+|bha|40
+h|Eau Thermale Crema de Agua Ligera|hialuronico|40
+h|Roséliane Crema Anti-Rojeces||40
+h|Bariéderm Cica-Crema|pantenol centella|40
+h|Age Absolu Crema Redensificante||50
+p|Bariésun Crema SPF 50|spf|50
+p|Hyséac Fluido SPF 50|spf|50
+@SVR
+l|Sebiaclear Gel Moussant|pha|200
+l|Topialyse Gel Lavant||200
+s|Ampoule B3 Hydra|niacinamida|30
+s|Ampoule A Lift|retinoide|30
+s|Ampoule C Anti-Ox|vitcd|30
+s|Ampoule Refresh||
+s|Clairial Ampoule||30
+s|Sebiaclear Sérum|pha niacinamida|30
+x|Sebiaclear Active|pha niacinamida|40
+c|Densitium Contour des Yeux||15
+h|Densitium Crème||50
+h|Sensifine AR Crème||40
+p|Sun Secure Fluide SPF 50|spf|50
+p|Sun Secure Extreme SPF 50|spf|50
+@Ducray
+l|Keracnyl Gel Limpiador|bha|200
+x|Keracnyl PP+ Crema Anti-Imperfecciones|niacinamida|30
+x|Keracnyl Glycolic+ Crema Desincrustante Unificante|aha bha|30
+s|Keracnyl Sérum|aha bha|30
+s|Melascreen Sérum|niacinamida|30
+h|Melascreen Crema Noche|aha|50
+p|Melascreen Fluido Antimanchas SPF 50|spf|50
+@A-Derma
+h|Exomega Control Crema Emoliente||200
+h|Epitheliale A.H Ultra|hialuronico|40
+x|Biology-AC Global|bha|40
+p|Protect AC Fluido Matificante SPF 50|spf|40
+@Lierac
+s|Cica-Filler Sérum||30
+s|Lift Integral Sérum Tensor||30
+c|Diopti Crema Antiarrugas||15
+h|Hydragenist Crema||50
+@Noreva
+x|Exfoliac Global 6|aha bha|30
+l|Exfoliac Gel Moussant|aha|200
+@Bella Aurora
+s|B7 Antimanchas Sérum||30
+s|Booster+ Vitamina C 30|vitc|
+h|Bio10 Forte Tratamiento de Choque Antimanchas||30
+h|B-Core||
+h|Crema Antimanchas de Día SPF 15|spf|50
+p|UVA Plus Protector Solar Antimanchas SPF 50|spf|50
+@Skeyndor
+s|Power Hyaluronic Intensive Moisturising Booster|hialuronico|30
+s|Power Retinol Intensive Repairing Night Cream|retinoide|
+s|Power C+ Pure Concentrate 7.5%|vitc|
+h|Aquatherm Crema Hidratante||50
+p|Sun Expertise Protective Dry Oil SPF 50|spf|
+@Germaine de Capuccini
+s|Timexpert Radiance C+ Sérum|vitcd|30
+s|Timexpert SRNS Pro60+ Sérum||
+h|Timexpert Lift In Crema||50
+@Bepanthol
+h|Derma Crema Facial Hidratante Diaria SPF 25|pantenol spf|50
+h|Sensiderm Crema||
+@Cetaphil
+l|Limpiador Facial Piel Sensible|niacinamida pantenol|236
+l|Limpiador Espumoso Piel Mixta a Grasa|niacinamida pantenol|236
+h|Loción Hidratante|niacinamida pantenol|237
+h|Crema Hidratante|niacinamida pantenol|453
+h|Pro Oil Control SPF 30|spf|
+h|Bright Healthy Radiance Crema de Día SPF 15|niacinamida spf|50
+@Differin
+x|Gel Adapaleno 0.1%|retinoide|30
+x|Crema Adapaleno 0.1%|retinoide|30
+@Epiduo
+x|Gel|retinoide bpo|30
+@Benzacne
+x|Gel 5%|bpo|40
+x|Gel 2.5%|bpo|
+@Peroxiben
+x|Plus Gel 5%|bpo|30
+@Skinoren
+x|Crema 20%|azelaico|30
+@Finacea
+x|Gel 15%|azelaico|30
+@Garnier
+d|Skin Active Agua Micelar Todo en 1||400
+d|Skin Active Agua Micelar Bifásica en Aceite||400
+l|Skin Active Pure Active Gel 3 en 1|bha|150
+s|Skin Active Vitamina C Sérum Antimanchas|vitcd niacinamida bha|30
+s|Skin Active Vitamina C Sérum de Noche|vitc hialuronico|30
+s|Skin Active Pure Active Sérum Anti-Imperfecciones AHA BHA|aha bha niacinamida|30
+c|Skin Active Vitamina C Crema de Ojos|vitcd niacinamida cafeina|15
+h|Skin Active Vitamina C Crema de Día SPF 25|vitcd spf|50
+h|Skin Active Hyaluronic Aloe Gel|hialuronico|50
+p|Skin Active Vitamina C Fluido Diario UV SPF 50|spf vitcd|40
+p|Delial Sensitive Advanced Fluido Facial SPF 50|spf|40
+@L'Oréal
+s|Revitalift Filler Sérum 1.5% Ácido Hialurónico Puro|hialuronico|30
+s|Revitalift Laser Retinol Puro 0.2% Sérum de Noche|retinoide|30
+s|Revitalift Clinical 12% Vitamina C Pura Sérum|vitc|30
+s|Revitalift Laser 10% Ácido Glicólico Puro Sérum|aha|30
+s|Bright Reveal Sérum Antimanchas Niacinamida|niacinamida|30
+s|Glycolic Bright Sérum Iluminador|aha|30
+c|Revitalift Filler Sérum de Ojos 2.5% Hialurónico Cafeína|hialuronico cafeina|20
+h|Revitalift Laser X3 Crema de Día|aha hialuronico|50
+h|Revitalift Laser X3 Crema de Noche|aha hialuronico|50
+h|Revitalift Filler Crema de Día|hialuronico|50
+h|Age Perfect Golden Age Crema de Día||50
+h|Hydra Genius Aloe Water|hialuronico|70
+p|Bright Reveal Fluido Antimanchas SPF 50|spf niacinamida vitcd|50
+p|Revitalift Clinical Fluido Anti-UV SPF 50 Vitamina C|spf vitcd|50
+@Olay
+s|Regenerist Retinol24 Sérum de Noche|retinoide niacinamida|40
+s|Regenerist Niacinamide24 Sérum|niacinamida|40
+s|Super Serum 5 en 1|niacinamida aha vitcd|30
+h|Regenerist Collagen Peptide24|peptidos niacinamida|50
+h|Regenerist Retinol24 Crema de Noche|retinoide niacinamida|50
+h|Regenerist Crema 3 Zonas|niacinamida peptidos|50
+h|Regenerist Vitamin C AHA24|vitcd aha niacinamida|50
+h|Total Effects 7 en Uno Día SPF 15|niacinamida spf|50
+c|Regenerist Retinol24 Contorno de Ojos|retinoide niacinamida|15
+@Neutrogena
+l|Hydro Boost Gel de Agua Limpiador|hialuronico|200
+l|Visibly Clear Gel Limpiador Diario|bha|200
+l|Clear and Defend Gel Facial|bha|200
+s|Hydro Boost Sérum|hialuronico|30
+s|Retinol Boost Sérum|retinoide|30
+s|Bright Boost Sérum Iluminador||30
+h|Hydro Boost Gel de Agua|hialuronico|50
+h|Hydro Boost Gel-Crema|hialuronico|50
+h|Retinol Boost Crema|retinoide|50
+h|Retinol Boost Crema de Día SPF 15|retinoide spf|50
+c|Hydro Boost Contorno de Ojos|hialuronico|15
+c|Retinol Boost Contorno de Ojos|retinoide|15
+p|Clear and Defend Fluido SPF 30|spf|
+p|Hydro Boost City Shield SPF 25|spf hialuronico|50
+@Nivea
+h|Creme||150
+h|Soft||200
+h|Q10 Power Antiarrugas Crema de Día SPF 15|spf|50
+h|Q10 Power Antiarrugas Crema de Noche||50
+h|Cellular Expert Filler Crema de Día SPF 15|hialuronico spf|50
+h|Cellular Luminous 630 Antimanchas Crema de Día SPF 50|despig spf|40
+s|Cellular Luminous 630 Antimanchas Sérum|despig hialuronico|30
+s|Q10 Power Antiarrugas Sérum||30
+c|Cellular Luminous 630 Contorno de Ojos|despig hialuronico|15
+d|MicellAir Agua Micelar||400
+l|Derma Skin Clear Gel Limpiador|bha niacinamida|150
+s|Derma Skin Clear Exfoliante Nocturno|aha bha|40
+p|Sun UV Facial Triple Protección Antiedad SPF 50|spf|40
+@Deliplus
+s|Vitamina C Sérum Facial|vitcd|
+s|Sérum Ácido Hialurónico|hialuronico|
+s|Sérum Retinol|retinoide|
+s|Sérum Niacinamida|niacinamida|
+s|Regenessens Sérum Facial||
+h|Vitamina C Crema de Día|vitcd|50
+h|Sisbela Reafirm Crema||50
+h|Sisbela Retinol Crema de Noche|retinoide|50
+h|Hidrata 24h Crema Facial||50
+d|Agua Micelar Piel Sensible||400
+p|Sun Care Fluido Facial SPF 50|spf|50
+p|Protector Facial Invisible SPF 50|spf|50
+@Babaria
+s|Vitamina C Sérum Facial|vitcd|50
+s|Ácido Hialurónico Sérum Facial|hialuronico|50
+s|Bakuchiol Sérum Facial|bakuchiol|50
+s|Niacinamida Sérum Facial|niacinamida|50
+s|Retinol Sérum Facial|retinoide|50
+h|Vitamina C Crema Facial SPF 15|vitcd spf|50
+h|Aloe Vera Crema Facial 24 Horas||50
+@Revolution Skincare
+s|10% Niacinamide 1% Zinc Serum|niacinamida zinc|30
+s|2% Hyaluronic Acid Hydrating Serum|hialuronico|30
+s|0.2% Retinol Serum|retinoide|30
+s|0.5% Retinol Serum with Rosehip Seed Oil|retinoide|30
+s|12.5% Vitamin C Super Serum|vitcd|30
+s|2% Salicylic Acid Targeted Blemish Serum|bha|30
+s|2% Alpha Arbutin HA Serum|despig hialuronico|30
+c|5% Caffeine Hyaluronic Acid Eye Serum|cafeina hialuronico|30
+@Byoma
+l|Creamy Jelly Cleanser|ceramidas|175
+l|Milky Oil Cleanser|ceramidas|
+t|Balancing Face Mist|ceramidas|100
+t|Hydrating Milky Toner|ceramidas|
+s|Hydrating Serum|ceramidas|30
+s|Clarifying Serum|ceramidas bha|30
+s|Brightening Serum|ceramidas niacinamida|30
+s|Sensitive Retinol Oil|retinoide ceramidas|30
+h|Moisturizing Gel Cream|ceramidas niacinamida|50
+h|Moisturizing Rich Cream|ceramidas|50
+c|Hydrating Recovery Oil Eye Gel|ceramidas|
+@Typology
+s|Sérum Retinol 0.3% Bakuchiol|retinoide bakuchiol|15
+s|Sérum Vitamina C 11%|vitcd|15
+s|Sérum Niacinamida 12%|niacinamida|30
+s|Sérum Ácido Hialurónico 1.5%|hialuronico|30
+s|Sérum Ácido Glicólico 10%|aha|30
+c|Sérum Contorno de Ojos Cafeína 5% Niacinamida|cafeina niacinamida|15
+@Geek & Gorgeous
+s|C-Glow|vitc|30
+s|A-Game 5|retinoide|30
+s|A-Game 10|retinoide|30
+s|A-Game 20|retinoide|30
+s|B-Bomb|niacinamida|30
+s|aPAD|azelaico|30
+s|Hydration Station|hialuronico|30
+t|Cheer Up|bha|100
+t|Smooth Out|aha|100
+s|101 Liquid Hydration||
+@Naturium
+s|Vitamin C Complex Serum|vitc|30
+s|Niacinamide Serum 12% Plus Zinc 2%|niacinamida zinc|30
+s|Retinol Complex Serum|retinoide bakuchiol|30
+s|Tranexamic Topical Acid 5%|despig|30
+s|Azelaic Topical Acid 10%|azelaico|30
+s|Multi-Peptide Advanced Serum|peptidos cobre|30
+@Good Molecules
+s|Discoloration Correcting Serum|despig niacinamida|30
+s|Niacinamide Serum|niacinamida|30
+s|Hyaluronic Acid Serum|hialuronico|30
+h|Gentle Retinol Cream|retinoide bakuchiol|30
+t|Niacinamide Brightening Toner|niacinamida vitcd|120
+c|Yerba Mate Wake Up Eye Gel|cafeina peptidos|30
+@Glow Recipe
+t|Watermelon Glow PHA BHA Pore-Tight Toner|pha bha|150
+s|Watermelon Glow Niacinamide Dew Drops|niacinamida hialuronico|40
+s|Plum Plump Hyaluronic Serum|hialuronico|30
+s|Guava Vitamin C Dark Spot Serum|vitcd despig|30
+s|Strawberry Smooth BHA AHA Salicylic Serum|bha aha|30
+h|Watermelon Glow Pink Juice Moisturizer|hialuronico|50
+h|Plum Plump Hyaluronic Cream|hialuronico|50
+c|Avocado Melt Retinol Eye Sleeping Mask|retinoide|15
+c|Guava Vitamin C Bright-Eye Gel Cream|vitcd|
+m|Watermelon Glow AHA Night Treatment|aha hialuronico|60
+@Youth To The People
+l|Superfood Cleanser||237
+s|15% Vitamin C Clean Caffeine Energy Serum|vitc cafeina|30
+s|Retinal Niacinamide Youth Serum|retinoide niacinamida|30
+h|Superfood Air-Whip Moisture Cream|hialuronico|59
+@Tatcha
+d|The Camellia Cleansing Oil||150
+l|The Rice Wash||120
+t|The Essence||150
+s|The Dewy Serum|aha hialuronico|30
+h|The Water Cream||50
+h|The Dewy Skin Cream|hialuronico|50
+@SK-II
+t|Facial Treatment Essence||230
+s|Genoptics Ultraura Essence|niacinamida|
+h|Skinpower Cream|niacinamida|50
+@Sunday Riley
+s|Good Genes All-In-One Lactic Acid Treatment|aha|30
+s|C.E.O. 15% Vitamin C Brightening Serum|vitcd|30
+s|A+ High-Dose Retinoid Serum|retinoide|30
+a|Luna Sleeping Night Oil|retinoide|35
+@Dermalogica
+l|Special Cleansing Gel||250
+d|PreCleanse||150
+m|Daily Microfoliant|bha|74
+s|BioLumin-C Serum|vitcd|30
+s|Age Bright Clearing Serum|bha niacinamida|30
+s|Dynamic Skin Retinol Serum|retinoide|30
+h|Skin Smoothing Cream|hialuronico|50
+h|Active Moist||50
+p|Dynamic Skin Recovery SPF 50|spf|50
+@Dr. Dennis Gross
+m|Alpha Beta Universal Daily Peel|aha bha|
+s|Vitamin C Ferulic 15% Brightening Serum|vitc|30
+s|Advanced Retinol Ferulic Texture Renewal Serum|retinoide|30
+@Allies of Skin
+s|35% Vitamin C Perfecting Serum|vitcd|30
+h|Retinal Peptides Repair Night Cream|retinoide peptidos|50
+s|Mandelic Pigmentation Corrector Night Serum|aha despig|30
+@Murad
+s|Rapid Age Spot Correcting Serum|aha|30
+s|Retinol Youth Renewal Serum|retinoide|30
+s|Vita-C Glycolic Serum|vitc aha|30
+@Augustinus Bader
+h|The Cream||50
+h|The Rich Cream||50
+@Dr. Barbara Sturm
+s|Hyaluronic Serum|hialuronico|30
+h|Face Cream||50
+@Charlotte Tilbury
+h|Magic Cream|hialuronico|50
+s|Magic Serum Crystal Elixir|vitcd niacinamida|30
+@Elemis
+d|Pro-Collagen Cleansing Balm|esenciales|100
+h|Pro-Collagen Marine Cream||50
+h|Pro-Collagen Marine Cream SPF 30|spf|50
+@Dior
+s|Capture Totale Le Sérum||50
+h|Capture Totale Crema||50
+@Chanel
+s|Hydra Beauty Micro Sérum|hialuronico|50
+h|N°1 de Chanel Crema Revitalizante||50
+s|Le Lift Sérum||30
+@Sisley Paris
+s|Sisleÿa L'Intégral Anti-Âge Sérum||
+h|All Day All Year||50
+m|Black Rose Cream Mask||60
+@Biotherm
+s|Life Plankton Elixir||50
+h|Aquasource Gel Hialurónico|hialuronico|50
+h|Blue Therapy Red Algae Uplift Crema||50
+@Collistar
+s|Attivi Puri Ácido Hialurónico|hialuronico|30
+s|Attivi Puri Retinol|retinoide|30
+@Rituals
+h|The Ritual of Namaste Hydrating Day Cream||50
+@Kiko
+h|Hydra Pro Glow|hialuronico|50
+@Weleda
+h|Skin Food||75
+h|Granada Crema de Día Reafirmante||40
+a|Rosa Mosqueta Aceite Facial||
+@Embryolisse
+h|Lait-Crème Concentré||75
+@Topicrem
+h|Calm+ Crema Calmante||40
+@Freshly Cosmetics
+s|Golden Radiance Face Serum||30
+s|Blue Radiance Firming Serum||
+p|Healthy Protection Facial Sunscreen SPF 50|spf|
+h|Rose Quartz Facial Cream||50
+@Saigu Cosmetics
+h|Crema Facial Hidratante||50
+@Mádara
+s|Vitamin C Illuminating Recovery Serum|vitcd|30
+p|Plant Stem Cell Age-Defying Face Sunscreen SPF 30|spf|40
+@Altruist
+p|Dermatologist Sunscreen SPF 50|spf|100
+p|Dermatologist Sunscreen Face Fluid SPF 50|spf|50
+@Bioré
+p|UV Aqua Rich Watery Essence SPF 50|spf hialuronico|50
+p|UV Aqua Rich Light Up Essence SPF 50|spf|70
+@Anessa
+p|Perfect UV Sunscreen Skincare Milk SPF 50|spf|60
+@Canmake
+p|Mermaid Skin Gel UV SPF 50|spf|40
+@Skin Aqua
+p|Tone Up UV Essence SPF 50|spf|80
+@Supergoop!
+p|Unseen Sunscreen SPF 40|spf|50
+p|Play Everyday Lotion SPF 50|spf|
+p|Glowscreen SPF 40|spf hialuronico niacinamida|50
+@EltaMD
+p|UV Clear Broad-Spectrum SPF 46|spf niacinamida hialuronico|48
+p|UV Daily SPF 40|spf hialuronico|48
+@Rilastil
+p|Sun System D-Clar SPF 50|spf|50
+s|Aqua Intense 72H Sérum|hialuronico|30
+@Rejuran
+s|Healer Turnover Ampoule||30
+@First Aid Beauty
+h|Ultra Repair Cream|ceramidas|170
+t|Facial Radiance Pads|aha|
+@Glossier
+l|Milky Jelly Cleanser||177
+s|Super Bounce Serum|hialuronico pantenol|30
+@Fresh
+l|Soy Face Cleanser||150
+h|Rose Deep Hydration Face Cream|hialuronico|50
+m|Black Tea Firming Overnight Mask||100
+@Origins
+h|GinZing Ultra-Hydrating Energy-Boosting Cream|cafeina|50
+c|GinZing Refreshing Eye Cream|cafeina|15
+m|Clear Improvement Active Charcoal Mask||75
+t|Mega-Mushroom Relief and Resilience Treatment Lotion||200
+@Aveeno
+h|Face Calm Restore Oat Gel Moisturizer|ceramidas|50
+s|Face Calm Restore Triple Oat Serum||30
+@RoC
+s|Retinol Correxion Line Smoothing Serum|retinoide|30
+c|Retinol Correxion Line Smoothing Eye Cream|retinoide|15
+h|Retinol Correxion Deep Wrinkle Night Cream|retinoide|30
+s|Multi Correxion Revive Glow Vitamin C Serum|vitc|30
+@Vanicream
+l|Gentle Facial Cleanser||237
+h|Daily Facial Moisturizer|ceramidas hialuronico|89

@@ -24,7 +24,7 @@ const L = (() => {
   // ¿Aparece el término? En los nombres largos se perdona alguna letra mal leída por la cámara
   function hay(t, term) {
     if (new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])').test(t)) return true;
-    if (term.length < 9) return false;
+    if (term.length < 9 || /^vitamin/.test(term)) return false; // «vitamin e» no es una «vitamin c» mal leída
     const w = term.split(' ').length, ws = t.split(/[^a-z0-9'-]+/).filter(Boolean), tol = Math.floor(term.length / 7);
     for (let i = 0; i + w <= ws.length; i++) { const x = ws.slice(i, i + w).join(' '); if (x[0] === term[0] && lev(x, term, tol) <= tol) return true; }
     return false;
@@ -89,16 +89,29 @@ const L = (() => {
   const vacias = new Set(['de', 'con', 'the', 'and', 'para', 'del', 'la', 'el', 'en', 'y', 'ml', 'piel', 'facial']);
   const pal = s => norm(s).split(/[^a-z0-9+%]+/).filter(w => w && !vacias.has(w));
   const deMarca = (t, m) => { const j = x => norm(x).replace(/[-\s]+/g, ' '); return hay(j(t), j(m)); };
-  function casar(txt, cat) {
-    const t = norm(txt), tw = new Set(pal(txt)); let best = null;
+  // Marcas que son palabras corrientes: en un envase cualquiera saldrían por casualidad. Se buscan a mano o por el código
+  const corrientes = /^(simple|fresh|origins|native|plum|dove|essential|organic|natural|nature|natura|collagen|skin ?care|skin|derma|dermal|bio|pure|comfort|face|joy|prep|action|attitude|bubble|philosophy|hema|and|the|.{1,2})$/;
+  function casar(txt, cat, ean = '') {
+    const cod = ean.replace(/^0+(?=\d{12})/, ''), directo = cod && cat.find(p => p.e?.includes(cod)); if (directo) return directo;
+    const sol = s => norm(s).replace(/\b(?:spf|fps|lsf|ip) ?(\d+)\+*/g, ' spf$1 '), t = norm(txt), tw = new Set(pal(sol(txt))), lw = [...tw], hayMarca = {}; let best = null;
     for (const p of cat) {
-      if (!deMarca(t, p.m)) continue;
-      const w = pal(p.n), n = w.filter(x => tw.has(x) || x.length > 5 && [...tw].some(y => y[0] === x[0] && lev(x, y, 1) <= 1)).length / w.length;
-      if (n >= .7 && (!best || n > best.s || n === best.s && w.length > best.w)) best = { p, s: n, w: w.length };
+      if (!(hayMarca[p.m] ??= deMarca(t, p.m) && !(p.solo && corrientes.test(norm(p.m))))) continue;
+      const todas = [...new Set(pal(sol(p.n)))], w = todas.filter(x => !/^spf\d/.test(x)), si = w.filter(x => tw.has(x) || x.length > 5 && lw.some(y => y[0] === x[0] && lev(x, y, 1) <= 1)).length, n = si / w.length;
+      // La biblioteca es muy grande y tiene nombres cortos: ahí se exige más parecido
+      if (n < (p.solo ? w.length < 4 ? 1 : .8 : .7) || p.solo && w.length < 2) continue;
+      const s = si - (w.length - si) * 1.5 + (todas.some(x => /^spf\d/.test(x) && tw.has(x)) ? .5 : 0); // el SPF desempata, pero no hace falta que se lea
+      if (!best || s > best.s) best = { p, s };
     }
     return best?.p || null;
   }
-  const buscar = (q, cat) => { const w = pal(q); return w.length ? cat.filter(p => { const h = norm(p.m + ' ' + p.n + ' ' + TIPOS[p.t].n); return w.every(x => h.includes(x)); }).slice(0, 12) : []; };
+  const junta = s => norm(s).replace(/[^a-z0-9]+/g, '');
+  function buscar(q, cat, max = 30) { // primero lo que empieza por lo escrito y lo del catálogo
+    const w = pal(q), j = junta(q); if (!w.length) return [];
+    const out = []; for (const p of cat) { const h = p.h ||= norm(p.m + ' ' + p.n + ' ' + TIPOS[p.t].n) + ' ' + junta(p.m); if (w.every(x => h.includes(x)) || j.length > 5 && junta(p.m + p.n).includes(j)) out.push([p, (junta(p.m).startsWith(junta(w[0])) ? 2 : 0) + (p.solo ? 0 : 1)]); }
+    return out.sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]);
+  }
+  // biblioteca.json: { marcas: { marca: [[nombre, tipo, activos, ml, códigos]] } }. Solo sirve para reconocer y buscar: no se recomienda
+  const abre = j => Object.entries(j?.marcas || {}).flatMap(([m, l]) => l.map(([n, t, a, ml, e]) => ({ id: 'b-' + junta(m) + '-' + junta(n), m, n, t, a: a ? a.split(' ') : [], ml: ml || 0, e: e ? e.split(' ') : [], solo: 1 }))).filter(p => TIPOS[p.t] && p.a.every(k => ACT[k]));
 
   // ---------- Lo aprendido de las reacciones ----------
   // avisos: [{ pid, fecha, tipo: 'reaccion' | 'sinefecto', fuerza, sintomas, activos, inci }]
@@ -346,6 +359,6 @@ const L = (() => {
       out.push('BEGIN:VEVENT', `UID:skinster-${d}-${m}@skinster`, 'DTSTAMP:' + stamp, `DTSTART:${f.replace(/-/g, '')}T${h}`, `DTEND:${f.replace(/-/g, '')}T${p2(t / 60 | 0)}${p2(t % 60)}00`, `RRULE:FREQ=WEEKLY;BYDAY=${D[d]};UNTIL=${fin}T235959`, 'SUMMARY:' + e((m === 'am' ? 'Rutina de día' : 'Rutina de noche') + (duro ? ': toca ' + nombre(duro) : '')), 'DESCRIPTION:' + e(l.map((x, n) => (n + 1) + '. ' + nombre(q[x])).join('\n')), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Skinster', 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT'); } }
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Skinster//ES', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Skinster', ...out, 'END:VCALENDAR'].map(dobla).join('\r\n') + '\r\n';
   }
-  return { iso, day, add, addM, diff, dow, lunes, norm, hay, leer, casar, buscar, aprende, acts, fuerte, choque, reglas, semana, vence, reponer, analiza, recomienda, peso, progreso, proximo, freno, ics, nombre, embarazo };
+  return { iso, day, add, addM, diff, dow, lunes, norm, hay, leer, casar, buscar, abre, aprende, acts, fuerte, choque, reglas, semana, vence, reponer, analiza, recomienda, peso, progreso, proximo, freno, ics, nombre, embarazo };
 })();
 if (typeof module !== 'undefined') module.exports = L;

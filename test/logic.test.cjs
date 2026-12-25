@@ -23,6 +23,19 @@ A(L.leer('Sérum. Ingredientes: Aqua, Ascorbyl Glucoside, Glycerin, Propanediol,
 A.equal(L.casar('CeraVe developed with dermatologists Gel Limpiador Espumoso piel normal a grasa 236 ml', cat).id, 'cerave-espumoso'); A.equal(L.casar('Un bote cualquiera', cat), null);
 A.equal(L.casar('LA ROCHE POSAY MELA B3 DOUBLE DOSE', cat).id, 'lrp-melab3-double'); A(L.buscar('retinol ordinary', cat).some(c => c.id === 'ord-retinol02'));
 
+A.deepEqual(L.leer('Crema facial con vitamin E').activos, [], 'la vitamina E no es vitamina C ni K');
+// ---------- Biblioteca ----------
+const bib = L.abre(JSON.parse(read('biblioteca.json'))), todos = [...cat, ...bib], nBib = Object.values(JSON.parse(read('biblioteca.json')).marcas).flat().length;
+A(bib.length > 5000 && bib.length === nBib, 'todas las fichas de la biblioteca son válidas'); A.equal(new Set(todos.map(p => p.id)).size, todos.length, 'ids repetidos');
+for (const p of bib) A(p.m && p.n && p.ml >= 0 && !/[<>"\\]/.test(p.m + p.n) && p.e.every(e => /^\d{8,14}$/.test(e)), JSON.stringify(p));
+const caso = (txt, m, n) => { const p = L.casar(txt, todos); A(p && p.m === m && p.n.includes(n), txt + ': ' + JSON.stringify(p)); };
+caso('medicube PDRN PINK PEPTIDE SERUM 30ml', 'Medicube', 'PDRN Pink Peptide'); caso('PURITO SEOUL\nWonder Releaf Centella Serum Unscented\n60 ml', 'Purito Seoul', 'Centella Serum'); caso('ISNTREE Hyaluronic Acid Watery Sun Gel SPF50+ PA++++', 'Isntree', 'Watery Sun Gel');
+caso('some by mi AHA BHA PHA 30 DAYS MIRACLE TONER 150ml', 'Some By Mi', 'Miracle Toner'); caso('CeraVe developed with dermatologists Gel Limpiador Espumoso piel normal a grasa 236 ml', 'CeraVe', 'Gel Limpiador Espumoso'); caso('LA ROCHE POSAY MELA B3 DOUBLE DOSE', 'La Roche-Posay', 'Double Dose');
+caso('mixsoon BEAN ESSENCE 50ml', 'Mixsoon', 'Bean Essence'); caso('ILLIYOON CERAMIDE ATO CONCENTRATE CREAM 200ml', 'ILLIYOON', 'Concentrate Cream'); A.equal(L.casar('Un bote cualquiera. Simple face cream, fresh and pure skin. Natural day cream', todos), null);
+const conCod = bib.find(p => p.e.length); A.equal(L.casar('', todos, conCod.e[0].padStart(13, '0')), todos.find(p => p.e?.includes(conCod.e[0])));
+for (const q of ['cosrx snail', 'loreal revitalift', 'axis y', 'skin1004 centella', 'beauty of joseon', 'la roche posay effaclar', 'dr althea 345']) A(L.buscar(q, todos).length, 'no encuentra ' + q);
+A(L.buscar('retinol ordinary', todos)[0].id === 'ord-retinol02', 'primero el catálogo');
+
 // ---------- Rutina ----------
 const T = '2026-12-28', viejo = '2026-06-01', P = (id, tipo, activos, x = {}) => ({ id, tipo, activos, nombre: id, estado: 'uso', desde: viejo, uso: {}, ...x });
 const U = { objetivos: ['arrugas', 'poros'], piel: 'mixta', sensible: 'no', situaciones: [], estilo: 'media' }, ap0 = L.aprende([]);

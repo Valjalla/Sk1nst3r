@@ -21,9 +21,9 @@ const delItem = id => tx('items', 'readwrite', s => s.delete(id));
 const save = (...ks) => { memo = {}; return Promise.all(ks.map(k => tx('kv', 'readwrite', s => s.put(S[k], k)))).catch(trouble); };
 
 // ---------- Rutina de cada día ----------
-let view = 'hoy', sel = today(), booted = today(), semVer = 0, q = '', memo = {}, CAT = [], filtro = '';
+let view = 'hoy', sel = today(), booted = today(), semVer = 0, q = '', memo = {}, CAT = [], BIB = [], TODO = [], filtro = '';
 const byId = id => S.items.find(i => i.id === id);
-const catId = id => CAT.find(c => c.id === id);
+const catId = id => TODO.find(c => c.id === id);
 const label = i => i.nombre || i.marca || TIPOS[i.tipo]?.n || 'Producto';
 const vivos = () => S.items.filter(i => i.estado !== 'retirado');
 const sabe = () => memo.ap ||= L.aprende(S.avisos, S.items);
@@ -201,12 +201,12 @@ function rellena(i, d) {
   if (!i.uso.mano) { if (d.uso?.momento) i.uso.momento = d.uso.momento; if (d.uso?.veces) i.uso.veces = d.uso.veces; }
   if (i.spf && !i.activos.includes('spf')) i.activos.push('spf');
 }
-const deCat = c => ({ marca: c.m, nombre: c.n, tipo: c.t, activos: [...c.a], ml: c.ml, cat: c.id, uso: { ...c.uso }, spf: +(c.n.match(/SPF (\d+)/)?.[1] || 0) });
+const deCat = c => ({ marca: c.m, nombre: c.n, tipo: c.t, activos: [...c.a], ml: c.ml, cat: c.id, uso: { ...c.uso }, spf: +(c.n.match(/\b(?:SPF|FPS|LSF|IP|FP) ?(\d+)/i)?.[1] || 0) });
 function aplica(id, r) {
   for (const i of [S.drafts.find(x => x.id === id), S.items.find(x => x.id === id), ed?.i.id === id ? ed.i : null]) if (i) {
     const f = r.ficha, txt = [r.texto, f ? [f.marca, f.nombre].filter(Boolean).join(' ') : '', f?.ingredientes ? 'Ingredientes: ' + f.ingredientes : ''].filter(Boolean).join('\n');
     i.texto = [i.texto, txt].filter(Boolean).join('\n').slice(0, 9000);
-    const c = i.cat ? null : L.casar(i.texto, CAT); if (c) rellena(i, deCat(c));
+    const c = i.cat ? null : L.casar(i.texto, TODO, r.ean); if (c) rellena(i, deCat(c));
     if (f) rellena(i, { marca: f.marca, nombre: f.nombre, pao: f.pao });
     const d = L.leer(i.texto); rellena(i, d); if (!i.nombre) i.nombre = (r.texto.split('\n').find(l => l.length > 3 && l.length < 46 && /^[\p{L}\d]/u.test(l) && !(i.marca && L.norm(l) === L.norm(i.marca)) && !/ingred|\bml\b/i.test(l)) || '').trim();
     if (!ed || ed.i !== i) putItem(i).catch(trouble);
@@ -291,7 +291,7 @@ function ajustes() {
   <fieldset class="two"><div>${campo('u-am', 'Hora de la mañana', u.horas.am, 'type="time" data-h="am"')}</div><div>${campo('u-pm', 'Hora de la noche', u.horas.pm, 'type="time" data-h="pm"')}</div></fieldset>
   <h3>Avisos en el iPhone</h3><p class="note">Pasa tus rutinas al calendario del iPhone y te avisará mañana y noche. Si cambian, vuelve a pasarlas.</p><div class="row act">${btn('ics', 'Pasar al calendario', 'btn line')}</div>
   <h3>Copia de seguridad</h3><p class="note">${S.set.backupAt ? 'Última copia: ' + new Date(S.set.backupAt).toLocaleDateString('es') + '.' : 'Aún no has hecho ninguna.'} Si borras la app del iPhone se borran tus datos. Guarda una copia en Archivos de vez en cuando.</p><div class="row act">${framed ? '' : btn('export', 'Guardar copia', 'btn')}${btn('import', 'Recuperar copia', 'btn line')}</div>
-  <h3>Privacidad</h3><p class="note">Tus fotos, productos y respuestas no salen de este móvil. Si una foto tiene código de barras, consulto solo ese número en <a href="https://world.openbeautyfacts.org/" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a>.</p><p class="note">Skinster organiza cosmética. No sustituye a una consulta médica ni a lo que diga el envase. ${APP.nombre} ${APP.version}.</p>`);
+  <h3>Privacidad</h3><p class="note">Tus fotos, productos y respuestas no salen de este móvil. Si una foto tiene código de barras, consulto solo ese número en <a href="https://world.openbeautyfacts.org/" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a>.</p><p class="note">${BIB.length ? `Reconozco ${(CAT.length + BIB.length).toLocaleString("es-ES")} productos de ${new Set(TODO.map(c => c.m)).size.toLocaleString("es-ES")} marcas. ` : ""}Parte de la biblioteca viene de Open Beauty Facts, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>.</p><p class="note">Skinster organiza cosmética. No sustituye a una consulta médica ni a lo que diga el envase. ${APP.nombre} ${APP.version}.</p>`);
 }
 async function comparte(f) {
   try { if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] }); else { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } return true; }
@@ -314,7 +314,7 @@ const A = {
   async drop() { const id = ed.i.id; try { await delItem(id); } catch { return trouble(); } S.drafts = S.drafts.filter(d => d.id !== id); ed = null; review(); },
   etipo(v) { ed.i.tipo = v; if (v === 'spf' && !ed.i.activos.includes('spf')) ed.i.activos.push('spf'); editor(); }, eact(v) { const l = ed.i.activos; ed.i.actMano = true; ed.i.activos = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; editor(); },
   emom(v) { ed.i.uso = { ...ed.i.uso, momento: v, mano: true }; editor(); }, evez(v) { ed.i.uso = { ...ed.i.uso, veces: +v, mano: true }; editor(); }, epao(v) { ed.i.pao = +v; editor(); }, eabre(v) { ed.i.abierto = v; ed.i.cerrado = !v; editor(); }, edesde(v) { ed.desde = v; ed.i.desde = L.add(today(), dDesde[v]); if (v === 'nuevo' && !ed.i.abierto && !ed.i.cerrado) ed.i.abierto = today(); editor(); },
-  relee() { const i = ed.i; i.actMano = false; const c = L.casar(i.texto, CAT); if (c) rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); editor(); toast(i.activos.length ? 'Datos actualizados con el texto.' : 'No reconozco activos en ese texto.'); },
+  relee() { const i = ed.i; i.actMano = false; const c = L.casar(i.texto, TODO); if (c) rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); editor(); toast(i.activos.length ? 'Datos actualizados con el texto.' : 'No reconozco activos en ese texto.'); },
   async esave() {
     if (!ed.i.tipo) return; const { draft, ...i } = ed.i, fresh = ed.isNew; if (i.abierto > today()) i.abierto = today(); if (i.abierto) i.cerrado = false; if (!i.desde && i.abierto) i.desde = i.abierto;
     try { await putItem(i); } catch { return trouble(); } ed = null;
@@ -395,7 +395,7 @@ document.addEventListener('input', e => {
   const t = e.target, d = t.dataset; if (d.t && ed) { ed.i[d.t] = t.value; if (d.t === 'texto') { ed.i.inci = L.leer(t.value).inci; } } if (d.n && ed) ed.i[d.n] = Math.max(0, parseFloat(t.value.replace(',', '.')) || 0);
   if (d.u) { S.u[d.u] = t.value.trim(); save('u'); } if (d.h && /^\d\d:\d\d$/.test(t.value)) { S.u.horas[d.h] = t.value; save('u'); }
   if (t.id === 'q') { q = t.value; const p = t.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); }
-  if (t.id === 'b-q') { const l = L.buscar(t.value, CAT); $('#b-r').innerHTML = l.map(c => `<button type="button" class="ev" data-a="delCat" data-v="${esc(c.id)}"><span class="t">${dibujo(c.t)}</span><span><b>${esc(c.n)}</b><small>${esc(c.m)} · ${esc(TIPOS[c.t].n)}</small></span></button>`).join('') || (t.value.trim().length > 2 ? '<p class="note">No lo tengo en mi lista. Escríbelo tú o hazle una foto.</p>' : ''); }
+  if (t.id === 'b-q') { const l = L.buscar(t.value, TODO); $('#b-r').innerHTML = l.map(c => `<button type="button" class="ev" data-a="delCat" data-v="${esc(c.id)}"><span class="t">${dibujo(c.t)}</span><span><b>${esc(c.n)}</b><small>${esc(c.m)} · ${esc(TIPOS[c.t].n)}</small></span></button>`).join('') || (t.value.trim().length > 2 ? '<p class="note">No lo tengo en mi lista. Escríbelo tú o hazle una foto.</p>' : ''); }
 });
 document.addEventListener('change', e => {
   const t = e.target, f = t.type === 'file' ? [...t.files] : []; if (t.type === 'file') t.value = ''; if (t.id === 'e-abierto') editor(); if (!f.length) return;
@@ -408,7 +408,9 @@ sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
 
 // ---------- Arranque y actualización automática ----------
 let ver = null;
-async function catalogo() { try { const j = await (await fetch('recomendaciones.json', { cache: 'no-cache' })).json(); if (!Array.isArray(j.productos)) return; CAT = j.productos.filter(c => own(TIPOS, c.t) && c.a.every(a => own(ACT, a))); revisado = j.revisado; memo = {}; if (!sheet.open) render(); } catch {} }
+async function catalogo() { try { const j = await (await fetch('recomendaciones.json', { cache: 'no-cache' })).json(); if (!Array.isArray(j.productos)) return; CAT = j.productos.filter(c => own(TIPOS, c.t) && c.a.every(a => own(ACT, a))); TODO = [...CAT, ...BIB]; revisado = j.revisado; memo = {}; if (!sheet.open) render(); } catch {} }
+// La biblioteca grande solo sirve para reconocer y buscar: llega después y no frena el arranque
+async function biblioteca() { try { BIB = L.abre(await (await fetch('biblioteca.json', { cache: 'no-cache' })).json()); TODO = [...CAT, ...BIB]; } catch {} }
 async function fresh() {
   if (document.visibilityState !== 'visible') return;
   if (booted !== today()) { booted = today(); sel = booted; memo = {}; if (!sheet.open) render(); }
@@ -422,7 +424,7 @@ async function fresh() {
     dbh = await openDB(); const all = await tx('items', 'readonly', s => s.getAll()); S.items = all.filter(i => !i.draft); S.drafts = all.filter(i => i.draft);
     for (const k of KV) { const v = await tx('kv', 'readonly', s => s.get(k)); if (v) S[k] = k === 'set' || k === 'u' ? { ...S[k], ...v } : v; }
   } catch { toast('Este navegador no deja guardar datos. Los cambios se perderán al cerrar.'); }
-  vistosAntes = S.set.vistos && new Set(S.set.vistos); render(); await catalogo(); fresh(); document.addEventListener('visibilitychange', () => { fresh(); }); setInterval(fresh, 6e5);
+  vistosAntes = S.set.vistos && new Set(S.set.vistos); render(); await catalogo(); biblioteca(); fresh(); document.addEventListener('visibilitychange', () => { fresh(); }); setInterval(fresh, 6e5);
   if (!framed && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 }

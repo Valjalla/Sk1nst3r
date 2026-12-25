@@ -3,8 +3,8 @@ const APP = {
   // Identificador interno: no cambiarlo nunca. Da nombre a la base de datos y a las cachés; si cambia, la app deja de ver lo guardado.
   id: 'skinster',
   nombre: 'Skinster',
-  version: '1.0',
-  cache: 1, // súbelo si se añaden o quitan archivos en sw.js
+  version: '1.1',
+  cache: 2, // súbelo si se añaden o quitan archivos en sw.js
   portada: 5, // segundos de la animación de entrada
   pestanas: { hoy: 'Hoy', calendario: 'Calendario', productos: 'Productos', descubre: 'Descubre', evolucion: 'Evolución' },
 
@@ -98,7 +98,9 @@ const APP = {
   ],
   sintomas: { picor: 'Picor', escozor: 'Escozor', rojez: 'Rojez', sequedad: 'Sequedad o descamación', granitos: 'Granitos', ojos: 'Molestias en los ojos', hinchazon: 'Hinchazón o ronchas' },
   fuerzas: { leve: 'Leve', media: 'Molesta', fuerte: 'Fuerte' },
-  marcas: ['The Ordinary', 'CeraVe', 'La Roche-Posay', 'Vichy', 'Avène', 'Bioderma', 'Eucerin', 'ISDIN', 'Sesderma', 'Martiderm', 'Endocare', 'Heliocare', 'Neutrogena', 'Garnier', 'Nivea', "L'Oréal", 'Olay', 'Caudalie', 'Nuxe', 'Clarins', 'Clinique', 'Estée Lauder', 'Lancôme', 'Kiehl’s', 'Shiseido', "Paula's Choice", 'COSRX', 'Beauty of Joseon', 'SKIN1004', 'Some By Mi', 'Laneige', 'Medik8', 'SkinCeuticals', 'The Inkey List', 'Drunk Elephant', 'Uriage', 'SVR', 'Bella Aurora', 'Deliplus', 'Cien', 'Babaria', 'Weleda', 'Freshly', 'Sensilis', 'Neostrata', 'Biretix', 'Cetaphil', 'Differin', 'Cantabria Labs', 'Neoretin', 'Skeyndor', 'Germaine de Capuccini', 'Rituals', 'Sephora', 'Typology', 'Anua', 'Biodance', 'Revolution', 'Facetheory', 'Byoma', 'Q+A'],
+  marcas: ['The Ordinary', 'CeraVe', 'La Roche-Posay', 'Vichy', 'Avène', 'Bioderma', 'Eucerin', 'ISDIN', 'Sesderma', 'Martiderm', 'Endocare', 'Heliocare', 'Neutrogena', 'Garnier', 'Nivea', "L'Oréal", 'Olay', 'Caudalie', 'Nuxe', 'Clarins', 'Clinique', 'Estée Lauder', 'Lancôme', 'Kiehl’s', 'Shiseido', "Paula's Choice", 'COSRX', 'Beauty of Joseon', 'SKIN1004', 'Some By Mi', 'Laneige', 'Medik8', 'SkinCeuticals', 'The Inkey List', 'Drunk Elephant', 'Uriage', 'SVR', 'Bella Aurora', 'Deliplus', 'Cien', 'Babaria', 'Weleda', 'Freshly', 'Sensilis', 'Neostrata', 'Biretix', 'Cetaphil', 'Differin', 'Cantabria Labs', 'Neoretin', 'Skeyndor', 'Germaine de Capuccini', 'Rituals', 'Sephora', 'Typology', 'Anua', 'Biodance', 'Revolution', 'Facetheory', 'Byoma', 'Q+A',
+    // Corea y otras
+    'Isntree', 'Purito Seoul', 'Purito', 'Klairs', 'Innisfree', 'Mediheal', 'Torriden', 'Medicube', 'Round Lab', 'Dr.Jart', 'Etude', 'Mixsoon', 'Pyunkang Yul', 'Sulwhasoo', 'Benton', 'Dr.Althea', 'Goodal', 'Haruharu Wonder', 'Manyo', 'Neogen', 'Abib', 'Acwell', 'AESTURA', 'AXIS-Y', 'Banila Co', 'Belif', 'Beplain', "d'Alba", 'Farmstay', 'Heimish', 'ILLIYOON', 'Iope', "It's Skin", 'iUNIK', 'Jumiso', 'Make P:rem', 'Mamonde', 'Missha', 'Mizon', 'Numbuzin', 'Secret Key', 'Skinfood', 'Thank You Farmer', 'The Face Shop', 'The History of Whoo', 'Then I Met You', 'TIRTIR', 'VT Cosmetics', 'Wellage', 'Mary&May', 'Tocobo', 'Celimax', 'Dr. Melaxin', 'SEOUL1988', 'Centellian24', 'Dr.Ceuracle', 'Arencia', 'Ongredients', 'Aromatica', 'By Wishtrend', 'Blithe', 'Sungboon Editor', 'Eqqualberry', 'House of Hur', 'Parnell', 'BIOHEAL BOH', 'Rejuran', 'Esfolio', 'Tony Moly', 'Holika Holika', 'Erborian', 'Hada Labo', 'SHAISHAISHAI', 'Filorga', 'Lierac', 'Ducray', 'A-Derma', 'Noreva', 'Topicrem', 'Embryolisse', 'Jonzac', 'Bepanthol', 'Rilastil', 'Mixa', 'Diadermine', "Pond's", 'Yves Rocher', "L'Occitane", 'Elemis', 'Dermalogica', 'Murad', 'Tatcha', 'SK-II', 'Glow Recipe', 'Youth To The People', 'Sunday Riley', 'Naturium', 'Good Molecules', 'Geek & Gorgeous', 'Augustinus Bader', 'Charlotte Tilbury', 'Biotherm', 'Collistar', 'Bioré', 'Anessa', 'Altruist', 'EltaMD', 'Supergoop', 'Vanicream', 'Aveeno', 'Ziaja', 'Mustela', 'Balea', 'Lavera', 'Mádara'],
 
   // Frases de la portada
   frases: [

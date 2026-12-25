@@ -1,7 +1,7 @@
 // Primero la red (así siempre abre la última versión) y, sin conexión, la copia guardada.
 importScripts('config.js');
 const P = APP.id + '-', C = P + APP.cache;
-const F = ['./', 'index.html', 'app.css', 'config.js', 'logic.js', 'portada.js', 'foto.js', 'app.js', 'recomendaciones.json', 'manifest.webmanifest', 'icon-180.png', 'logo.svg', 'titulos.woff2'];
+const F = ['./', 'index.html', 'app.css', 'config.js', 'logic.js', 'portada.js', 'foto.js', 'app.js', 'recomendaciones.json', 'biblioteca.json', 'manifest.webmanifest', 'icon-180.png', 'logo.svg', 'titulos.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 // Solo se borran cachés propias: otras apps de la misma dirección usuario.github.io comparten este almacén
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith(P) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
