@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Skinster</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c4683">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Skinster">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="splash"><p class="marca">Skinster</p><div class="botes"></div><blockquote></blockquote></div>
+<script src="config.js"></script>
+<script src="portada.js"></script>
+<main id="main"><p class="boot">Abriendo…</p></main>
+<nav id="nav" aria-label="Secciones"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="mas" accept="image/*" multiple hidden>
+<input type="file" id="backup" accept=".json,application/json" hidden>
+<script src="logic.js"></script>
+<script src="foto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
