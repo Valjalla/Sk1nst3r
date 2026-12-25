@@ -1,1 +1,1 @@
-{"name":"skinster","private":true,"version":"1.0.0","scripts":{"test":"node test/logic.test.cjs"}}
+{"name":"app-personal","private":true,"version":"1.0.0","scripts":{"test":"node test/logic.test.cjs"}}

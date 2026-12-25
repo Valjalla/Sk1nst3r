@@ -1,4 +1,4 @@
-# Skinster
+# App personal
 
 App web instalable en el iPhone para organizar rutinas de cuidado facial. Sin dependencias ni compilación.
 
