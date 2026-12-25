@@ -36,6 +36,12 @@ const conCod = bib.find(p => p.e.length); A.equal(L.casar('', todos, conCod.e[0]
 for (const q of ['cosrx snail', 'loreal revitalift', 'axis y', 'skin1004 centella', 'beauty of joseon', 'la roche posay effaclar', 'dr althea 345']) A(L.buscar(q, todos).length, 'no encuentra ' + q);
 A(L.buscar('retinol ordinary', todos)[0].id === 'ord-retinol02', 'primero el catálogo');
 
+// ---------- Confirmar lo leído ----------
+A.equal(L.candidatos('LABORATOIRE DERMATOLOG1a\nATODERM\nCREME ULTRA\nPeaux normales', todos)[0].m, 'Bioderma', 'sin leer la marca, por el nombre'); A.equal(L.candidatos('Low pH\nGood Morning\nGel Cleanser', todos)[0].m, 'COSRX'); A.deepEqual(L.candidatos('Yogur natural azucarado', todos), []);
+r = L.leer('Modo de empleo: Aplicar por la noche, 2-3 veces por semana. Evitar los ojos. Ingredientes: Aqua, Glycerin, Retinol, Squalane, Tocopherol, Carbomer, Phenoxyethanol. Precauciones: uso externo');
+A.equal(r.modo, 'Aplicar por la noche, 2-3 veces por semana. Evitar los ojos.'); A.deepEqual(r.uso, { momento: 'pm', veces: 3 }); A.equal(r.inci.length, 7); A.equal(L.leer('Crema hidratante 50 ml').modo, '');
+const ING = JSON.parse(read('ingredientes.json')), ids = new Set(todos.map(p => p.id)); A(Object.keys(ING).length > 2000); for (const [k, v] of Object.entries(ING)) A(ids.has(k) && L.leer('Ingredientes: ' + v).inci.length > 5, k);
+
 // ---------- Rutina ----------
 const T = '2026-12-28', viejo = '2026-06-01', P = (id, tipo, activos, x = {}) => ({ id, tipo, activos, nombre: id, estado: 'uso', desde: viejo, uso: {}, ...x });
 const U = { objetivos: ['arrugas', 'poros'], piel: 'mixta', sensible: 'no', situaciones: [], estilo: 'media' }, ap0 = L.aprende([]);

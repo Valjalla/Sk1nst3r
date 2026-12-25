@@ -13,14 +13,15 @@ App web instalable en el iPhone para organizar rutinas de cuidado facial. Sin de
 | `public/logic.js` | Rutina semanal, lectura del envase, caducidad, aprendizaje, análisis y seguimiento |
 | `public/recomendaciones.json` | Catálogo. Los productos nuevos que se añadan aquí avisan en la app |
 | `public/biblioteca.json` | Productos que la app sabe reconocer y buscar, sin recomendarlos. Se genera con `tools/biblioteca.cjs` |
+| `public/ingredientes.json` | Listas de ingredientes de esos productos. Solo se baja cuando hace falta |
 | `tools/propios.txt` | Productos de la biblioteca escritos a mano, uno por línea |
-| `public/foto.js` y `public/ia/` | Lectura de texto y códigos de barras |
+| `public/foto.js` y `public/ia/` | Lectura de texto y códigos de barras, y recorte del producto, todo dentro del móvil |
 | `public/app.js`, `public/app.css` | Pantallas y estilos |
 
 Para añadir una recomendación: copia una entrada, dale un `id` nuevo y pon en `alta` la fecha de hoy. No cambies `APP.id` ni el nombre del repositorio después de instalar la app: se perdería lo guardado en el móvil.
 
 La app organiza rutinas cosméticas; no sustituye a un profesional sanitario.
 
-`public/biblioteca.json` contiene información de [Open Beauty Facts](https://world.openbeautyfacts.org/data), disponible con la licencia [ODbL](https://opendatacommons.org/licenses/odbl/1-0/), y se ofrece con esa misma licencia. Los datos son colaborativos y pueden tener errores.
+`public/biblioteca.json` y `public/ingredientes.json` contienen información de [Open Beauty Facts](https://world.openbeautyfacts.org/data), disponible con la licencia [ODbL](https://opendatacommons.org/licenses/odbl/1-0/), y se ofrecen con esa misma licencia. Los datos son colaborativos y pueden tener errores.
 
-Incluye [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), datos de [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (Apache 2.0), [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) y la tipografía Unbounded (SIL OFL 1.1).
+Incluye [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), datos de [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (Apache 2.0), [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT), [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT), el modelo [U²-Net](https://github.com/xuebinqin/U-2-Net) (Apache 2.0) y la tipografía Unbounded (SIL OFL 1.1).

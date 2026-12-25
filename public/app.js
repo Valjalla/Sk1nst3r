@@ -87,7 +87,7 @@ const TEST = [
 ];
 const pref = (p, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [p + '|' + k, v]));
 const escala = (a, o, v) => `<div class="esc">${Object.entries(NIVEL).map(([k, n]) => `<button type="button" data-a="${a}" data-v="${o}|${k}" aria-pressed="${String(v) === k}"><i style="--n:${k}"></i>${n}</button>`).join('')}</div>`;
-const formas = () => btn('uno', '<b>Hacer foto a un producto</b><small>Después puedes añadir los ingredientes y el código de barras.</small>') + btn('gallery', '<b>Elegir fotos de la galería</b><small>Una por producto. Luego las confirmas una a una.</small>') + btn('buscar', '<b>Buscar por nombre o escribirlo</b><small>Sin foto.</small>');
+const formas = () => btn('uno', '<b>Hacer foto a un producto</b><small>Lo recorto, leo la etiqueta y te pregunto si he acertado.</small>') + btn('gallery', '<b>Subir varias fotos a la vez</b><small>Una por producto. Las analizo todas y luego las confirmas una a una.</small>') + btn('buscar', '<b>Buscar por nombre o escribirlo</b><small>Sin foto.</small>');
 const fila = (i, extra = '') => `<button type="button" class="ev" data-a="ficha" data-v="${esc(i.id)}"><span class="t">${pic(i)}</span><span><b>${esc(label(i))}</b><small>${esc([i.marca, TIPOS[i.tipo]?.n].filter(Boolean).join(' · '))}</small>${extra}</span></button>`;
 function informe() {
   const w = plan(today()), r = L.analiza(S.items, S.u, sabe(), w, today()), G = { retirar: 'Retira o deja en pausa', ajustar: 'Con matices', bien: 'Puedes seguir usando' };
@@ -183,52 +183,99 @@ const lock = () => { if (lockY !== null) return; lockY = scrollY; document.body.
 const unlock = () => { if (lockY === null) return; const y = lockY; lockY = null; document.documentElement.classList.remove('fija'); document.body.style.top = ''; scrollTo(0, y); };
 
 // ---------- Fotos: primero se guardan todas, luego se leen en segundo plano ----------
-const nuevoItem = x => ({ id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), alta: today(), img: '', marca: '', nombre: '', tipo: '', activos: [], inci: [], texto: '', uso: {}, desde: '', abierto: '', cad: '', pao: 0, ml: 0, spf: 0, estado: 'uso', ...x });
+const nuevoItem = x => ({ id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), alta: today(), img: '', marca: '', nombre: '', tipo: '', activos: [], inci: [], texto: '', modo: '', inciDe: '', uso: {}, desde: '', abierto: '', cad: '', pao: 0, ml: 0, spf: 0, estado: 'uso', ...x });
 const leyendo = new Map(); let cola = Promise.resolve(), errLector = false;
-function leeFoto(id, file) {
+// bote: foto de un producto entero, se recorta. Si no, es una etiqueta de cerca
+function leeFoto(id, file, bote) {
   leyendo.set(id, (leyendo.get(id) || 0) + 1);
   cola = cola.then(async () => {
-    try { const r = await FOTO.analiza(file); aplica(id, r); errLector = false; } catch { errLector = true; }
-    const n = leyendo.get(id) - 1; n ? leyendo.set(id, n) : leyendo.delete(id);
+    if (!byId(id) && !S.drafts.some(x => x.id === id)) return leyendo.delete(id); // se descartó mientras esperaba
+    try { const r = await FOTO.analiza(file, bote); await aplica(id, r); errLector = false; } catch { errLector = true; await aplica(id, { texto: '', ean: '', ficha: null, img: '' }); }
+    const n = leyendo.get(id) - 1; n > 0 ? leyendo.set(id, n) : leyendo.delete(id);
+    if (sheet.open && $('#cola')) return leyendo.size ? analizando() : review();
     if (ed?.i.id === id) editor(); else if (!sheet.open && !document.activeElement?.matches?.('input,textarea')) render();
+    if (bote && !leyendo.size && !sheet.open && S.drafts.length) toast('Ya he leído las fotos. Confírmalas cuando quieras.');
   });
+}
+// Mientras se leen: se ve cada foto y cómo va
+function analizando() {
+  const l = S.drafts.filter(d => d.img), hechas = l.filter(d => !leyendo.has(d.id)).length, va = l.find(d => leyendo.has(d.id));
+  show('Analizando tus fotos', `<div id="cola"><p role="status"><b>${hechas} de ${l.length}</b> ${hechas === 1 ? 'lista' : 'listas'}</p><div class="barra"><i style="width:${Math.round(hechas / l.length * 100)}%"></i></div><div class="cola">${l.map(d => `<span class="t${leyendo.has(d.id) ? d === va ? ' va' : ' es' : ''}">${pic(d)}${leyendo.has(d.id) ? '' : '<u aria-label="Lista">✓</u>'}</span>`).join('')}</div></div>
+  <p class="note">Recorto cada bote, leo la etiqueta y busco el producto. Al terminar te pregunto uno a uno si he acertado. La primera vez tarda más, porque descargo el lector.</p><div class="foot row">${btn('close', 'Seguir en segundo plano', 'btn line')}${hechas ? btn('review', 'Revisar ya', 'btn') : ''}</div>`, true);
 }
 // Rellena solo lo que está vacío: nunca pisa lo que ha escrito la persona
 function rellena(i, d) {
-  for (const k of ['marca', 'nombre', 'tipo', 'pao', 'ml', 'spf', 'cad', 'cat']) if (!i[k] && d[k]) i[k] = d[k];
+  for (const k of ['marca', 'nombre', 'tipo', 'pao', 'ml', 'spf', 'cad', 'cat', 'modo']) if (!i[k] && d[k]) i[k] = d[k];
   if (d.activos?.length && !i.actMano) i.activos = [...new Set([...i.activos, ...d.activos])];
-  if (d.inci?.length > (i.inci?.length || 0)) i.inci = d.inci;
+  // La lista leída en el envase manda sobre la de la biblioteca
+  if (d.inci?.length > (i.inciDe ? 7 : i.inci?.length || 0)) { i.inci = d.inci; i.inciDe = ''; }
   if (!i.uso.mano) { if (d.uso?.momento) i.uso.momento = d.uso.momento; if (d.uso?.veces) i.uso.veces = d.uso.veces; }
   if (i.spf && !i.activos.includes('spf')) i.activos.push('spf');
 }
 const deCat = c => ({ marca: c.m, nombre: c.n, tipo: c.t, activos: [...c.a], ml: c.ml, cat: c.id, uso: { ...c.uso }, spf: +(c.n.match(/\b(?:SPF|FPS|LSF|IP|FP) ?(\d+)/i)?.[1] || 0) });
-function aplica(id, r) {
-  for (const i of [S.drafts.find(x => x.id === id), S.items.find(x => x.id === id), ed?.i.id === id ? ed.i : null]) if (i) {
+// Ingredientes completos de los productos conocidos. Solo se bajan cuando hacen falta
+let ingr = null;
+async function ponInci(i) {
+  if (!i.cat || i.inci?.length > 5) return false;
+  const j = await (ingr ||= fetch('ingredientes.json').then(r => r.json()).catch(() => { ingr = null; return {}; })); if (!own(j, i.cat) || i.inci?.length > 5) return false;
+  const d = L.leer('Ingredientes: ' + j[i.cat]); if (!d.inci.length) return false;
+  i.inci = d.inci; i.inciDe = 'lib'; if (!i.actMano) i.activos = [...new Set([...i.activos, ...d.activos])]; return true;
+}
+const parecidos = i => { const n = L.candidatos(i.texto, TODO, 5).filter(c => c.id !== i.cat).map(c => c.id); return n.slice(0, 4); };
+async function aplica(id, r) {
+  if (!BIB.length) await biblioteca();
+  for (const i of new Set([S.drafts.find(x => x.id === id), S.items.find(x => x.id === id), ed?.i.id === id ? ed.i : null])) if (i) {
     const f = r.ficha, txt = [r.texto, f ? [f.marca, f.nombre].filter(Boolean).join(' ') : '', f?.ingredientes ? 'Ingredientes: ' + f.ingredientes : ''].filter(Boolean).join('\n');
+    delete i.pendiente; if (r.img) { i.orig = i.img; i.img = r.img; i.rec = true; }
     i.texto = [i.texto, txt].filter(Boolean).join('\n').slice(0, 9000);
-    const c = i.cat ? null : L.casar(i.texto, TODO, r.ean); if (c) rellena(i, deCat(c));
+    const c = i.cat ? null : L.casar(i.texto, TODO, r.ean); if (f && c?.solo) rellena(i, { marca: f.marca, nombre: f.nombre }); // el nombre en español, si la ficha lo trae
+    if (c) rellena(i, deCat(c));
     if (f) rellena(i, { marca: f.marca, nombre: f.nombre, pao: f.pao });
-    const d = L.leer(i.texto); rellena(i, d); if (!i.nombre) i.nombre = (r.texto.split('\n').find(l => l.length > 3 && l.length < 46 && /^[\p{L}\d]/u.test(l) && !(i.marca && L.norm(l) === L.norm(i.marca)) && !/ingred|\bml\b/i.test(l)) || '').trim();
-    if (!ed || ed.i !== i) putItem(i).catch(trouble);
+    if (i.draft) i.cand = parecidos(i);
+    const d = L.leer(i.texto); rellena(i, d); if (!i.nombre && !i.cand?.length) i.nombre = (r.texto.split('\n').find(l => l.length > 3 && l.length < 46 && /^[\p{L}\d]/u.test(l) && !(i.marca && L.norm(l) === L.norm(i.marca)) && !/ingred|\bml\b/i.test(l)) || '').trim();
+    await ponInci(i); if (!ed || ed.i !== i) putItem(i).catch(trouble);
   }
 }
 async function intake(files) {
-  let bad = 0; rev.done = 0; rev.later.clear(); navigator.storage?.persist?.().catch(() => {}); toast('Guardando las fotos…');
-  for (const f of files) try { const i = nuevoItem({ img: await FOTO.miniatura(f), draft: 1 }); await putItem(i); S.drafts.push(i); leeFoto(i.id, f); } catch { bad++; }
+  let bad = 0; const nuevos = []; rev.done = 0; rev.later.clear(); rev.ultimo = ''; navigator.storage?.persist?.().catch(() => {}); toast(files.length > 1 ? `Guardando ${files.length} fotos…` : 'Guardando la foto…');
+  for (const f of files) try { const i = nuevoItem({ img: await FOTO.miniatura(f), draft: 1, pendiente: 1 }); await putItem(i); S.drafts.push(i); nuevos.push([i.id, f]); } catch { bad++; }
+  for (const [id, f] of nuevos) leeFoto(id, f, true);
   render(); if (bad) toast(bad === 1 ? 'Una foto no se ha podido abrir o guardar.' : bad + ' fotos no se han podido abrir o guardar.');
-  if (S.drafts.length && !sheet.open) review();
+  if (nuevos.length && !sheet.open) analizando();
 }
+// Si la app se cerró a medias, se retoma con la foto guardada
+const retoma = () => { for (const d of S.drafts) if (d.pendiente && d.img && !leyendo.has(d.id)) fetch(d.img).then(r => r.blob()).then(b => leeFoto(d.id, b, true)).catch(() => {}); };
 
 // ---------- Editor ----------
 let ed = null; const rev = { done: 0, later: new Set() };
 const copy = i => structuredClone(i);
 const DESDE = { nuevo: 'Lo estreno ahora', semanas: 'Hace unas semanas', meses: 'Hace meses' }, dDesde = { nuevo: 0, semanas: -21, meses: -90 };
+const foto = i => `<div class="shot${i.rec ? ' corte' : ''}">${pic(i)}</div>${i.orig ? `<div class="row mid">${btn('entera', i.rec ? 'Usar la foto entera' : 'Usar el recorte', 'btn line peq')}</div>` : ''}`;
+const comoVa = i => { const u = i.uso, m = { am: 'De día.', pm: 'De noche.', ambos: 'Mañana y noche.' }[u.momento] || '', v = u.veces ? (u.veces === 7 ? 'A diario.' : u.veces === 1 ? 'Una vez por semana.' : u.veces + ' veces por semana.') : ''; return [m, v].filter(Boolean).join(' '); };
+const usoDe = i => i.modo ? `<p>${esc(i.modo)}</p><p class="note">${[comoVa(i), 'Leído en tu envase.'].filter(Boolean).join(' ')}</p>` : i.tipo ? `<p>${esc([comoVa(i), TIPOS[i.tipo].como].filter(Boolean).join(' '))}</p><p class="note">Es el uso habitual de este tipo de producto. No he leído las instrucciones de tu envase.</p>` : '';
+const inciDe = i => i.inci?.length > 5 ? `<details><summary>Ver los ${i.inci.length} ingredientes</summary><p class="inci">${esc(i.inci.join(', '))}</p></details><p class="note">${i.inciDe ? 'Lista de Open Beauty Facts. Compárala con tu envase, porque las fórmulas cambian.' : 'Leídos en tu envase.'}</p>` : '';
+// Primera pregunta de cada foto: ¿lo he leído bien?
+function confirma() {
+  const i = ed.i, lee = leyendo.has(i.id), tot = rev.done + S.drafts.length, sabe = !!i.cat, cand = sabe ? [] : (i.cand || []).map(catId).filter(Boolean), otra = rev.ultimo && byId(rev.ultimo);
+  const titulo = lee ? 'Leyendo la foto' : sabe || i.nombre && !cand.length ? '¿Es este producto?' : cand.length ? '¿Cuál de estos es?' : i.inci.length > 5 ? '¿De qué producto son?' : 'No he podido leerlo', suelta = !sabe && !cand.length && i.inci.length > 5;
+  show(titulo, `${tot > 1 ? `<p class="hint"><b>${rev.done + 1} de ${tot}</b></p>` : ''}${foto(i)}
+  ${lee ? '<p class="lee" role="status">Leyendo la etiqueta. La primera vez tarda un poco más.</p>' : `
+  ${sabe || !cand.length ? `${i.nombre ? `<h3 class="c gran">${esc(i.nombre)}</h3>` : ''}<p class="hint">${esc([i.marca, TIPOS[i.tipo]?.n, i.spf ? 'SPF ' + i.spf : '', i.ml ? i.ml + ' ml' : ''].filter(Boolean).join(' · ')) || (suelta ? 'Aquí solo veo la lista de ingredientes, no el nombre.' : i.texto ? 'He leído texto, pero no reconozco el producto.' : 'Prueba con otra foto más de cerca y con luz, o búscalo por su nombre.')}</p>
+  ${sabe || i.activos.length || i.inci.length ? `<h3>Ingredientes</h3>${i.activos.length ? `<div class="wrap">${i.activos.map(k => `<span class="tag">${esc(ACT[k].n)}</span>`).join('')}</div>` : ''}${inciDe(i) || '<p class="note">No tengo la lista completa. Hazle una foto a la parte de atrás y la relleno.</p>'}` : ''}
+  ${i.tipo ? '<h3>Cómo se usa</h3>' + usoDe(i) : i.nombre ? '<p class="note">Me falta saber qué tipo de producto es. Toca «Corregir» y elígelo.</p>' : ''}
+  ${i.tipo ? `<fieldset><legend>¿Desde cuándo lo usas?</legend>${chips('edesde', DESDE, ed.desde)}</fieldset>` : ''}`
+  : `<p class="hint">No estoy seguro. Toca el tuyo o búscalo.</p>${cand.map(c => opcion(c, 'escand')).join('')}`}
+  <div class="kill">${suelta && otra ? btn('junta', 'Son de ' + esc(label(otra)), 'btn') : ''}${btn('masFoto', suelta ? 'Añadir foto del bote' : 'Añadir foto de los ingredientes', 'btn line')}${sabe ? '' : btn('cbusca', 'Buscarlo por su nombre', 'btn line')}${otra && !suelta ? btn('junta', 'Es otra foto de ' + esc(label(otra)), 'btn line') : ''}${btn('drop', 'Descartar esta foto', 'btn danger')}</div>`}
+  <div class="foot row">${S.drafts.length > 1 ? btn('skip', 'Más tarde', 'btn line') : ''}${lee ? '' : btn('corrige', cand.length ? 'Ninguno' : i.nombre ? 'Corregir' : 'Escribirlo yo', 'btn line')}${!lee && i.tipo && !cand.length ? btn('esave', 'Sí, es este', 'btn') : ''}</div>`, true);
+}
+const opcion = (c, a) => `<button type="button" class="ev" data-a="${a}" data-v="${esc(c.id)}"><span class="t">${dibujo(c.t)}</span><span><b>${esc(c.n)}</b><small>${esc(c.m)} · ${esc(TIPOS[c.t].n)}</small></span></button>`;
 function editor() {
+  if (ed.isNew && !ed.todo) return confirma();
   const i = ed.i, lee = leyendo.has(i.id), tot = rev.done + S.drafts.length;
   const num = (id, n, k, ph, max) => `<div>${campo(id, n, i[k] || '', `type="number" inputmode="decimal" min="0" max="${max}" data-n="${k}" placeholder="${ph}"`)}</div>`;
-  show(ed.isNew ? 'Revisa los datos' : 'Editar producto', `${ed.isNew && tot > 1 ? `<p class="hint"><b>${rev.done + 1} de ${tot}</b></p>` : ''}<div class="shot">${pic(i)}</div>
-  ${lee ? '<p class="lee" role="status">Leyendo la etiqueta. La primera vez tarda un poco más.</p>' : errLector && ed.isNew && !i.texto ? '<p class="note">No he podido leer la foto. Rellena los datos a mano o prueba con otra más de cerca.</p>' : ed.isNew && i.img ? `<p class="note c">${i.cat ? 'Lo he reconocido. Comprueba que esté bien.' : i.texto ? 'He rellenado lo que he podido leer. Corrige lo que haga falta.' : 'No he leído texto en la foto. Añade otra o rellénalo a mano.'}</p>` : ''}
-  <div class="row mid">${btn('masFoto', 'Añadir foto de ingredientes o código', 'btn line')}</div>
+  show(ed.isNew ? 'Revisa los datos' : 'Editar producto', `${ed.isNew && tot > 1 ? `<p class="hint"><b>${rev.done + 1} de ${tot}</b></p>` : ''}${foto(i)}
+  ${lee ? '<p class="lee" role="status">Leyendo la etiqueta. La primera vez tarda un poco más.</p>' : errLector && ed.isNew && !i.texto ? '<p class="note">No he podido leer la foto. Rellena los datos a mano o prueba con otra más de cerca.</p>' : ed.isNew && i.img ? `<p class="note c">${i.texto ? 'He rellenado lo que he podido leer. Corrige lo que haga falta.' : 'No he leído texto en la foto. Añade otra o rellénalo a mano.'}</p>` : ''}
+  <div class="row mid">${btn('masFoto', 'Añadir foto de ingredientes o código', 'btn line')}${ed.isNew && i.img ? btn('cbusca', 'Buscarlo por su nombre', 'btn line') : ''}${!i.rec && !i.orig && i.img ? btn('recorta', 'Recortar la foto', 'btn line') : ''}</div>
   <fieldset>${campo('e-nombre', 'Nombre', i.nombre, 'type="text" maxlength="90" autocomplete="off" data-t="nombre"')}</fieldset><fieldset>${campo('e-marca', 'Marca', i.marca, 'type="text" maxlength="40" autocomplete="off" data-t="marca"')}</fieldset>
   <fieldset><legend>Qué es</legend>${chips('etipo', TIPOS, i.tipo)}</fieldset>
   <fieldset><legend>Qué lleva</legend>${chips('eact', ACT, i.activos)}</fieldset>
@@ -239,7 +286,9 @@ function editor() {
   <fieldset><legend>Meses que dura abierto</legend>${chips('epao', { 0: 'No lo pone', 3: '3M', 6: '6M', 9: '9M', 12: '12M', 18: '18M', 24: '24M' }, i.pao || 0)}<p class="note">Es el número con una M en el dibujo del tarro abierto.</p></fieldset>
   <fieldset class="two">${num('e-ml', 'Contenido (ml o g)', 'ml', '30', 1500)}${i.tipo === 'spf' || i.activos.includes('spf') ? num('e-spf', 'SPF', 'spf', '50', 100) : '<div></div>'}</fieldset>
   <fieldset>${campo('e-cad', 'Fecha de caducidad impresa, si la tiene', i.cad, 'type="date" data-t="cad"')}</fieldset>
-  <fieldset><label class="l" for="e-texto">Ingredientes e instrucciones</label><textarea id="e-texto" data-t="texto" maxlength="9000" placeholder="Pega o escanea aquí el texto del envase">${esc(i.texto)}</textarea><p class="note">Si la foto no se lee bien, toca dentro del recuadro y elige «Escanear texto» en el menú del iPhone.</p>${btn('relee', 'Rellenar con este texto', 'btn line')}</fieldset>
+  <fieldset><label class="l" for="e-inci">Ingredientes</label><textarea id="e-inci" maxlength="6000" placeholder="Hazle una foto a la lista o pégala aquí, separada por comas">${esc(i.inci.join(', '))}</textarea>${i.inciDe ? '<p class="note">Lista de Open Beauty Facts. Compárala con tu envase, porque las fórmulas cambian.</p>' : ''}</fieldset>
+  <fieldset><label class="l" for="e-modo">Modo de uso</label><textarea id="e-modo" data-t="modo" maxlength="600" placeholder="${esc(TIPOS[i.tipo]?.como || 'Lo que dice el envase')}">${esc(i.modo || '')}</textarea>${i.modo ? '' : '<p class="note">Si lo dejas vacío, uso el habitual de este tipo de producto.</p>'}</fieldset>
+  <details><summary>Texto leído en las fotos</summary><fieldset><label class="l" for="e-texto">Corrígelo o pega aquí el del envase</label><textarea id="e-texto" data-t="texto" maxlength="9000">${esc(i.texto)}</textarea><p class="note">Si la foto no se lee bien, toca dentro del recuadro y elige «Escanear texto» en el menú del iPhone.</p>${btn('relee', 'Rellenar con este texto', 'btn line')}</fieldset></details>
   <div class="kill">${ed.isNew ? btn('drop', 'Descartar', 'btn danger') : ''}</div>
   <div class="foot row">${ed.isNew && S.drafts.length > 1 ? btn('skip', 'Más tarde', 'btn line') : ''}<button type="button" class="btn" data-a="esave"${i.tipo ? '' : ' disabled'}>${ed.isNew ? 'Confirmar' : 'Guardar'}</button></div>`, true);
 }
@@ -250,16 +299,17 @@ function leave() { // un borrador sigue siendo borrador hasta que se confirma
 function review() {
   const d = S.drafts.find(x => !rev.later.has(x.id));
   if (!d) { const n = rev.done; rev.done = 0; rev.later.clear(); close(); render(); if (n) toast(n === 1 ? 'Añadido. He rehecho tu calendario.' : n + ' productos añadidos. He rehecho tu calendario.'); return; }
-  ed = { isNew: true, i: copy(d), desde: '' }; editor(); sheet.scrollTop = 0;
+  ed = { isNew: true, i: copy(d), desde: '', todo: !d.img }; editor(); sheet.scrollTop = 0;
 }
 
 // ---------- Ficha de un producto ----------
 function ficha(id) {
   const i = byId(id); if (!i) return; const w = plan(today()), r = repo(i), n = w.usos[id] || 0, R = w.reglas[id], fu = w.fuera[id], D = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], av = S.avisos.filter(a => a.pid === id);
   const riesgo = i.uso.mano && i.activos.includes('retinoide') && i.uso.momento && i.uso.momento !== 'pm' && i.tipo !== 'limpiador' ? '<p class="alerta">Los retinoides van de noche: la luz los degrada. Lo has puesto de día a mano.</p>' : '';
-  show(esc(label(i)), `<div class="shot">${pic(i)}</div><p class="hint">${esc([i.marca, TIPOS[i.tipo].n, i.spf ? 'SPF ' + i.spf : '', i.ml ? i.ml + ' ml' : ''].filter(Boolean).join(' · '))}</p>${i.activos.length ? `<div class="wrap mid">${i.activos.map(k => `<span class="tag">${esc(ACT[k].n)}</span>`).join('')}</div>` : ''}${riesgo}
+  show(esc(label(i)), `<div class="shot${i.rec ? ' corte' : ''}">${pic(i)}</div><p class="hint">${esc([i.marca, TIPOS[i.tipo].n, i.spf ? 'SPF ' + i.spf : '', i.ml ? i.ml + ' ml' : ''].filter(Boolean).join(' · '))}</p>${i.activos.length ? `<div class="wrap mid">${i.activos.map(k => `<span class="tag">${esc(ACT[k].n)}</span>`).join('')}</div>` : ''}${riesgo}
   <h3>Tu calendario</h3>${n ? `<div class="mini"><span></span>${D.map(d => `<b>${d}</b>`).join('')}${['am', 'pm'].map(m => `<span>${m === 'am' ? 'Día' : 'Noche'}</span>${w.S.map(d => `<i class="${d[m].includes(id) ? 'on' : ''}" role="img" aria-label="${d[m].includes(id) ? 'Sí' : 'No'}"></i>`).join('')}`).join('')}</div>` : `<p class="note">${esc(fu || 'Esta semana no toca.')}</p>`}
-  ${R?.porque.length && n ? `<ul>${R.porque.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="note">${esc(TIPOS[i.tipo].como)}</p>
+  ${R?.porque.length && n ? `<ul>${R.porque.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  <h3>Cómo se usa</h3>${usoDe(i)}<h3>Ingredientes</h3>${inciDe(i) || `<p class="note">No tengo la lista completa.</p><div class="row act">${btn('editar', 'Añadirlos', 'btn line', id)}</div>`}
   <h3>El bote</h3>${i.abierto ? `<p>Abierto el ${corta(i.abierto)}. ${r.vence ? (r.venceDias < 0 ? 'Caducó' : 'Caduca') + ' el ' + corta(r.vence) + '. ' : ''}${r.queda !== null ? `Queda alrededor del ${Math.round(r.queda * 100)}%. ` : ''}${r.acaba && n ? `A este ritmo se acaba sobre el ${corta(r.acaba)}.` : ''}</p>${r.queda !== null ? `<div class="barra" role="img" aria-label="Queda el ${Math.round(r.queda * 100)}%"><i style="width:${Math.round(r.queda * 100)}%"></i></div>` : '<p class="note">Añade los mililitros del envase y calcularé cuándo se acaba.</p>'}
   <p class="cambio">Cámbialo ${r.dias <= 0 ? 'ya' : 'antes del ' + corta(r.fecha)}</p>${r.sobra > 15 ? `<p class="note">Caducará con un ${r.sobra}% dentro. La próxima vez te compensa un envase más pequeño.</p>` : ''}<p class="note">${esc(r.por)}</p>
   <fieldset><legend>Si no cuadra, dime cuánto queda</legend>${chips('nivel', { 1: 'Lleno', '.75': 'Tres cuartos', '.5': 'La mitad', '.25': 'Un cuarto', '.08': 'Casi nada' }, i.nivel?.frac)}</fieldset><div class="row act">${btn('otroBote', 'He abierto uno nuevo', 'btn line', id)}</div>` : `<p>${i.cerrado || !i.desde ? 'Está sin abrir.' : 'No sé cuándo lo abriste, así que no puedo calcular cuándo caduca.'}</p><div class="row act">${btn('abrir', i.cerrado || !i.desde ? 'Lo abro hoy' : 'Lo abrí hoy', 'btn', id)}${btn('editar', 'Lo abrí otro día', 'btn line', id)}</div>`}
@@ -291,6 +341,7 @@ function ajustes() {
   <fieldset class="two"><div>${campo('u-am', 'Hora de la mañana', u.horas.am, 'type="time" data-h="am"')}</div><div>${campo('u-pm', 'Hora de la noche', u.horas.pm, 'type="time" data-h="pm"')}</div></fieldset>
   <h3>Avisos en el iPhone</h3><p class="note">Pasa tus rutinas al calendario del iPhone y te avisará mañana y noche. Si cambian, vuelve a pasarlas.</p><div class="row act">${btn('ics', 'Pasar al calendario', 'btn line')}</div>
   <h3>Copia de seguridad</h3><p class="note">${S.set.backupAt ? 'Última copia: ' + new Date(S.set.backupAt).toLocaleDateString('es') + '.' : 'Aún no has hecho ninguna.'} Si borras la app del iPhone se borran tus datos. Guarda una copia en Archivos de vez en cuando.</p><div class="row act">${framed ? '' : btn('export', 'Guardar copia', 'btn')}${btn('import', 'Recuperar copia', 'btn line')}</div>
+  ${S.items.some(i => i.img && !i.rec) ? `<h3>Tus fotos</h3><p class="note">Quita el fondo de las fotos que ya tenías guardadas.</p><div class="row act">${btn('recTodas', 'Recortar mis fotos', 'btn line')}</div>` : ''}
   <h3>Privacidad</h3><p class="note">Tus fotos, productos y respuestas no salen de este móvil. Si una foto tiene código de barras, consulto solo ese número en <a href="https://world.openbeautyfacts.org/" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a>.</p><p class="note">${BIB.length ? `Reconozco ${(CAT.length + BIB.length).toLocaleString("es-ES")} productos de ${new Set(TODO.map(c => c.m)).size.toLocaleString("es-ES")} marcas. ` : ""}Parte de la biblioteca viene de Open Beauty Facts, con licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>.</p><p class="note">Skinster organiza cosmética. No sustituye a una consulta médica ni a lo que diga el envase. ${APP.nombre} ${APP.version}.</p>`);
 }
 async function comparte(f) {
@@ -309,17 +360,34 @@ const A = {
   add() { show('Añadir productos', `<div class="ways">${formas()}</div>`); }, gallery() { $('#file').click(); }, uno() { $('#cam').click(); }, masFoto() { $('#mas').click(); }, import() { $('#backup').click(); },
   buscar() { show('Buscar producto', `<input type="search" id="b-q" autocomplete="off" placeholder="Marca o nombre" aria-label="Marca o nombre"><div id="b-r"></div><div class="row act">${btn('mano', 'No aparece, lo escribo yo', 'btn line')}</div>`); $('#b-q').focus(); },
   async mano() { await A.nuevoDe(nuevoItem({ nombre: ($('#b-q')?.value || '').trim(), draft: 1 })); }, async delCat(id) { await A.nuevoDe(nuevoItem({ ...deCat(catId(id)), draft: 1 })); },
-  async nuevoDe(i) { if (typeof i !== 'object') return; try { await putItem(i); } catch { return trouble(); } S.drafts.unshift(i); rev.done = 0; rev.later = new Set(S.drafts.slice(1).map(d => d.id)); review(); },
+  async nuevoDe(i) { if (typeof i !== 'object') return; try { await putItem(i); } catch { return trouble(); } S.drafts.unshift(i); rev.done = 0; rev.later = new Set(S.drafts.slice(1).map(d => d.id)); review(); if (i.cat) ponInci(ed.i).then(si => si && ed?.i.id === i.id && editor()); },
   loTengo(id) { A.delCat(id); }, review() { rev.done = 0; rev.later.clear(); review(); }, skip() { rev.later.add(ed.i.id); leave(); review(); },
   async drop() { const id = ed.i.id; try { await delItem(id); } catch { return trouble(); } S.drafts = S.drafts.filter(d => d.id !== id); ed = null; review(); },
   etipo(v) { ed.i.tipo = v; if (v === 'spf' && !ed.i.activos.includes('spf')) ed.i.activos.push('spf'); editor(); }, eact(v) { const l = ed.i.activos; ed.i.actMano = true; ed.i.activos = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; editor(); },
   emom(v) { ed.i.uso = { ...ed.i.uso, momento: v, mano: true }; editor(); }, evez(v) { ed.i.uso = { ...ed.i.uso, veces: +v, mano: true }; editor(); }, epao(v) { ed.i.pao = +v; editor(); }, eabre(v) { ed.i.abierto = v; ed.i.cerrado = !v; editor(); }, edesde(v) { ed.desde = v; ed.i.desde = L.add(today(), dDesde[v]); if (v === 'nuevo' && !ed.i.abierto && !ed.i.cerrado) ed.i.abierto = today(); editor(); },
-  relee() { const i = ed.i; i.actMano = false; const c = L.casar(i.texto, TODO); if (c) rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); editor(); toast(i.activos.length ? 'Datos actualizados con el texto.' : 'No reconozco activos en ese texto.'); },
+  relee() { const i = ed.i; i.actMano = false; const c = L.casar(i.texto, TODO); if (c) rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); editor(); ponInci(i).then(si => si && ed?.i === i && editor()); toast(i.activos.length ? 'Datos actualizados con el texto.' : 'No reconozco activos en ese texto.'); },
+  // Confirmar lo leído
+  corrige() { ed.todo = true; editor(); sheet.scrollTop = 0; },
+  cbusca() { const i = ed.i; show('Buscar producto', `<input type="search" id="b-q" autocomplete="off" placeholder="Marca o nombre" aria-label="Marca o nombre"><div id="b-r">${(i.cand || []).map(catId).filter(Boolean).map(c => opcion(c, 'escand')).join('')}</div><div class="row act">${btn('corrige', 'No aparece, lo escribo yo', 'btn line')}</div>`); $('#b-q').focus(); },
+  async escand(id) {
+    const c = catId(id), i = ed?.i; if (!c || !i) return; if (i.inciDe) { i.inci = []; i.inciDe = ''; }
+    Object.assign(i, { cat: '', marca: '', nombre: '', tipo: '', spf: 0, ml: 0, activos: [], actMano: false }); rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); ed.todo = false; await ponInci(i); if (ed?.i === i) { editor(); sheet.scrollTop = 0; }
+  },
+  async junta() { // la foto es del producto que se acaba de confirmar: se queda con sus datos y sobra el borrador
+    const t = byId(rev.ultimo), i = ed.i; if (!t) return; t.texto = [t.texto, i.texto].filter(Boolean).join('\n').slice(0, 9000); const d = L.leer(i.texto); delete d.marca; delete d.tipo; rellena(t, d);
+    try { await putItem(t); await delItem(i.id); } catch { return trouble(); } S.drafts = S.drafts.filter(x => x.id !== i.id); ed = null; toast('Añadida a ' + label(t) + '.'); render(); review();
+  },
+  entera() { const i = ed.i; [i.img, i.orig] = [i.orig, i.img]; i.rec = !i.rec; editor(); },
+  async recorta() { const i = ed.i; toast('Recortando…'); const r = await FOTO.recorta(i.img).catch(() => null); if (!r) return toast('No distingo bien el bote en esta foto. Prueba con otra sobre un fondo liso.'); i.orig = i.img; i.img = r.img; i.rec = true; if (ed?.i === i) editor(); },
+  async recTodas() {
+    const l = S.items.filter(i => i.img && !i.rec); let n = 0; if (!l.length) return toast('Todas tus fotos están recortadas.'); close(); toast(`Recortando ${nn(l.length, 'foto', 'fotos')}…`);
+    for (const i of l) { const r = await FOTO.recorta(i.img).catch(() => null); if (r && byId(i.id)) { const x = byId(i.id); x.img = r.img; x.rec = true; await putItem(x).catch(trouble); n++; } } if (!sheet.open) render(); toast(n ? `He recortado ${nn(n, 'foto', 'fotos')}${n < l.length ? '. En el resto no distingo bien el bote.' : '.'}` : 'No distingo bien el bote en esas fotos.');
+  },
   async esave() {
-    if (!ed.i.tipo) return; const { draft, ...i } = ed.i, fresh = ed.isNew; if (i.abierto > today()) i.abierto = today(); if (i.abierto) i.cerrado = false; if (!i.desde && i.abierto) i.desde = i.abierto;
+    if (!ed.i.tipo) return; const { draft, cand, orig, pendiente, ...i } = ed.i, fresh = ed.isNew; if (i.abierto > today()) i.abierto = today(); if (i.abierto) i.cerrado = false; if (!i.desde && i.abierto) i.desde = i.abierto;
     try { await putItem(i); } catch { return trouble(); } ed = null;
     if (!fresh) { S.items[S.items.findIndex(x => x.id === i.id)] = i; render(); return ficha(i.id); }
-    S.drafts = S.drafts.filter(d => d.id !== i.id); S.items.push(i); memo = {}; rev.done++; render(); review();
+    S.drafts = S.drafts.filter(d => d.id !== i.id); S.items.push(i); memo = {}; rev.done++; if (i.img) rev.ultimo = i.id; render(); review();
   },
   // Marcar como puesto
   hecho(v) {
@@ -330,7 +398,7 @@ const A = {
   },
   todo(v) { const [d, m] = v.split('|'), k = d + '|' + m, p = toca(d, m), g = S.log[k] ||= { hechos: [], plan: [] }; g.plan = p; let ab = 0; for (const id of p) if (!g.hechos.includes(id)) { g.hechos.push(id); const i = byId(id); if (estrena(i, d)) ab++; } save('log'); render(); toast(ab ? nn(ab, 'producto apuntado', 'productos apuntados') + ' como abierto hoy. Si no es así, cámbialo en su ficha.' : m === 'am' ? 'Listo. Que tengas un buen día.' : 'Listo. A descansar.'); },
   // Ficha
-  ficha(id) { ficha(id); }, editar(id) { ed = { i: copy(byId(id)) }; editor(); sheet.scrollTop = 0; }, nivel(v, b) { const id = sheet.querySelector('[data-a=editar]').dataset.v; cambia(id, { nivel: { frac: +v, fecha: today() } }); render(); ficha(id); },
+  ficha(id) { ficha(id); const i = byId(id); if (i?.cat && !(i.inci?.length > 5)) ponInci(i).then(si => { if (si) { putItem(i).catch(trouble); if (sheet.open && sheet.querySelector(`[data-a=editar][data-v="${id}"]`)) ficha(id); } }); }, editar(id) { ed = { i: copy(byId(id)) }; editor(); sheet.scrollTop = 0; }, nivel(v, b) { const id = sheet.querySelector('[data-a=editar]').dataset.v; cambia(id, { nivel: { frac: +v, fecha: today() } }); render(); ficha(id); },
   abrir(id) { cambia(id, { abierto: today(), desde: byId(id).desde || today(), nivel: null, cerrado: false }); render(); ficha(id); toast('Apuntado. Te avisaré antes de que caduque o se acabe.'); },
   otroBote(id) { cambia(id, { abierto: today(), alta: today(), cad: '', nivel: null, cerrado: false }); render(); ficha(id); toast('Bote nuevo apuntado. Si lleva fecha de caducidad, añádela en sus datos.'); },
   retirar(id) { cambia(id, { estado: 'retirado' }); if (sheet.open && S.u.listo && !sheet.querySelector('.juicio')) close(); else if (sheet.open) A.informe(); render(); toast('Retirado. He rehecho tu calendario.'); }, volver(id) { cambia(id, { estado: 'uso', pausa: '', baja: 0 }); render(); ficha(id); },
@@ -380,7 +448,7 @@ const A = {
 };
 async function restore(file) { // lo que viene de un archivo se revisa antes de guardarlo
   const j = JSON.parse(await file.text()); if (j.app !== APP.id || !Array.isArray(j.items)) throw 0; const f = d => /^\d{4}-\d\d-\d\d$/.test(d) ? d : '', t = (s, n) => String(s ?? '').slice(0, n), num = (n, m) => Math.min(m, Math.max(0, +n || 0)), de = (l, o) => [].concat(l || []).filter(k => own(o, k)), uno = (v, o, d = '') => own(o, v) ? v : d;
-  const it = j.items.filter(i => typeof i.id === 'string' && /^\w+$/.test(i.id) && own(TIPOS, i.tipo)).map(i => ({ ...nuevoItem(), id: i.id, alta: f(i.alta) || today(), img: /^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(i.img) ? i.img : '', marca: t(i.marca, 40), nombre: t(i.nombre, 90), tipo: i.tipo, activos: de(i.activos, ACT), actMano: !!i.actMano, inci: [].concat(i.inci || []).slice(0, 80).map(x => t(x, 70)), texto: t(i.texto, 9000), uso: { momento: uno(i.uso?.momento, { am: 1, pm: 1, ambos: 1 }), veces: num(i.uso?.veces, 7), mano: !!i.uso?.mano }, desde: f(i.desde), abierto: f(i.abierto), cad: f(i.cad), pao: num(i.pao, 60), ml: num(i.ml, 1500), spf: num(i.spf, 100), nivel: i.nivel && f(i.nivel.fecha) ? { frac: num(i.nivel.frac, 1), fecha: i.nivel.fecha } : null, estado: i.estado === 'retirado' ? 'retirado' : 'uso', pausa: f(i.pausa), cerrado: !!i.cerrado, baja: num(i.baja, 7), cat: t(i.cat, 40) }));
+  const it = j.items.filter(i => typeof i.id === 'string' && /^\w+$/.test(i.id) && own(TIPOS, i.tipo)).map(i => ({ ...nuevoItem(), id: i.id, alta: f(i.alta) || today(), img: /^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(i.img) ? i.img : '', marca: t(i.marca, 40), nombre: t(i.nombre, 90), tipo: i.tipo, activos: de(i.activos, ACT), actMano: !!i.actMano, inci: [].concat(i.inci || []).slice(0, 80).map(x => t(x, 70)), texto: t(i.texto, 9000), modo: t(i.modo, 600), inciDe: i.inciDe === 'lib' ? 'lib' : '', rec: !!i.rec, uso: { momento: uno(i.uso?.momento, { am: 1, pm: 1, ambos: 1 }), veces: num(i.uso?.veces, 7), mano: !!i.uso?.mano }, desde: f(i.desde), abierto: f(i.abierto), cad: f(i.cad), pao: num(i.pao, 60), ml: num(i.ml, 1500), spf: num(i.spf, 100), nivel: i.nivel && f(i.nivel.fecha) ? { frac: num(i.nivel.frac, 1), fecha: i.nivel.fecha } : null, estado: i.estado === 'retirado' ? 'retirado' : 'uso', pausa: f(i.pausa), cerrado: !!i.cerrado, baja: num(i.baja, 7), cat: t(i.cat, 40) }));
   for (const i of it) { await putItem(i); const n = S.items.findIndex(x => x.id === i.id); n < 0 ? S.items.push(i) : S.items[n] = i; }
   const ids = l => [].concat(l || []).filter(x => typeof x === 'string' && byId(x)); for (const [k, g] of Object.entries(j.log || {})) if (/^\d{4}-\d\d-\d\d\|(am|pm)$/.test(k) && g && !own(S.log, k)) S.log[k] = { hechos: ids(g.hechos), plan: ids(g.plan) };
   const u = j.u || {}, hora = (h, d) => /^\d\d:\d\d$/.test(h) ? h : d, niv = v => Object.fromEntries(Object.entries(v || {}).filter(([k, n]) => own(OBJ, k) && Number.isFinite(n)).map(([k, n]) => [k, num(n, 4)]));
@@ -395,10 +463,13 @@ document.addEventListener('input', e => {
   const t = e.target, d = t.dataset; if (d.t && ed) { ed.i[d.t] = t.value; if (d.t === 'texto') { ed.i.inci = L.leer(t.value).inci; } } if (d.n && ed) ed.i[d.n] = Math.max(0, parseFloat(t.value.replace(',', '.')) || 0);
   if (d.u) { S.u[d.u] = t.value.trim(); save('u'); } if (d.h && /^\d\d:\d\d$/.test(t.value)) { S.u.horas[d.h] = t.value; save('u'); }
   if (t.id === 'q') { q = t.value; const p = t.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); }
-  if (t.id === 'b-q') { const l = L.buscar(t.value, TODO); $('#b-r').innerHTML = l.map(c => `<button type="button" class="ev" data-a="delCat" data-v="${esc(c.id)}"><span class="t">${dibujo(c.t)}</span><span><b>${esc(c.n)}</b><small>${esc(c.m)} · ${esc(TIPOS[c.t].n)}</small></span></button>`).join('') || (t.value.trim().length > 2 ? '<p class="note">No lo tengo en mi lista. Escríbelo tú o hazle una foto.</p>' : ''); }
+  if (t.id === 'b-q') { const l = L.buscar(t.value, TODO); $('#b-r').innerHTML = l.map(c => opcion(c, ed ? 'escand' : 'delCat')).join('') || (t.value.trim().length > 2 ? '<p class="note">No lo tengo en mi lista. Escríbelo tú o hazle una foto.</p>' : ''); }
 });
 document.addEventListener('change', e => {
-  const t = e.target, f = t.type === 'file' ? [...t.files] : []; if (t.type === 'file') t.value = ''; if (t.id === 'e-abierto') editor(); if (!f.length) return;
+  const t = e.target, f = t.type === 'file' ? [...t.files] : []; if (t.type === 'file') t.value = ''; if (t.id === 'e-abierto') editor();
+  if (t.id === 'e-inci' && ed) { const i = ed.i, d = L.leer('Ingredientes: ' + t.value); i.inci = t.value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 80); i.inciDe = ''; if (!i.actMano && d.inci.length) i.activos = [...new Set([...d.activos, ...i.activos.filter(k => k === 'spf')])]; editor(); }
+  if (t.id === 'e-modo' && ed && !ed.i.uso.mano) { const u = L.leer(t.value).uso; if (u.momento || u.veces) { ed.i.uso = { ...ed.i.uso, ...u }; editor(); } }
+  if (!f.length) return;
   if (t.id === 'file' || t.id === 'cam') { if (sheet.open) close(); setTimeout(() => intake(f)); }
   if (t.id === 'mas' && ed) { const id = ed.i.id; f.forEach(x => leeFoto(id, x)); editor(); }
   if (t.id === 'backup') restore(f[0]).catch(() => toast('Ese archivo no es una copia de ' + APP.nombre + '.'));
@@ -410,7 +481,7 @@ sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
 let ver = null;
 async function catalogo() { try { const j = await (await fetch('recomendaciones.json', { cache: 'no-cache' })).json(); if (!Array.isArray(j.productos)) return; CAT = j.productos.filter(c => own(TIPOS, c.t) && c.a.every(a => own(ACT, a))); TODO = [...CAT, ...BIB]; revisado = j.revisado; memo = {}; if (!sheet.open) render(); } catch {} }
 // La biblioteca grande solo sirve para reconocer y buscar: llega después y no frena el arranque
-async function biblioteca() { try { BIB = L.abre(await (await fetch('biblioteca.json', { cache: 'no-cache' })).json()); TODO = [...CAT, ...BIB]; } catch {} }
+async function biblioteca() { if (BIB.length) return; try { BIB = L.abre(await (await fetch('biblioteca.json', { cache: 'no-cache' })).json()); TODO = [...CAT, ...BIB]; } catch {} }
 async function fresh() {
   if (document.visibilityState !== 'visible') return;
   if (booted !== today()) { booted = today(); sel = booted; memo = {}; if (!sheet.open) render(); }
@@ -424,7 +495,7 @@ async function fresh() {
     dbh = await openDB(); const all = await tx('items', 'readonly', s => s.getAll()); S.items = all.filter(i => !i.draft); S.drafts = all.filter(i => i.draft);
     for (const k of KV) { const v = await tx('kv', 'readonly', s => s.get(k)); if (v) S[k] = k === 'set' || k === 'u' ? { ...S[k], ...v } : v; }
   } catch { toast('Este navegador no deja guardar datos. Los cambios se perderán al cerrar.'); }
-  vistosAntes = S.set.vistos && new Set(S.set.vistos); render(); await catalogo(); biblioteca(); fresh(); document.addEventListener('visibilitychange', () => { fresh(); }); setInterval(fresh, 6e5);
+  vistosAntes = S.set.vistos && new Set(S.set.vistos); render(); await catalogo(); biblioteca().then(retoma); fresh(); document.addEventListener('visibilitychange', () => { fresh(); }); setInterval(fresh, 6e5);
   if (!framed && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 }

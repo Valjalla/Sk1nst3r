@@ -32,7 +32,7 @@ const L = (() => {
   // Fuera lo que el envase dice que NO lleva o con qué no hay que mezclarlo
   const limpio = t => t.replace(/\balternativa al? \w+/g, ' ').replace(/\b(sin|libre de|no contiene|without|evitar?|evite|no usar|no utilizar|no combinar|do not use|avoid)\b[^.,;\n]{0,45}/g, ' ').replace(/\b[a-z]+[ -]free\b/g, ' ');
   function lista(txt) { // separa la lista de ingredientes, si la hay
-    const t = txt.replace(/\s*\n\s*/g, ' '), m = t.match(/(?:ingredient(?:e|i)?s?|inci|composici[oó]n)\s*[:.]?\s*(.+)/i), src = m ? m[1] : t;
+    const t = txt.replace(/\s*\n\s*/g, ' '), m = t.match(/(?:ingredient(?:e|i)?s?|inci|composici[oó]n)\s*[:.]?\s*(.+)/i), src = (m ? m[1] : t).split(/\b(?:modo de (?:empleo|uso)|instrucciones|precauciones|advertencias?|how to use|directions|warnings?|mode d'emploi|conseils d'utilisation|fabricado|distribuid|made in|c[oó]digo de barras)\b/i)[0];
     const l = src.split(/\s*[,;•·]\s*/).map(x => x.trim()).filter(x => x.length > 1 && x.length < 70);
     return l.length >= 6 ? l : [];
   }
@@ -49,6 +49,14 @@ const L = (() => {
     }
     if (/\bspf ?\d|\bfps ?\d/.test(t) && !out.includes('spf')) out.push('spf');
     return out;
+  }
+  // Las instrucciones tal como vienen en el envase, o ''
+  function modoDe(txt) {
+    const t = (txt || '').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' '), fin = /\b(?:ingredient\w*|ingr[eé]dients?|inci|advertencias?|precauci[oó]n\w*|warnings?|caution|fabricado|distribuid\w*|made in|lote|conservar)\b/i;
+    let m = t.match(/(?:modo de (?:empleo|uso|utiliza\S+)|instrucciones(?: de uso)?|c[oó]mo (?:se usa|usar(?:lo)?)|how to use|directions(?: for use| of use)?|mode d'emploi|conseils? d'utilisation|anwendung)\s*[:.\-]?\s*(.{12,})/i), r = m ? m[1].split(fin)[0] : '';
+    if (r.length < 12) { m = t.match(/(?:^|[.:!] ?|\s)((?:apl[ií]ca(?:r|lo|te)?|aplique|apply|appliquer|masajea(?:r)?|extiende|extender|utilizar|massage)\b.{12,})/i); r = m ? m[1].split(fin)[0].split(/(?<=\.) /).slice(0, 3).join(' ') : ''; }
+    r = r.trim().slice(0, 420); const p = r.lastIndexOf('.'); if (r.length > 400 && p > 80) r = r.slice(0, p + 1);
+    return r.length < 12 ? '' : r[0].toUpperCase() + r.slice(1);
   }
   const TIPO_PAL = [
     ['desmaquillante', /desmaquill|makeup remover|cleansing (oil|balm)|aceite limpiador|balsamo limpiador|micelar|micellar/],
@@ -82,7 +90,7 @@ const L = (() => {
     else if (m = t.match(/(once|twice) (?:a|per) week|(once|twice) weekly/)) r.uso.veces = num(m[1] || m[2]);
     else if (/noches alternas|dias alternos|cada dos (noches|dias)|every (other|second) (night|day)|alternate nights/.test(t)) r.uso.veces = 4;
     r.marca = C.marcas.find(b => deMarca(t, b)) || '';
-    r.inci = lista(txt).slice(0, 80);
+    r.inci = lista(txt).slice(0, 80); r.modo = modoDe(txt);
     return r;
   }
   // Busca el producto en el catálogo por marca y palabras del nombre
@@ -103,6 +111,19 @@ const L = (() => {
       if (!best || s > best.s) best = { p, s };
     }
     return best?.p || null;
+  }
+  // Cuando no está claro: los productos que más se parecen a lo leído. Pesan más las palabras raras («Atoderm») que las corrientes («crema»)
+  let indice = null;
+  function candidatos(txt, cat, max = 4) {
+    if (indice?.cat !== cat) {
+      const de = new Map(), fichas = cat.map(p => { const w = [...new Set(pal(p.m + ' ' + p.n))].filter(x => x.length > 1); w.forEach(x => de.set(x, (de.get(x) || 0) + 1)); return w; }), letra = {};
+      for (const x of de.keys()) (letra[x[0]] ||= []).push(x);
+      indice = { cat, fichas, letra, peso: x => Math.log(cat.length / de.get(x)), hay: x => de.has(x) };
+    }
+    const { fichas, letra, peso, hay: esta } = indice, si = new Set();
+    for (const x of new Set(pal(txt))) { if (esta(x)) si.add(x); else if (x.length > 4) for (const v of letra[x[0]] || []) if (v.length > 4 && lev(x, v, x.length > 8 ? 2 : 1) <= (x.length > 8 ? 2 : 1)) si.add(v); }
+    const out = []; fichas.forEach((w, i) => { let a = 0, t = 0, n = 0; const mar = new Set(pal(cat[i].m)); for (const x of w) { const k = peso(x); t += mar.has(x) && !si.has(x) ? k * .35 : k; /* el logotipo es lo que peor se lee: que falte la marca resta poco */ if (si.has(x)) { a += k; n++; } } if (n > 1 && a / t > .45 || n === 1 && a / t > .7 && a > 6) out.push([cat[i], a * (a / t) ** 2]); });
+    const mejor = Math.max(0, ...out.map(x => x[1])); return out.filter(x => x[1] > 4.5 && x[1] > mejor * .4).sort((a, b) => b[1] - a[1] || (a[0].solo || 0) - (b[0].solo || 0)).slice(0, max).map(x => x[0]);
   }
   const junta = s => norm(s).replace(/[^a-z0-9]+/g, '');
   function buscar(q, cat, max = 30) { // primero lo que empieza por lo escrito y lo del catálogo
@@ -359,6 +380,6 @@ const L = (() => {
       out.push('BEGIN:VEVENT', `UID:skinster-${d}-${m}@skinster`, 'DTSTAMP:' + stamp, `DTSTART:${f.replace(/-/g, '')}T${h}`, `DTEND:${f.replace(/-/g, '')}T${p2(t / 60 | 0)}${p2(t % 60)}00`, `RRULE:FREQ=WEEKLY;BYDAY=${D[d]};UNTIL=${fin}T235959`, 'SUMMARY:' + e((m === 'am' ? 'Rutina de día' : 'Rutina de noche') + (duro ? ': toca ' + nombre(duro) : '')), 'DESCRIPTION:' + e(l.map((x, n) => (n + 1) + '. ' + nombre(q[x])).join('\n')), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Skinster', 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT'); } }
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Skinster//ES', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Skinster', ...out, 'END:VCALENDAR'].map(dobla).join('\r\n') + '\r\n';
   }
-  return { iso, day, add, addM, diff, dow, lunes, norm, hay, leer, casar, buscar, abre, aprende, acts, fuerte, choque, reglas, semana, vence, reponer, analiza, recomienda, peso, progreso, proximo, freno, ics, nombre, embarazo };
+  return { iso, day, add, addM, diff, dow, lunes, norm, hay, leer, casar, candidatos, buscar, abre, aprende, acts, fuerte, choque, reglas, semana, vence, reponer, analiza, recomienda, peso, progreso, proximo, freno, ics, nombre, embarazo };
 })();
 if (typeof module !== 'undefined') module.exports = L;

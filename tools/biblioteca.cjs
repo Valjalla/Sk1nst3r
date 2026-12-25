@@ -61,8 +61,8 @@ function marca(l) { // de «grupo, marca» interesa la marca
     const ing = limpia(g('ingredients_text')).slice(0, 5000), a = L.leer(n + (ing ? '\nIngredientes: ' + ing : '')).activos; if (t === 'spf' && !a.includes('spf')) a.push('spf');
     if (!ing && t !== 'serum' && a.includes('vitc')) a[a.indexOf('vitc')] = 'vitcd'; // sin la lista no se sabe: en cremas y limpiadores suele ser un derivado
     if (t !== 'spf' && a.includes('spf') && !/\b(spf|fps|ip|lsf|fp) ?\d/.test(nn)) a.splice(a.indexOf('spf'), 1);
-    const ean = /^\d{8,14}$/.test(g('code')) ? g('code').replace(/^0+(?=\d{12})/, '') : '', k = clave(m) + '|' + [...new Set(norm(n).split(/[^a-z0-9]+/))].sort().join(' '), p = { m, n, t, a, ml: ml >= 3 && ml <= 1000 ? Math.round(ml) : 0, e: ean ? [ean] : [], q: ing.length };
-    const y = P.get(k); if (!y) P.set(k, p); else { y.e.push(...p.e); if (p.q > y.q) { y.a = p.a; y.q = p.q; } y.ml ||= p.ml; }
+    const ean = /^\d{8,14}$/.test(g('code')) ? g('code').replace(/^0+(?=\d{12})/, '') : '', k = clave(m) + '|' + [...new Set(norm(n).split(/[^a-z0-9]+/))].sort().join(' '), p = { m, n, t, a, ml: ml >= 3 && ml <= 1000 ? Math.round(ml) : 0, e: ean ? [ean] : [], q: ing.length, i: ing };
+    const y = P.get(k); if (!y) P.set(k, p); else { y.e.push(...p.e); if (p.q > y.q) { y.a = p.a; y.q = p.q; y.i = p.i; } y.ml ||= p.ml; }
   }
   // Primero lo escrito a mano (tools/propios.txt), que manda si coincide con la descarga
   const LETRA = { d: 'desmaquillante', l: 'limpiador', m: 'mascarilla', t: 'tonico', s: 'serum', x: 'tratamiento', c: 'contorno', h: 'hidratante', a: 'aceite', p: 'spf' };
@@ -76,6 +76,16 @@ function marca(l) { // de «grupo, marca» interesa la marca
   for (const p of P.values()) {
     const k = clave(p.m) + '|' + clave(p.n); if (ya.has(k)) { const f = out[p.m]?.find(x => clave(x[0]) === clave(p.n)); if (f && !f[4] && p.e.length) f[4] = [...new Set(p.e)].slice(0, 6).join(' '); continue; }
     ya.add(k); (out[p.m] ||= []).push([p.n, p.t, p.a.join(' '), p.ml, [...new Set(p.e)].slice(0, 6).join(' ')]); n++; }
+  // Listas de ingredientes completas, en archivo aparte: solo se baja si hace falta. Clave: el id que da L.abre
+  const lista = t => { const l = L.leer('Ingredientes: ' + t.replace(/^.*?(ingredient\w*|ingr[eé]dients?|zutaten|inci|composici[oó]n)\s*[:.]\s*/i, '')).inci; return l.length > 5 && l.filter(x => /[a-z]{4}/i.test(x)).length > l.length * .8 ? l.join(', ').replace(/[_*]+/g, '').slice(0, 2500) : ''; }, buena = t => { const x = lista(t); return x && L.leer('Ingredientes: ' + x).inci.length > 5 ? x : ''; };
+  const ING = {}, porMarca = {}; for (const p of P.values()) { const i = buena(p.i); if (i) { ING['b-' + clave(p.m) + '-' + clave(p.n)] = i; (porMarca[clave(p.m)] ||= []).push([p, i]); } }
+  const pals = s => new Set(norm(s).split(/[^a-z0-9.%]+/).filter(x => x.length > 1 && !/^(de|the|and|para|con|piel|spf|skin|serum|cream|crema|creme)$/.test(x))), nums = s => (s.match(/\d+([.,]\d+)?/g) || []).sort().join();
+  const parecido = (m, n, t) => { let b = null; const a = pals(n); for (const [p, i] of porMarca[clave(m)] || []) { if (p.t !== t || nums(p.n) !== nums(n)) continue; const c = pals(p.n), j = [...a].filter(x => c.has(x)).length / new Set([...a, ...c]).size; if (j >= .7 && (!b || j > b[0])) b = [j, i]; } return b?.[1]; };
+  for (const [m, l] of Object.entries(out)) for (const [nom, t] of l) { const id = 'b-' + clave(m) + '-' + clave(nom), i = ING[id] || parecido(m, nom, t); if (i) ING[id] = i; }
+  for (const p of JSON.parse(fs.readFileSync(pub('recomendaciones.json'), 'utf8')).productos) { const i = ING['b-' + clave(p.m) + '-' + clave(p.n)] || parecido(p.m, p.n, p.t); if (i) ING[p.id] = i; }
+  const vale = new Set(Object.entries(out).flatMap(([m, l]) => l.map(x => 'b-' + clave(m) + '-' + clave(x[0])))); for (const k in ING) if (k.startsWith('b-') && !vale.has(k)) delete ING[k];
+  fs.writeFileSync(pub('ingredientes.json'), '{\n' + Object.entries(ING).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
+  console.log({ ingredientes: Object.keys(ING).length, kB: Math.round(fs.statSync(pub('ingredientes.json')).size / 1024), gz: Math.round(zlib.gzipSync(fs.readFileSync(pub('ingredientes.json'))).length / 1024) });
   const orden = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b, 'es')));
   fs.writeFileSync(pub('biblioteca.json'), '{"fuente":"Open Beauty Facts (ODbL) y elaboración propia","marcas":{\n' + Object.entries(orden).map(([m, l]) => JSON.stringify(m) + ':' + JSON.stringify(l)).join(',\n') + '\n}}\n');
   console.log({ ...N, total: n, marcas: Object.keys(orden).length, kB: Math.round(fs.statSync(pub('biblioteca.json')).size / 1024), gz: Math.round(zlib.gzipSync(fs.readFileSync(pub('biblioteca.json'))).length / 1024) });
