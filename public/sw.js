@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin || /version\.json$/.test(u.pathname)) return;
   e.respondWith((async () => {
     const c = await caches.open(C);
-    // El lector de fotos pesa unos 6 MB y no cambia: se baja una vez, la primera que se usa
+    // El lector de fotos pesa unos 28 MB y no cambia: se baja una vez, la primera que se usa
     if (u.pathname.includes('/ia/')) { const m = await c.match(e.request.url); if (m) return m; const r = await fetch(e.request.url); if (r.ok) await c.put(e.request.url, r.clone()); return r; }
     try {
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);

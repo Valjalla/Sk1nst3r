@@ -66,10 +66,11 @@ function marca(l) { // de «grupo, marca» interesa la marca
   }
   // Primero lo escrito a mano (tools/propios.txt), que manda si coincide con la descarga
   const LETRA = { d: 'desmaquillante', l: 'limpiador', m: 'mascarilla', t: 'tonico', s: 'serum', x: 'tratamiento', c: 'contorno', h: 'hidratante', a: 'aceite', p: 'spf' };
-  const out = {}, ya = new Set(JSON.parse(fs.readFileSync(pub('recomendaciones.json'), 'utf8')).productos.map(p => clave(p.m) + '|' + clave(p.n))), aMano = new Set(); let n = 0, m = '';
+  const out = {}, mio = {}, modo = {}; let ult = ''; const ya = new Set(JSON.parse(fs.readFileSync(pub('recomendaciones.json'), 'utf8')).productos.map(p => clave(p.m) + '|' + clave(p.n))), aMano = new Set(); let n = 0, m = '';
   for (const l of fs.readFileSync(aqui('propios.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#')) {
     if (l[0] === '@') { m = l.slice(1); continue; }
-    const [t, nom, a, ml] = l.split('|'), k = clave(m) + '|' + clave(nom); if (!LETRA[t] || a.split(' ').some(x => x && !APP.activos[x])) throw Error('línea mal escrita: ' + l); if (aMano.has(k)) throw Error('repetido: ' + m + ' ' + nom); aMano.add(k); if (ya.has(k)) continue; ya.add(k);
+    if (l[0] === '>' || l[0] === '~') { (l[0] === '>' ? mio : modo)[ult] = l.slice(1).trim(); continue; }
+    const [t, nom, a, ml] = l.split('|'), k = clave(m) + '|' + clave(nom); if (!LETRA[t] || a.split(' ').some(x => x && !APP.activos[x])) throw Error('línea mal escrita: ' + l); ult = 'b-' + clave(m) + '-' + clave(nom); if (aMano.has(k)) throw Error('repetido: ' + m + ' ' + nom); aMano.add(k); if (ya.has(k)) continue; ya.add(k);
     (out[m] ||= []).push([nom, LETRA[t], a, +ml || 0]); n++;
   }
   N.propios = n;
@@ -83,7 +84,9 @@ function marca(l) { // de «grupo, marca» interesa la marca
   const parecido = (m, n, t) => { let b = null; const a = pals(n); for (const [p, i] of porMarca[clave(m)] || []) { if (p.t !== t || nums(p.n) !== nums(n)) continue; const c = pals(p.n), j = [...a].filter(x => c.has(x)).length / new Set([...a, ...c]).size; if (j >= .7 && (!b || j > b[0])) b = [j, i]; } return b?.[1]; };
   for (const [m, l] of Object.entries(out)) for (const [nom, t] of l) { const id = 'b-' + clave(m) + '-' + clave(nom), i = ING[id] || parecido(m, nom, t); if (i) ING[id] = i; }
   for (const p of JSON.parse(fs.readFileSync(pub('recomendaciones.json'), 'utf8')).productos) { const i = ING['b-' + clave(p.m) + '-' + clave(p.n)] || parecido(p.m, p.n, p.t); if (i) ING[p.id] = i; }
+  for (const [k, t] of Object.entries(mio)) { const i = buena(t); if (!i) throw Error('ingredientes mal escritos: ' + k); ING[k] = i; }
   const vale = new Set(Object.entries(out).flatMap(([m, l]) => l.map(x => 'b-' + clave(m) + '-' + clave(x[0])))); for (const k in ING) if (k.startsWith('b-') && !vale.has(k)) delete ING[k];
+  for (const [k, t] of Object.entries(modo)) ING['uso:' + k] = t; // el modo de uso del fabricante va en el mismo archivo
   fs.writeFileSync(pub('ingredientes.json'), '{\n' + Object.entries(ING).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
   console.log({ ingredientes: Object.keys(ING).length, kB: Math.round(fs.statSync(pub('ingredientes.json')).size / 1024), gz: Math.round(zlib.gzipSync(fs.readFileSync(pub('ingredientes.json'))).length / 1024) });
   const orden = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b, 'es')));

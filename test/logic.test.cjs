@@ -40,7 +40,10 @@ A(L.buscar('retinol ordinary', todos)[0].id === 'ord-retinol02', 'primero el cat
 A.equal(L.candidatos('LABORATOIRE DERMATOLOG1a\nATODERM\nCREME ULTRA\nPeaux normales', todos)[0].m, 'Bioderma', 'sin leer la marca, por el nombre'); A.equal(L.candidatos('Low pH\nGood Morning\nGel Cleanser', todos)[0].m, 'COSRX'); A.deepEqual(L.candidatos('Yogur natural azucarado', todos), []);
 r = L.leer('Modo de empleo: Aplicar por la noche, 2-3 veces por semana. Evitar los ojos. Ingredientes: Aqua, Glycerin, Retinol, Squalane, Tocopherol, Carbomer, Phenoxyethanol. Precauciones: uso externo');
 A.equal(r.modo, 'Aplicar por la noche, 2-3 veces por semana. Evitar los ojos.'); A.deepEqual(r.uso, { momento: 'pm', veces: 3 }); A.equal(r.inci.length, 7); A.equal(L.leer('Crema hidratante 50 ml').modo, '');
-const ING = JSON.parse(read('ingredientes.json')), ids = new Set(todos.map(p => p.id)); A(Object.keys(ING).length > 2000); for (const [k, v] of Object.entries(ING)) A(ids.has(k) && L.leer('Ingredientes: ' + v).inci.length > 5, k);
+// Botes difíciles: así lee el lector un frasco transparente con poca luz
+for (const t of ['RETINOL\nRETINAL 2000\nNAD+ SERUM\nPRMING FACIAL SERUM\nPurito\n1.01 8.02.730 ml', 'RETINOL RETINAL2000 NAD+SERUM Purito']) caso(t, 'Purito Seoul', 'Retinol Retinal 2000 NAD+');
+A(L.leer('Ingredientes: Water, 1,2-Hexanediol, Glycerin, Retinol, Agar, Arginine, Tocopherol').inci.includes('1,2-Hexanediol'));
+const ING = JSON.parse(read('ingredientes.json')), ids = new Set(todos.map(p => p.id)); A(Object.keys(ING).length > 2000); for (const [k, v] of Object.entries(ING)) A(k.startsWith('uso:') ? ids.has(k.slice(4)) && v.length > 20 && v.length <= 600 : ids.has(k) && L.leer('Ingredientes: ' + v).inci.length > 5, k);
 
 // ---------- Rutina ----------
 const T = '2026-12-28', viejo = '2026-06-01', P = (id, tipo, activos, x = {}) => ({ id, tipo, activos, nombre: id, estado: 'uso', desde: viejo, uso: {}, ...x });

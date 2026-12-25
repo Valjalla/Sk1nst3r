@@ -33,7 +33,7 @@ const L = (() => {
   const limpio = t => t.replace(/\balternativa al? \w+/g, ' ').replace(/\b(sin|libre de|no contiene|without|evitar?|evite|no usar|no utilizar|no combinar|do not use|avoid)\b[^.,;\n]{0,45}/g, ' ').replace(/\b[a-z]+[ -]free\b/g, ' ');
   function lista(txt) { // separa la lista de ingredientes, si la hay
     const t = txt.replace(/\s*\n\s*/g, ' '), m = t.match(/(?:ingredient(?:e|i)?s?|inci|composici[oó]n)\s*[:.]?\s*(.+)/i), src = (m ? m[1] : t).split(/\b(?:modo de (?:empleo|uso)|instrucciones|precauciones|advertencias?|how to use|directions|warnings?|mode d'emploi|conseils d'utilisation|fabricado|distribuid|made in|c[oó]digo de barras)\b/i)[0];
-    const l = src.split(/\s*[,;•·]\s*/).map(x => x.trim()).filter(x => x.length > 1 && x.length < 70);
+    const l = src.split(/\s*(?:,(?!\d-[a-z])|[;•·])\s*/i).map(x => x.trim()).filter(x => x.length > 1 && x.length < 70);
     return l.length >= 6 ? l : [];
   }
   function activosDe(txt) {
@@ -96,12 +96,13 @@ const L = (() => {
   // Busca el producto en el catálogo por marca y palabras del nombre
   const vacias = new Set(['de', 'con', 'the', 'and', 'para', 'del', 'la', 'el', 'en', 'y', 'ml', 'piel', 'facial']);
   const pal = s => norm(s).split(/[^a-z0-9+%]+/).filter(w => w && !vacias.has(w));
-  const deMarca = (t, m) => { const j = x => norm(x).replace(/[-\s]+/g, ' '); return hay(j(t), j(m)); };
+  const suelta = s => s.replace(/([a-z]{4,}\+?)(\d{2,})(?![a-z\d])/gi, '$1 $2').replace(/\+(?=[a-z]{4,})/gi, '+ '); // «RETINAL2000», «NAD+SERUM»: el lector a veces pega las palabras
+  const deMarca = (t, m) => { const j = x => norm(x).replace(/[-\s]+/g, ' '); return hay(j(t), j(m)) || / seoul$/i.test(m) && hay(j(t), j(m).slice(0, -6)); }; // el «Seoul» del logotipo suele ir en letra diminuta
   // Marcas que son palabras corrientes: en un envase cualquiera saldrían por casualidad. Se buscan a mano o por el código
   const corrientes = /^(simple|fresh|origins|native|plum|dove|essential|organic|natural|nature|natura|collagen|skin ?care|skin|derma|dermal|bio|pure|comfort|face|joy|prep|action|attitude|bubble|philosophy|hema|and|the|.{1,2})$/;
   function casar(txt, cat, ean = '') {
     const cod = ean.replace(/^0+(?=\d{12})/, ''), directo = cod && cat.find(p => p.e?.includes(cod)); if (directo) return directo;
-    const sol = s => norm(s).replace(/\b(?:spf|fps|lsf|ip) ?(\d+)\+*/g, ' spf$1 '), t = norm(txt), tw = new Set(pal(sol(txt))), lw = [...tw], hayMarca = {}; let best = null;
+    const sol = s => norm(s).replace(/\b(?:spf|fps|lsf|ip) ?(\d+)\+*/g, ' spf$1 '), t = norm(txt), tw = new Set(pal(sol(suelta(txt)))), lw = [...tw], hayMarca = {}; let best = null;
     for (const p of cat) {
       if (!(hayMarca[p.m] ??= deMarca(t, p.m) && !(p.solo && corrientes.test(norm(p.m))))) continue;
       const todas = [...new Set(pal(sol(p.n)))], w = todas.filter(x => !/^spf\d/.test(x)), si = w.filter(x => tw.has(x) || x.length > 5 && lw.some(y => y[0] === x[0] && lev(x, y, 1) <= 1)).length, n = si / w.length;
@@ -121,7 +122,7 @@ const L = (() => {
       indice = { cat, fichas, letra, peso: x => Math.log(cat.length / de.get(x)), hay: x => de.has(x) };
     }
     const { fichas, letra, peso, hay: esta } = indice, si = new Set();
-    for (const x of new Set(pal(txt))) { if (esta(x)) si.add(x); else if (x.length > 4) for (const v of letra[x[0]] || []) if (v.length > 4 && lev(x, v, x.length > 8 ? 2 : 1) <= (x.length > 8 ? 2 : 1)) si.add(v); }
+    for (const x of new Set(pal(suelta(txt)))) { if (esta(x)) si.add(x); else if (x.length > 4) for (const v of letra[x[0]] || []) if (v.length > 4 && lev(x, v, x.length > 8 ? 2 : 1) <= (x.length > 8 ? 2 : 1)) si.add(v); }
     const out = []; fichas.forEach((w, i) => { let a = 0, t = 0, n = 0; const mar = new Set(pal(cat[i].m)); for (const x of w) { const k = peso(x); t += mar.has(x) && !si.has(x) ? k * .35 : k; /* el logotipo es lo que peor se lee: que falte la marca resta poco */ if (si.has(x)) { a += k; n++; } } if (n > 1 && a / t > .45 || n === 1 && a / t > .7 && a > 6) out.push([cat[i], a * (a / t) ** 2]); });
     const mejor = Math.max(0, ...out.map(x => x[1])); return out.filter(x => x[1] > 4.5 && x[1] > mejor * .4).sort((a, b) => b[1] - a[1] || (a[0].solo || 0) - (b[0].solo || 0)).slice(0, max).map(x => x[0]);
   }

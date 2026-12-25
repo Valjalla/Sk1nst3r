@@ -15,13 +15,68 @@ const FOTO = (() => {
     }
     return c;
   }
+  // ---------- Hilo de las redes ----------
+  const lz = (w, h) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); return [c, c.getContext('2d', { willReadFrequently: true })]; };
+  let hilo = null, turno = 0; const espera = new Map();
+  function pide(op, [c, x]) {
+    if (!hilo) {
+      hilo = new Worker(dir + 'redes.js');
+      hilo.onmessage = ({ data: d }) => { const p = espera.get(d.id); espera.delete(d.id); if (p) d.error ? p[1](Error(d.error)) : p[0](d); };
+      hilo.onerror = () => { for (const [, no] of espera.values()) no(Error('sin redes')); espera.clear(); hilo?.terminate(); hilo = null; };
+    }
+    const px = x.getImageData(0, 0, c.width, c.height).data, id = ++turno;
+    return new Promise((ok, no) => { const t = setTimeout(() => { if (espera.delete(id)) no(Error('tarda demasiado')); }, 90000); espera.set(id, [d => { clearTimeout(t); ok(d); }, e => { clearTimeout(t); no(e); }]); hilo.postMessage({ id, op, px, w: c.width, h: c.height }, [px.buffer]); });
+  }
+
+  // ---------- Leer texto ----------
+  // Rectángulo girado más pequeño que envuelve unos puntos
+  function envuelve(P) {
+    P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), medio = l => { const h = []; for (const p of l) { while (h.length > 1 && cr(h.at(-2), h.at(-1), p) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+    const H = [...medio(P), ...medio([...P].reverse())]; let best = null;
+    for (let i = 0; i < H.length; i++) {
+      const [a, b] = [H[i], H[(i + 1) % H.length]]; let g = Math.atan2(b[1] - a[1], b[0] - a[0]); while (g > Math.PI / 4) g -= Math.PI / 2; while (g <= -Math.PI / 4) g += Math.PI / 2;
+      const c = Math.cos(g), s = Math.sin(g); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of H) { const u = x * c + y * s, v = y * c - x * s; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+      const w = x1 - x0, h = y1 - y0, mx = (x0 + x1) / 2, my = (y0 + y1) / 2; if (!best || w * h < best.w * best.h) best = { w, h, g, x: mx * c - my * s, y: mx * s + my * c };
+    }
+    return best;
+  }
+  function renglones(m, W, H) { // del mapa de texto a una caja por renglón
+    const de = new Uint8Array(W * H), out = [];
+    for (let i = 0; i < W * H; i++) if (m[i] > .3 && !de[i]) {
+      const pila = [i], filas = new Map(); let n = 0, s = 0; de[i] = 1;
+      while (pila.length) { const j = pila.pop(), x = j % W, y = j / W | 0, f = filas.get(y); n++; s += m[j]; if (!f) filas.set(y, [x, x]); else { if (x < f[0]) f[0] = x; if (x > f[1]) f[1] = x; } for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const u = x + dx, v = y + dy, k = v * W + u; if (u >= 0 && v >= 0 && u < W && v < H && !de[k] && m[k] > .3) { de[k] = 1; pila.push(k); } } }
+      if (n < 12 || s / n < .5) continue; const r = envuelve([...filas].flatMap(([y, [a, b]]) => [[a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]])); if (!r || Math.min(r.w, r.h) < 3) continue;
+      const d = r.w * r.h * 1.6 / (2 * (r.w + r.h)); out.push({ ...r, w: r.w + 2 * d, h: r.h + 2 * d });
+    }
+    // De arriba abajo, y de izquierda a derecha dentro del mismo renglón
+    return out.sort((a, b) => a.y - b.y).reduce((l, r) => { const u = l.at(-1); if (u && Math.abs(u[0].y - r.y) < Math.min(u[0].h, r.h) * .5) u.push(r); else l.push([r]); return l; }, []).flatMap(l => l.sort((a, b) => a.x - b.x)).slice(0, 140);
+  }
+  async function lee(im, z, lado) { // z: zona de la foto. Devuelve [{ t, c, x, y, w, h }] en puntos de la foto
+    const k = Math.min(2, lado / Math.max(z.w, z.h)), W = Math.max(32, Math.round(z.w * k / 32) * 32), H = Math.max(32, Math.round(z.h * k / 32) * 32), l = lz(W, H), ex = z.w / W, ey = z.h / H;
+    l[1].imageSmoothingQuality = 'high'; l[1].drawImage(im, z.x, z.y, z.w, z.h, 0, 0, W, H); const R = renglones((await pide('busca', l)).m, W, H), out = []; let giro = 0;
+    for (const r of R) {
+      const cx = z.x + r.x * ex, cy = z.y + r.y * ey, w = r.w * ex, h = r.h * ey, tumbado = h > w * 1.5;
+      const uno = async g => { const [a, b] = tumbado ? [h, w] : [w, h], q = 48 / b, c = lz(Math.max(16, Math.min(1800, Math.round(a * q))), 48), x = c[1]; x.imageSmoothingQuality = 'high'; x.translate(c[0].width / 2, 24); x.scale(Math.min(q, c[0].width / a), q); x.rotate(-(r.g + g)); x.translate(-cx, -cy); x.drawImage(im, 0, 0); return pide('lee', c); };
+      let d; if (tumbado && giro * giro < 4) { const a = await uno(Math.PI / 2), b = await uno(-Math.PI / 2); d = a.c > b.c ? a : b; giro += a.c > b.c ? 1 : -1; } else d = await uno(tumbado ? Math.sign(giro) * Math.PI / 2 : 0);
+      if (d.c > .5 && /[\p{L}\d]/u.test(d.t)) out.push({ ...d, x: cx, y: cy, w, h });
+    }
+    return out;
+  }
+  async function texto(im, caja) {
+    const W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, todo = { x: 0, y: 0, w: W, h: H };
+    try {
+      let l = await lee(im, caja || todo, caja ? 1088 : 1536);
+      if (caja && l.reduce((n, r) => n + r.t.length, 0) < 12) { const m = await lee(im, todo, 1280); if (m.length > l.length) l = m; }
+      return l.map(r => r.t).join('\n');
+    } catch { return textoViejo(im, caja); } // si el móvil no puede con las redes, queda el lector antiguo
+  }
   let obrero = null;
   const lector = () => obrero ||= (async () => {
     await script('tesseract.min.js');
     // El idioma se guarda en la caché propia (sw.js), no en el almacén compartido de la librería
     return Tesseract.createWorker('spa', 1, { workerPath: dir + 'worker.min.js', corePath: dir + 'tesseract-core-simd-lstm.wasm.js', langPath: dir.replace(/\/$/, ''), workerBlobURL: false, cacheMethod: 'none' });
   })().catch(e => { obrero = null; throw e; });
-  async function texto(im, caja) {
+  async function textoViejo(im, caja) {
     const w = await lector(); let c;
     if (caja) { const r = Object.assign(document.createElement('canvas'), { width: Math.round(caja.w), height: Math.round(caja.h) }); r.getContext('2d').drawImage(im, caja.x, caja.y, caja.w, caja.h, 0, 0, r.width, r.height); c = lienzo(r, 1800, true); } else c = lienzo(im, 1800, true);
     const lee = async psm => { await w.setParameters({ tessedit_pageseg_mode: psm }); return (await w.recognize(c)).data; };
@@ -49,16 +104,9 @@ const FOTO = (() => {
     } catch { return null; } finally { clearTimeout(t); }
   }
   // ---------- Recorte del bote ----------
-  let hilo = null, turno = 0; const espera = new Map(), N = 320;
+  const N = 320;
   function mascara(im, c) { // c: zona de la foto que se mira { x, y, w, h }
-    if (!hilo) {
-      hilo = new Worker(dir + 'recorte.js');
-      const cae = e => { for (const [, no] of espera.values()) no(Error(e)); espera.clear(); hilo?.terminate(); hilo = null; };
-      hilo.onmessage = ({ data: d }) => { const p = espera.get(d.id); espera.delete(d.id); if (p) d.error ? p[1](Error(d.error)) : p[0](d); }; hilo.onerror = () => cae('sin recorte');
-    }
-    const l = Object.assign(document.createElement('canvas'), { width: N, height: N }), x = l.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, c.x, c.y, c.w, c.h, 0, 0, N, N);
-    const px = x.getImageData(0, 0, N, N).data, id = ++turno;
-    return new Promise((ok, no) => { const t = setTimeout(() => { if (espera.delete(id)) no(Error('tarda demasiado')); }, 60000); espera.set(id, [d => { clearTimeout(t); ok(d); }, e => { clearTimeout(t); no(e); }]); hilo.postMessage({ id, px }, [px.buffer]); });
+    const l = lz(N, N); l[1].imageSmoothingQuality = 'high'; l[1].drawImage(im, c.x, c.y, c.w, c.h, 0, 0, N, N); return pide('recorta', l);
   }
   // Se queda con la mancha más grande y las que sean al menos la cuarta parte (un tapón al lado, un estuche); borra el resto
   function manchas(m) {
@@ -72,6 +120,15 @@ const FOTO = (() => {
     for (let i = 0; i < N * N; i++) { if (de[i] && ok[de[i]]) { const x = i % N, y = i / N | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++; } else if (de[i]) m[i] = 0; }
     return { x: x0 / N, y: y0 / N, w: (x1 - x0 + 1) / N, h: (y1 - y0 + 1) / N, area: n / N / N };
   }
+  // Borde continuo: quita picos y jirones (vidrio transparente, dedos, reflejos) con un desenfoque y un corte firme
+  function alisa(m, r) {
+    const paso = (t, a, b) => { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }; let a = Float32Array.from(m, v => paso(v, .3, .7));
+    // Mordiscos por dentro: lo que tiene bote a los dos lados y también arriba y abajo, es bote
+    const entre = (p, q) => { const e = new Uint8Array(N * N); for (let l = 0; l < N; l++) { let i = 0, j = N - 1; while (i < N && a[l * q + i * p] < .5) i++; while (j > i && a[l * q + j * p] < .5) j--; for (; i < j; i++) e[l * q + i * p] = 1; } return e; }, fil = entre(1, N), col = entre(N, 1);
+    a = a.map((v, i) => fil[i] && col[i] ? 1 : v);
+    for (let v = 0; v < 2; v++) for (const [p, q] of [[1, N], [N, 1]]) { const b = new Float32Array(N * N); for (let l = 0; l < N; l++) { let s = 0; const en = i => a[l * q + Math.max(0, Math.min(N - 1, i)) * p]; for (let i = -r; i <= r; i++) s += en(i); for (let i = 0; i < N; i++) { b[l * q + i * p] = s / (2 * r + 1); s += en(i + r + 1) - en(i - r); } } a = b; }
+    return a.map(v => paso(v, .38, .62));
+  }
   const amplia = (c, k, W, H) => { const mx = c.w * k, my = c.h * k, x = Math.max(0, c.x - mx), y = Math.max(0, c.y - my); return { x, y, w: Math.min(W, c.x + c.w + mx) - x, h: Math.min(H, c.y + c.h + my) - y }; };
   const FONDO = { oscuro: ['#31538f', '#142a54'], claro: ['#f4f9ff', '#cfe2f8'] };
   // Devuelve { img, caja, blanco } o null si no se distingue un producto
@@ -82,8 +139,7 @@ const FOTO = (() => {
     let caja = amplia({ x: p.x * W, y: p.y * H, w: p.w * W, h: p.h * H }, .1, W, H), m = a.m, q = p, z = { x: 0, y: 0, w: W, h: H };
     if (caja.w * caja.h < W * H * .8) { const b = await mascara(im, caja), r = manchas(b.m); if (b.hi > .5 && r.area > .2) { m = b.m; q = r; z = caja; } }
     const bote = { x: z.x + q.x * z.w, y: z.y + q.y * z.h, w: q.w * z.w, h: q.h * z.h };
-    const lz = (w, h) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); return [c, c.getContext('2d', { willReadFrequently: true })]; };
-    const [al, ax] = lz(N, N), d = ax.createImageData(N, N); for (let i = 0; i < N * N; i++) { const t = Math.max(0, Math.min(1, (m[i] - .35) / .45)); d.data[i * 4 + 3] = t * t * (3 - 2 * t) * 255; } ax.putImageData(d, 0, 0);
+    const [al, ax] = lz(N, N), d = ax.createImageData(N, N), sm = alisa(m, 4); for (let i = 0; i < N * N; i++) d.data[i * 4 + 3] = sm[i] * 255; ax.putImageData(d, 0, 0);
     const AN = 576, AL = 640, k = Math.min(AN * .8 / bote.w, AL * .86 / bote.h), ox = (AN - bote.w * k) / 2 - bote.x * k, oy = (AL - bote.h * k) / 2 - bote.y * k, zx = ox + z.x * k, zy = oy + z.y * k;
     const [pr, px] = lz(AN, AL); px.imageSmoothingQuality = 'high'; px.drawImage(im, z.x, z.y, z.w, z.h, zx, zy, z.w * k, z.h * k); px.globalCompositeOperation = 'destination-in'; px.drawImage(al, zx, zy, z.w * k, z.h * k);
     // ¿Es blanco? Casi sin color y claro en la mayor parte del bote
@@ -106,8 +162,8 @@ const FOTO = (() => {
     const u = URL.createObjectURL(file);
     try {
       const im = await imagen(u), r = bote ? await recorta(im).catch(() => null) : null, ean = await codigo(im).catch(() => ''), f = ean ? await ficha(ean) : null;
-      // Se lee solo el bote, más grande y sin lo que haya detrás. Si sale poco, la foto entera
-      let t = await texto(im, r?.caja).catch(e => { if (!ean) throw e; return ''; }); if (r && t.length < 25) { const e = await texto(im).catch(() => ''); if (e.length > t.length) t = e; }
+      // Se lee solo el bote, más grande y sin lo que haya detrás.
+      const t = await texto(im, r?.caja).catch(e => { if (!ean) throw e; return ''; });
       return { texto: t, ean, ficha: f, img: r?.img || '' };
     } finally { URL.revokeObjectURL(u); }
   }

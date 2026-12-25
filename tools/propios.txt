@@ -1,5 +1,6 @@
 # Productos escritos a mano. Una marca por bloque y un producto por línea: tipo|nombre|activos|ml
 # d desmaquillante, l limpiador, m mascarilla, t tónico, s sérum, x tratamiento, c contorno, h hidratante, a aceite, p protector solar
+# Debajo de un producto se puede añadir «> lista de ingredientes» y «~ modo de uso»
 @Anua
 d|Heartleaf Pore Control Cleansing Oil||200
 l|Heartleaf Quercetinol Pore Deep Cleansing Foam|bha|150
@@ -154,6 +155,32 @@ h|Mighty Bamboo Panthenol Cream|pantenol|100
 p|Daily Go-To Sunscreen SPF 50|spf|60
 p|Daily Soft Touch Sunscreen SPF 50|spf|60
 p|Wonder Releaf Centella Daily Sun Lotion SPF 50|spf centella|60
+s|Retinol Retinal 2000 NAD+ Serum|retinoide niacinamida ceramidas centella|30
+> Water (Aqua), Glycerin, Caprylic/Capric Triglyceride, Polyglycerin-3, Butylene Glycol, 1,2-Hexanediol, Niacinamide, Methyl Gluceth-20, Glycereth-26, Pentylene Glycol, Sodium Citrate, Ethylhexylglycerin, Retinol, Retinal, Gellan Gum, Agar, Xanthan Gum, Helianthus Annuus (Sunflower) Seed Oil, Adenosine, Lactococcus Ferment Lysate, Polyquaternium-51, Citric Acid, Beta-Carotene, Nicotinamide Adenine Dinucleotide, Hydrogenated Lecithin, Tocopherol, Centella Asiatica Extract, Ficus Carica (Fig) Fruit Extract, Fructooligosaccharides, Cyanocobalamin, Ceramide NP, Maltodextrin, Arginine, Actinidia Arguta Fruit Extract, Hydrolyzed Gardenia Florida Extract, Sophora Japonica Flower Extract, Sodium Chloride, Phenylpropanol, Levulinic Acid, Sodium Levulinate
+~ Agita el frasco dos o tres veces. Solo de noche, con la piel limpia y seca, aplica unas gotas en la cara evitando el contorno de los ojos. Empieza con 2 o 3 noches por semana y aumenta poco a poco según lo tolere tu piel. A la mañana siguiente usa siempre protector solar. No lo uses en embarazo ni lactancia.
+s|TXA 6 Niacinamide 10 Retinal Serum|despig niacinamida retinoide|30
+s|Azelaic Acid 10 Kojic Tea Tree Serum|azelaico despig|30
+s|Multi PDRN Collagen EGF Serum||30
+s|Pure Vitamin C Serum|vitc|
+s|Mighty Bamboo Panthenol Serum|pantenol|
+s|Hydro Wave Deep Sea Serum||60
+s|Timeless Bloom Bakuchiol Serum|bakuchiol|
+s|Wonder Releaf Centella Serum|centella|
+c|Retinol Retinal 2000 Caffeine Eye Cream|retinoide cafeina|40
+l|Mighty Bamboo Panthenol Cleanser|pantenol|
+l|Oat-in Gentle Exfoliating Face Cleanser||150
+d|From Green Avocado Cleansing Balm||
+t|Oat PDRN Gentle Refining Toner||200
+t|Mighty Bamboo Panthenol Cream Mist|pantenol|100
+t|Hypochlorous Acid Rescue Spray||
+m|Peel Shot Exfoliating Pads||
+x|Acne Intensive Treatment Patch||
+x|Intensive Care Patch||
+x|Wonder Releaf Centella Spot Patch|centella|
+h|Hydro Wave Deep Sea Cream||
+h|Luminous Ceramide Sleeping Pack|ceramidas|100
+h|Luminous Ceramide Moisturiser|ceramidas|
+p|Sun Day Adventure Sunscreen|spf|60
 @Klairs
 l|Rich Moist Foaming Cleanser||100
 d|Gentle Black Deep Cleansing Oil||150

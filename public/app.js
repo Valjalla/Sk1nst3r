@@ -183,7 +183,7 @@ const lock = () => { if (lockY !== null) return; lockY = scrollY; document.body.
 const unlock = () => { if (lockY === null) return; const y = lockY; lockY = null; document.documentElement.classList.remove('fija'); document.body.style.top = ''; scrollTo(0, y); };
 
 // ---------- Fotos: primero se guardan todas, luego se leen en segundo plano ----------
-const nuevoItem = x => ({ id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), alta: today(), img: '', marca: '', nombre: '', tipo: '', activos: [], inci: [], texto: '', modo: '', inciDe: '', uso: {}, desde: '', abierto: '', cad: '', pao: 0, ml: 0, spf: 0, estado: 'uso', ...x });
+const nuevoItem = x => ({ id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), alta: today(), img: '', marca: '', nombre: '', tipo: '', activos: [], inci: [], texto: '', modo: '', modoDe: '', inciDe: '', uso: {}, desde: '', abierto: '', cad: '', pao: 0, ml: 0, spf: 0, estado: 'uso', ...x });
 const leyendo = new Map(); let cola = Promise.resolve(), errLector = false;
 // bote: foto de un producto entero, se recorta. Si no, es una etiqueta de cerca
 function leeFoto(id, file, bote) {
@@ -201,7 +201,7 @@ function leeFoto(id, file, bote) {
 function analizando() {
   const l = S.drafts.filter(d => d.img), hechas = l.filter(d => !leyendo.has(d.id)).length, va = l.find(d => leyendo.has(d.id));
   show('Analizando tus fotos', `<div id="cola"><p role="status"><b>${hechas} de ${l.length}</b> ${hechas === 1 ? 'lista' : 'listas'}</p><div class="barra"><i style="width:${Math.round(hechas / l.length * 100)}%"></i></div><div class="cola">${l.map(d => `<span class="t${leyendo.has(d.id) ? d === va ? ' va' : ' es' : ''}">${pic(d)}${leyendo.has(d.id) ? '' : '<u aria-label="Lista">✓</u>'}</span>`).join('')}</div></div>
-  <p class="note">Recorto cada bote, leo la etiqueta y busco el producto. Al terminar te pregunto uno a uno si he acertado. La primera vez tarda más, porque descargo el lector.</p><div class="foot row">${btn('close', 'Seguir en segundo plano', 'btn line')}${hechas ? btn('review', 'Revisar ya', 'btn') : ''}</div>`, true);
+  <p class="note">Recorto cada bote, leo la etiqueta y busco el producto. Al terminar te pregunto uno a uno si he acertado. La primera vez tarda más, porque descargo el lector (unos 28 MB): mejor con wifi.</p><div class="foot row">${btn('close', 'Seguir en segundo plano', 'btn line')}${hechas ? btn('review', 'Revisar ya', 'btn') : ''}</div>`, true);
 }
 // Rellena solo lo que está vacío: nunca pisa lo que ha escrito la persona
 function rellena(i, d) {
@@ -218,10 +218,11 @@ let ingr = null;
 async function ponInci(i) {
   if (!i.cat || i.inci?.length > 5) return false;
   const j = await (ingr ||= fetch('ingredientes.json').then(r => r.json()).catch(() => { ingr = null; return {}; })); if (!own(j, i.cat) || i.inci?.length > 5) return false;
+  if (!i.modo && own(j, 'uso:' + i.cat)) { i.modo = j['uso:' + i.cat]; i.modoDe = 'lib'; }
   const d = L.leer('Ingredientes: ' + j[i.cat]); if (!d.inci.length) return false;
   i.inci = d.inci; i.inciDe = 'lib'; if (!i.actMano) i.activos = [...new Set([...i.activos, ...d.activos])]; return true;
 }
-const parecidos = i => { const n = L.candidatos(i.texto, TODO, 5).filter(c => c.id !== i.cat).map(c => c.id); return n.slice(0, 4); };
+const parecidos = i => [...new Set([i.cat, ...L.candidatos(i.texto, TODO, 4).map(c => c.id)])].filter(Boolean);
 async function aplica(id, r) {
   if (!BIB.length) await biblioteca();
   for (const i of new Set([S.drafts.find(x => x.id === id), S.items.find(x => x.id === id), ed?.i.id === id ? ed.i : null])) if (i) {
@@ -252,11 +253,11 @@ const copy = i => structuredClone(i);
 const DESDE = { nuevo: 'Lo estreno ahora', semanas: 'Hace unas semanas', meses: 'Hace meses' }, dDesde = { nuevo: 0, semanas: -21, meses: -90 };
 const foto = i => `<div class="shot${i.rec ? ' corte' : ''}">${pic(i)}</div>${i.orig ? `<div class="row mid">${btn('entera', i.rec ? 'Usar la foto entera' : 'Usar el recorte', 'btn line peq')}</div>` : ''}`;
 const comoVa = i => { const u = i.uso, m = { am: 'De día.', pm: 'De noche.', ambos: 'Mañana y noche.' }[u.momento] || '', v = u.veces ? (u.veces === 7 ? 'A diario.' : u.veces === 1 ? 'Una vez por semana.' : u.veces + ' veces por semana.') : ''; return [m, v].filter(Boolean).join(' '); };
-const usoDe = i => i.modo ? `<p>${esc(i.modo)}</p><p class="note">${[comoVa(i), 'Leído en tu envase.'].filter(Boolean).join(' ')}</p>` : i.tipo ? `<p>${esc([comoVa(i), TIPOS[i.tipo].como].filter(Boolean).join(' '))}</p><p class="note">Es el uso habitual de este tipo de producto. No he leído las instrucciones de tu envase.</p>` : '';
-const inciDe = i => i.inci?.length > 5 ? `<details><summary>Ver los ${i.inci.length} ingredientes</summary><p class="inci">${esc(i.inci.join(', '))}</p></details><p class="note">${i.inciDe ? 'Lista de Open Beauty Facts. Compárala con tu envase, porque las fórmulas cambian.' : 'Leídos en tu envase.'}</p>` : '';
+const usoDe = i => i.modo ? `<p>${esc(i.modo)}</p><p class="note">${[comoVa(i), i.modoDe === 'lib' ? 'Es lo que recomienda la marca.' : 'Leído en tu envase.'].filter(Boolean).join(' ')}</p>` : i.tipo ? `<p>${esc([comoVa(i), TIPOS[i.tipo].como].filter(Boolean).join(' '))}</p><p class="note">Es el uso habitual de este tipo de producto. No he leído las instrucciones de tu envase.</p>` : '';
+const inciDe = i => i.inci?.length > 5 ? `<details><summary>Ver los ${i.inci.length} ingredientes</summary><p class="inci">${esc(i.inci.join(', '))}</p></details><p class="note">${i.inciDe ? (i.modoDe === 'lib' ? 'Lista publicada por la marca. Compárala' : 'Lista de Open Beauty Facts. Compárala') + ' con tu envase, porque las fórmulas cambian.' : 'Leídos en tu envase.'}</p>` : '';
 // Primera pregunta de cada foto: ¿lo he leído bien?
 function confirma() {
-  const i = ed.i, lee = leyendo.has(i.id), tot = rev.done + S.drafts.length, sabe = !!i.cat, cand = sabe ? [] : (i.cand || []).map(catId).filter(Boolean), otra = rev.ultimo && byId(rev.ultimo);
+  const i = ed.i, lee = leyendo.has(i.id), tot = rev.done + S.drafts.length, sabe = !!i.cat, todos = (i.cand || []).map(catId).filter(Boolean), cand = sabe ? [] : todos, otros = sabe ? todos.filter(c => c.id !== i.cat) : [], otra = rev.ultimo && byId(rev.ultimo);
   const titulo = lee ? 'Leyendo la foto' : sabe || i.nombre && !cand.length ? '¿Es este producto?' : cand.length ? '¿Cuál de estos es?' : i.inci.length > 5 ? '¿De qué producto son?' : 'No he podido leerlo', suelta = !sabe && !cand.length && i.inci.length > 5;
   show(titulo, `${tot > 1 ? `<p class="hint"><b>${rev.done + 1} de ${tot}</b></p>` : ''}${foto(i)}
   ${lee ? '<p class="lee" role="status">Leyendo la etiqueta. La primera vez tarda un poco más.</p>' : `
@@ -265,6 +266,7 @@ function confirma() {
   ${i.tipo ? '<h3>Cómo se usa</h3>' + usoDe(i) : i.nombre ? '<p class="note">Me falta saber qué tipo de producto es. Toca «Corregir» y elígelo.</p>' : ''}
   ${i.tipo ? `<fieldset><legend>¿Desde cuándo lo usas?</legend>${chips('edesde', DESDE, ed.desde)}</fieldset>` : ''}`
   : `<p class="hint">No estoy seguro. Toca el tuyo o búscalo.</p>${cand.map(c => opcion(c, 'escand')).join('')}`}
+  ${otros.length ? `<details><summary>¿No es este? Mira los que más se parecen</summary>${otros.map(c => opcion(c, 'escand')).join('')}</details>` : ''}
   <div class="kill">${suelta && otra ? btn('junta', 'Son de ' + esc(label(otra)), 'btn') : ''}${btn('masFoto', suelta ? 'Añadir foto del bote' : 'Añadir foto de los ingredientes', 'btn line')}${sabe ? '' : btn('cbusca', 'Buscarlo por su nombre', 'btn line')}${otra && !suelta ? btn('junta', 'Es otra foto de ' + esc(label(otra)), 'btn line') : ''}${btn('drop', 'Descartar esta foto', 'btn danger')}</div>`}
   <div class="foot row">${S.drafts.length > 1 ? btn('skip', 'Más tarde', 'btn line') : ''}${lee ? '' : btn('corrige', cand.length ? 'Ninguno' : i.nombre ? 'Corregir' : 'Escribirlo yo', 'btn line')}${!lee && i.tipo && !cand.length ? btn('esave', 'Sí, es este', 'btn') : ''}</div>`, true);
 }
@@ -370,7 +372,7 @@ const A = {
   corrige() { ed.todo = true; editor(); sheet.scrollTop = 0; },
   cbusca() { const i = ed.i; show('Buscar producto', `<input type="search" id="b-q" autocomplete="off" placeholder="Marca o nombre" aria-label="Marca o nombre"><div id="b-r">${(i.cand || []).map(catId).filter(Boolean).map(c => opcion(c, 'escand')).join('')}</div><div class="row act">${btn('corrige', 'No aparece, lo escribo yo', 'btn line')}</div>`); $('#b-q').focus(); },
   async escand(id) {
-    const c = catId(id), i = ed?.i; if (!c || !i) return; if (i.inciDe) { i.inci = []; i.inciDe = ''; }
+    const c = catId(id), i = ed?.i; if (!c || !i) return; if (i.inciDe) { i.inci = []; i.inciDe = ''; } if (i.modoDe) i.modo = i.modoDe = '';
     Object.assign(i, { cat: '', marca: '', nombre: '', tipo: '', spf: 0, ml: 0, activos: [], actMano: false }); rellena(i, deCat(c)); rellena(i, L.leer(i.texto)); ed.todo = false; await ponInci(i); if (ed?.i === i) { editor(); sheet.scrollTop = 0; }
   },
   async junta() { // la foto es del producto que se acaba de confirmar: se queda con sus datos y sobra el borrador
@@ -448,7 +450,7 @@ const A = {
 };
 async function restore(file) { // lo que viene de un archivo se revisa antes de guardarlo
   const j = JSON.parse(await file.text()); if (j.app !== APP.id || !Array.isArray(j.items)) throw 0; const f = d => /^\d{4}-\d\d-\d\d$/.test(d) ? d : '', t = (s, n) => String(s ?? '').slice(0, n), num = (n, m) => Math.min(m, Math.max(0, +n || 0)), de = (l, o) => [].concat(l || []).filter(k => own(o, k)), uno = (v, o, d = '') => own(o, v) ? v : d;
-  const it = j.items.filter(i => typeof i.id === 'string' && /^\w+$/.test(i.id) && own(TIPOS, i.tipo)).map(i => ({ ...nuevoItem(), id: i.id, alta: f(i.alta) || today(), img: /^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(i.img) ? i.img : '', marca: t(i.marca, 40), nombre: t(i.nombre, 90), tipo: i.tipo, activos: de(i.activos, ACT), actMano: !!i.actMano, inci: [].concat(i.inci || []).slice(0, 80).map(x => t(x, 70)), texto: t(i.texto, 9000), modo: t(i.modo, 600), inciDe: i.inciDe === 'lib' ? 'lib' : '', rec: !!i.rec, uso: { momento: uno(i.uso?.momento, { am: 1, pm: 1, ambos: 1 }), veces: num(i.uso?.veces, 7), mano: !!i.uso?.mano }, desde: f(i.desde), abierto: f(i.abierto), cad: f(i.cad), pao: num(i.pao, 60), ml: num(i.ml, 1500), spf: num(i.spf, 100), nivel: i.nivel && f(i.nivel.fecha) ? { frac: num(i.nivel.frac, 1), fecha: i.nivel.fecha } : null, estado: i.estado === 'retirado' ? 'retirado' : 'uso', pausa: f(i.pausa), cerrado: !!i.cerrado, baja: num(i.baja, 7), cat: t(i.cat, 40) }));
+  const it = j.items.filter(i => typeof i.id === 'string' && /^\w+$/.test(i.id) && own(TIPOS, i.tipo)).map(i => ({ ...nuevoItem(), id: i.id, alta: f(i.alta) || today(), img: /^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(i.img) ? i.img : '', marca: t(i.marca, 40), nombre: t(i.nombre, 90), tipo: i.tipo, activos: de(i.activos, ACT), actMano: !!i.actMano, inci: [].concat(i.inci || []).slice(0, 80).map(x => t(x, 70)), texto: t(i.texto, 9000), modo: t(i.modo, 600), modoDe: i.modoDe === 'lib' ? 'lib' : '', inciDe: i.inciDe === 'lib' ? 'lib' : '', rec: !!i.rec, uso: { momento: uno(i.uso?.momento, { am: 1, pm: 1, ambos: 1 }), veces: num(i.uso?.veces, 7), mano: !!i.uso?.mano }, desde: f(i.desde), abierto: f(i.abierto), cad: f(i.cad), pao: num(i.pao, 60), ml: num(i.ml, 1500), spf: num(i.spf, 100), nivel: i.nivel && f(i.nivel.fecha) ? { frac: num(i.nivel.frac, 1), fecha: i.nivel.fecha } : null, estado: i.estado === 'retirado' ? 'retirado' : 'uso', pausa: f(i.pausa), cerrado: !!i.cerrado, baja: num(i.baja, 7), cat: t(i.cat, 40) }));
   for (const i of it) { await putItem(i); const n = S.items.findIndex(x => x.id === i.id); n < 0 ? S.items.push(i) : S.items[n] = i; }
   const ids = l => [].concat(l || []).filter(x => typeof x === 'string' && byId(x)); for (const [k, g] of Object.entries(j.log || {})) if (/^\d{4}-\d\d-\d\d\|(am|pm)$/.test(k) && g && !own(S.log, k)) S.log[k] = { hechos: ids(g.hechos), plan: ids(g.plan) };
   const u = j.u || {}, hora = (h, d) => /^\d\d:\d\d$/.test(h) ? h : d, niv = v => Object.fromEntries(Object.entries(v || {}).filter(([k, n]) => own(OBJ, k) && Number.isFinite(n)).map(([k, n]) => [k, num(n, 4)]));
@@ -468,6 +470,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target, f = t.type === 'file' ? [...t.files] : []; if (t.type === 'file') t.value = ''; if (t.id === 'e-abierto') editor();
   if (t.id === 'e-inci' && ed) { const i = ed.i, d = L.leer('Ingredientes: ' + t.value); i.inci = t.value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 80); i.inciDe = ''; if (!i.actMano && d.inci.length) i.activos = [...new Set([...d.activos, ...i.activos.filter(k => k === 'spf')])]; editor(); }
+  if (t.id === 'e-modo' && ed) ed.i.modoDe = '';
   if (t.id === 'e-modo' && ed && !ed.i.uso.mano) { const u = L.leer(t.value).uso; if (u.momento || u.veces) { ed.i.uso = { ...ed.i.uso, ...u }; editor(); } }
   if (!f.length) return;
   if (t.id === 'file' || t.id === 'cam') { if (sheet.open) close(); setTimeout(() => intake(f)); }

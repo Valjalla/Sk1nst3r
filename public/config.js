@@ -3,8 +3,8 @@ const APP = {
   // Identificador interno: no cambiarlo nunca. Da nombre a la base de datos y a las cachés; si cambia, la app deja de ver lo guardado.
   id: 'skinster',
   nombre: 'Skinster',
-  version: '1.2',
-  cache: 3, // súbelo si se añaden o quitan archivos en sw.js
+  version: '1.3',
+  cache: 4, // súbelo si se añaden o quitan archivos en sw.js
   portada: 5, // segundos de la animación de entrada
   pestanas: { hoy: 'Hoy', calendario: 'Calendario', productos: 'Productos', descubre: 'Descubre', evolucion: 'Evolución' },
 
